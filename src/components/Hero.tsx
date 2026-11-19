@@ -1,146 +1,165 @@
 import React from 'react';
-import { ArrowRight, Download } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, Download, Mail, FileText, MapPin } from 'lucide-react';
 import { PERSONAL_INFO, HERO_STATS } from '../data/portfolioData';
+import { Hero3DCanvas } from './Hero3DCanvas';
 
 interface HeroProps {
   onOpenResume: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, id: string) => {
-    e.preventDefault();
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -75;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="hero" className="relative scroll-mt-20 bg-[#080B12] pt-28 sm:pt-36 md:pt-40 pb-16 sm:pb-20 md:pb-24 lg:pb-28 overflow-hidden">
-      {/* Centered Ambient Background Glows */}
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[320px] sm:w-[500px] md:w-[600px] h-[250px] sm:h-[350px] bg-gradient-to-r from-[#6366F1]/12 via-[#8B5CF6]/12 to-[#06B6D4]/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-72 left-1/4 -translate-x-1/2 w-48 sm:w-72 h-48 sm:h-72 bg-[#6366F1]/8 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-72 right-1/4 translate-x-1/2 w-48 sm:w-72 h-48 sm:h-72 bg-[#06B6D4]/8 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section
+      id="hero"
+      className="surface-dark relative pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 scroll-mt-24 sm:scroll-mt-28 overflow-x-clip"
+    >
+      {/* Minimal editorial grid overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #F2F0E9 1px, transparent 1px), linear-gradient(to bottom, #F2F0E9 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+        }}
+      />
 
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Content Container - Centered and Proportioned */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center space-y-5 sm:space-y-6">
-          
-          {/* Eyebrow and Availability Badge Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#06B6D4] uppercase tracking-wider font-semibold">
-              <span className="text-[#06B6D4]">//</span>
-              <span>PORTFOLIO &amp; OVERVIEW</span>
-            </div>
-            <div className="hidden xs:inline-block text-white/20">•</div>
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#0D1117]/90 border border-[#06B6D4]/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] text-[11px] sm:text-xs font-medium text-[#F8FAFC] max-w-full">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span className="text-[#06B6D4] font-mono tracking-tight font-medium truncate">Available for Opportunities</span>
-              <span className="text-[#94A3B8] text-[11px] hidden xs:inline shrink-0">• Ahmedabad, India</span>
-            </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Metadata Line */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 sm:mb-12 border-b border-[#F2F0E9]/12 text-xs font-mono text-[#F2F0E9]/68"
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="text-[#C5FF45] font-semibold tracking-wider uppercase">
+              {PERSONAL_INFO.name}
+            </span>
+            <span className="text-[#F2F0E9]/30">/</span>
+            <span>{PERSONAL_INFO.title}</span>
           </div>
 
-          {/* Main Headings */}
-          <div className="space-y-2.5 sm:space-y-3 w-full">
-            <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F8FAFC] font-display break-words">
-              Hi, I'm <span className="bg-gradient-to-r from-white via-[#F8FAFC] to-[#94A3B8] bg-clip-text text-transparent">{PERSONAL_INFO.name}</span>
-            </h1>
-            <p className="text-lg xs:text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-[#94A3B8] leading-snug sm:leading-tight max-w-2xl mx-auto">
-              <span className="text-[#6366F1]">Python</span> &amp; <span className="text-[#8B5CF6]">Django</span> Developer{' '}
-              <span className="text-[#F8FAFC] inline">
-                building <span className="text-[#06B6D4] underline decoration-[#06B6D4]/30 underline-offset-4">AI-powered</span> applications.
-              </span>
-            </p>
+          <div className="flex items-center gap-2 text-[#F2F0E9]/68">
+            <MapPin className="w-3.5 h-3.5 text-[#526BFF]" />
+            <span>{PERSONAL_INFO.location}</span>
           </div>
+        </motion.div>
 
-          {/* Technology Emphasis Pills */}
-          <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 pt-1 font-mono text-[11px] sm:text-xs">
-            <span className="px-2.5 sm:px-3 py-1 rounded-md bg-[#6366F1]/10 border border-[#6366F1]/30 text-[#6366F1] font-medium">
-              # Python
-            </span>
-            <span className="px-2.5 sm:px-3 py-1 rounded-md bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 text-[#8B5CF6] font-medium">
-              # Django &amp; DRF
-            </span>
-            <span className="px-2.5 sm:px-3 py-1 rounded-md bg-[#06B6D4]/10 border border-[#06B6D4]/30 text-[#06B6D4] font-medium">
-              # AI / LLM / RAG
-            </span>
-            <span className="px-2.5 sm:px-3 py-1 rounded-md bg-white/5 border border-white/10 text-[#94A3B8]">
-              # REST APIs
-            </span>
-          </div>
-
-          {/* Description */}
-          <p className="text-[#94A3B8] text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            {PERSONAL_INFO.bioSummary}
-          </p>
-
-          {/* Action Buttons: Stacked on mobile, row on tablet/desktop */}
-          <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto max-w-xs sm:max-w-none">
-            <a
-              href="#projects"
-              onClick={(e) => handleScrollTo(e, 'projects')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#6366F1] via-[#7C3AED] to-[#8B5CF6] hover:opacity-95 shadow-[0_4px_25px_rgba(99,102,241,0.35)] transition-all hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
+        {/* Asymmetrical Split Hero (Mobile stacks Orbital Engine directly under Hero text) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Editorial Typography & CTAs */}
+          <div className="lg:col-span-7 space-y-7 sm:space-y-9">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-4"
             >
-              <span>View My Work</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#526BFF] font-semibold">
+                Backend Systems · Full-Stack Web · Applied AI
+              </p>
 
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Pradipsinh_Jadeja_Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] bg-[#0D1117] hover:bg-[#151D28] border border-white/10 hover:border-[#6366F1]/40 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
-            >
-              <Download className="w-4 h-4 text-[#06B6D4]" />
-              <span>Download Resume</span>
-            </a>
+              <h1 className="font-display font-extrabold text-[2.5rem] sm:text-6xl lg:text-[4.35rem] leading-[0.98] tracking-[-0.03em] text-[#F2F0E9]">
+                I Build{' '}
+                <span className="text-[#C5FF45] italic font-semibold">Intelligent</span>{' '}
+                Digital Experiences.
+              </h1>
+            </motion.div>
 
-            <a
-              href="#contact"
-              onClick={(e) => handleScrollTo(e, 'contact')}
-              className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-[#94A3B8] hover:text-[#06B6D4] transition-colors group px-3 py-2 w-full sm:w-auto"
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="text-base sm:text-lg text-[#F2F0E9]/78 max-w-2xl leading-relaxed"
             >
-              <span>Let's Connect</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+              {PERSONAL_INFO.heroIntro}
+            </motion.p>
+
+            {/* Primary & Secondary Action Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="flex flex-wrap items-center gap-3 sm:gap-4"
+            >
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#C5FF45] text-[#101114] font-display font-bold text-sm hover:bg-[#d5ff78] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+              >
+                <span>View My Work</span>
+                <ArrowDownRight className="w-4 h-4 shrink-0" />
+              </a>
+
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                download="Pradipsinh_Jadeja_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[48px] rounded-full bg-[#526BFF] text-[#F2F0E9] font-semibold text-sm hover:bg-[#667cff] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Download Resume</span>
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[48px] rounded-full border border-[#F2F0E9]/20 text-[#F2F0E9] font-medium text-sm hover:border-[#C5FF45] hover:text-[#C5FF45] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>Contact Me</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] text-xs font-mono text-[#F2F0E9]/65 hover:text-[#C5FF45] transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Preview CV</span>
+              </button>
+            </motion.div>
           </div>
 
+          {/* Interactive 3D Object — always visible on mobile (<768px centered max-w-[360px]) and desktop */}
+          <div className="lg:col-span-5 w-full flex justify-center">
+            <Hero3DCanvas />
+          </div>
         </div>
 
-        {/* Hero Stats Section */}
-        <div className="mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+        {/* Architectural Vertical-Ruled Stats Strip (Unboxed Editorial Columns) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-14 sm:mt-20 pt-8 border-t border-[#F2F0E9]/14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0"
+        >
           {HERO_STATS.map((stat, idx) => (
             <div
-              key={idx}
-              className="glass-card rounded-xl sm:rounded-2xl p-3.5 sm:p-4 md:p-5 border border-white/5 relative overflow-hidden group flex flex-col justify-between"
+              key={stat.value}
+              className={`${
+                idx !== 0 ? 'lg:border-l lg:border-[#F2F0E9]/14 lg:pl-7' : ''
+              } lg:pr-6 space-y-1.5`}
             >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/5 to-transparent rounded-bl-full pointer-events-none" />
-              <div className="space-y-1">
-                <div className="text-xl sm:text-2xl md:text-3xl font-bold font-display text-[#F8FAFC] tracking-tight flex items-baseline gap-1 group-hover:text-[#6366F1] transition-colors">
-                  {stat.value}
-                </div>
-                <div className="text-xs sm:text-sm font-medium text-[#94A3B8] leading-snug min-h-[2.25rem] flex items-center">
-                  {stat.label}
-                </div>
-                {stat.highlight && (
-                  <div className="text-[10px] md:text-[11px] font-mono text-[#06B6D4] uppercase tracking-wider pt-0.5 truncate">
-                    {stat.highlight}
-                  </div>
-                )}
+              <div className="font-mono text-[11px] uppercase tracking-widest text-[#C5FF45]">
+                0{idx + 1} · {stat.highlight}
               </div>
+              <div className="font-display font-bold text-lg sm:text-xl text-[#F2F0E9]">
+                {stat.value}
+              </div>
+              <div className="text-xs text-[#F2F0E9]/65 leading-relaxed">{stat.label}</div>
             </div>
           ))}
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

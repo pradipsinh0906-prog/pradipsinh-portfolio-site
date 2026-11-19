@@ -1,102 +1,164 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { Briefcase, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolioData';
-import { Calendar, MapPin, Building, CheckCircle2, ArrowUpRight } from 'lucide-react';
 
 export const Experience: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<string>(EXPERIENCES[0]?.id ?? '');
+
   return (
-    <section id="experience" className="py-14 sm:py-16 md:py-24 lg:py-28 bg-[#0D1117] relative scroll-mt-20 overflow-hidden">
-      {/* Top subtle gradient divider line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/30 to-transparent pointer-events-none" />
-
-      {/* Subtle ambient light */}
-      <div className="absolute top-1/2 right-0 w-80 h-80 bg-[#8B5CF6]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section
+      id="experience"
+      className="surface-light py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28 border-y border-[#101114]/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="mb-10 sm:mb-14 space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8B5CF6] uppercase tracking-wider font-semibold">
-            <span className="text-[#8B5CF6]">//</span>
-            <span>EXPERIENCE</span>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#101114]/14"
+        >
+          <div className="space-y-2">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#526BFF] font-semibold block">
+              03 · Work Experience
+            </span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#101114]">
+              Career Timeline &amp; Production Systems
+            </h2>
           </div>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold font-display tracking-tight text-[#F8FAFC]">
-            Professional Experience
-          </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-2xl">
-            Real industry engineering roles focusing on web platforms, REST APIs, and production maintenance.
+
+          <p className="text-sm sm:text-base text-[#101114]/70 max-w-md">
+            Hands-on engineering across full-stack Python &amp; Django applications and production Magento 2 storefronts.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Vertical Timeline */}
-        <div className="relative border-l border-white/10 ml-2 sm:ml-6 space-y-8 sm:space-y-12">
-          {EXPERIENCES.map((exp, idx) => (
-            <div key={exp.id} className="relative pl-4 sm:pl-10 group">
-              
-              {/* Timeline Marker Node */}
-              <div className="absolute -left-[9px] top-2 sm:top-1.5 w-4 h-4 rounded-full bg-[#0D1117] border-2 border-[#6366F1] group-hover:border-[#06B6D4] group-hover:scale-125 transition-all shadow-[0_0_10px_rgba(99,102,241,0.5)]" />
+        {/* Interactive Career Timeline */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Sticky Role Index */}
+          <div className="lg:col-span-4 space-y-3">
+            <div className="font-mono text-[11px] uppercase tracking-widest text-[#101114]/55 mb-3">
+              Select Role to Highlight
+            </div>
+            {EXPERIENCES.map((exp, idx) => {
+              const isSelected = selectedId === exp.id;
+              return (
+                <button
+                  key={exp.id}
+                  type="button"
+                  onClick={() => setSelectedId(exp.id)}
+                  className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#101114] text-[#F2F0E9] border-[#101114] shadow-lg'
+                      : 'bg-[#FAF8F3] text-[#101114] border-[#101114]/12 hover:border-[#526BFF]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span
+                      className={`font-mono text-[11px] uppercase tracking-wider font-semibold ${
+                        isSelected ? 'text-[#C5FF45]' : 'text-[#526BFF]'
+                      }`}
+                    >
+                      0{idx + 1} · {exp.period}
+                    </span>
+                  </div>
+                  <div className="font-display font-bold text-lg">{exp.role}</div>
+                  <div
+                    className={`text-xs mt-1 ${
+                      isSelected ? 'text-[#F2F0E9]/72' : 'text-[#101114]/65'
+                    }`}
+                  >
+                    {exp.company} · {exp.location}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-              {/* Timeline Card Content */}
-              <div className="glass-card rounded-2xl p-4 sm:p-6 md:p-8 border border-white/5 hover:border-[#6366F1]/30 transition-all">
-                
-                {/* Header row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 pb-4 border-b border-white/5">
-                  <div>
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold font-display text-[#F8FAFC] tracking-tight">
-                      {exp.role}
-                    </h3>
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm text-[#94A3B8] mt-1">
-                      <span className="text-[#6366F1] font-semibold flex items-center gap-1.5">
-                        <Building className="w-4 h-4 text-[#6366F1] shrink-0" />
-                        <span>{exp.company}</span>
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 shrink-0" />
-                        <span>{exp.location}</span>
-                      </span>
+          {/* Right Vertical Timeline Feed */}
+          <div className="lg:col-span-8 relative pl-6 sm:pl-10 border-l border-[#101114]/18 space-y-10">
+            {EXPERIENCES.map((exp, idx) => {
+              const isHighlighted = selectedId === exp.id;
+              return (
+                <motion.article
+                  key={exp.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  onClick={() => setSelectedId(exp.id)}
+                  className={`relative rounded-2xl p-6 sm:p-8 border transition-all cursor-pointer ${
+                    isHighlighted
+                      ? 'bg-[#FAF8F3] border-[#526BFF] shadow-[0_20px_42px_-24px_rgba(82,107,255,0.38)]'
+                      : 'bg-[#FAF8F3]/75 border-[#101114]/12 hover:border-[#101114]/30'
+                  }`}
+                >
+                  {/* Timeline Node Marker */}
+                  <span
+                    className={`absolute -left-[31px] sm:-left-[47px] top-8 w-3.5 h-3.5 rounded-full border-2 transition-colors ${
+                      isHighlighted
+                        ? 'bg-[#C5FF45] border-[#101114]'
+                        : 'bg-[#526BFF] border-[#F2F0E9]'
+                    }`}
+                  />
+
+                  <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#101114]/10">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#526BFF] font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Briefcase className="w-3.5 h-3.5" />
+                          <span>{exp.company}</span>
+                        </span>
+                        <span className="text-[#101114]/25">/</span>
+                        <span className="inline-flex items-center gap-1 text-[#101114]/65 font-normal">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{exp.location}</span>
+                        </span>
+                      </div>
+                      <h3 className="font-display font-extrabold text-2xl text-[#101114]">
+                        {exp.role}
+                      </h3>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#101114] bg-[#C5FF45] px-3 py-1.5 rounded-full shrink-0">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>{exp.period}</span>
                     </div>
                   </div>
 
-                  {/* Period Badge */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20 text-[#6366F1] font-mono text-[11px] sm:text-xs self-start sm:self-auto">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>{exp.period}</span>
-                  </div>
-                </div>
-
-                {/* Responsibilities list */}
-                <div className="space-y-2.5 mb-6">
-                  {exp.responsibilities.map((resp, rIdx) => (
-                    <div key={rIdx} className="flex items-start gap-3 text-sm text-[#94A3B8] leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0 mt-1" />
-                      <span>{resp}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Technology Tags */}
-                <div>
-                  <div className="text-[11px] font-mono text-[#94A3B8] uppercase tracking-wider mb-2">
-                    Technologies Employed:
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {exp.technologies.map((tech, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2.5 py-1 rounded-md bg-[#0D1117] border border-white/10 text-xs font-mono text-[#F8FAFC]"
+                  {/* Responsibilities */}
+                  <ul className="mt-5 space-y-2.5">
+                    {exp.responsibilities.map((item, rIdx) => (
+                      <li
+                        key={rIdx}
+                        className="flex items-start gap-2.5 text-sm text-[#101114]/82 leading-relaxed"
                       >
-                        {tech}
-                      </span>
+                        <CheckCircle2 className="w-4 h-4 text-[#526BFF] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Technology Strip */}
+                  <div className="mt-6 pt-4 border-t border-[#101114]/10 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono text-[#101114]/70">
+                    <span className="uppercase tracking-wider text-[11px] font-semibold text-[#101114]/45">
+                      Stack:
+                    </span>
+                    {exp.technologies.map((tech, tIdx) => (
+                      <React.Fragment key={tech}>
+                        <span className="font-medium text-[#101114]">{tech}</span>
+                        {tIdx < exp.technologies.length - 1 && (
+                          <span className="text-[#101114]/25">·</span>
+                        )}
+                      </React.Fragment>
                     ))}
                   </div>
-                </div>
-
-              </div>
-
-            </div>
-          ))}
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
-
       </div>
     </section>
   );

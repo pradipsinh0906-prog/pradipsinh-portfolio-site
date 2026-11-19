@@ -1,132 +1,255 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  Terminal,
+  Code,
+  FileCode,
+  Binary,
+  Cpu,
+  Server,
+  ShoppingBag,
+  Network,
+  Layout,
+  Palette,
+  Columns,
+  Sparkles,
+  Database,
+  HardDrive,
+  FolderGit2,
+  GitBranch,
+  Github,
+  FolderTree,
+  CheckSquare,
+  Brain,
+  MessageSquareCode,
+  Search,
+  ShieldCheck,
+  Bot,
+  Workflow,
+} from 'lucide-react';
 import { SKILLS } from '../data/portfolioData';
-import { Skill, SkillLevel } from '../types/portfolio';
-import { DynamicIcon } from './DynamicIcon';
-import { Sparkles, Terminal } from 'lucide-react';
+import { SkillCategory } from '../types/portfolio';
+
+type UIFilterCategory =
+  | 'All'
+  | 'Programming Languages'
+  | 'Backend Development'
+  | 'Frontend Development'
+  | 'Databases'
+  | 'Tools & Workflow'
+  | 'AI & Automation';
+
+const FILTER_OPTIONS: { label: UIFilterCategory; dataCategory: 'All' | SkillCategory }[] = [
+  { label: 'All', dataCategory: 'All' },
+  { label: 'Programming Languages', dataCategory: 'Programming Languages' },
+  { label: 'Backend Development', dataCategory: 'Backend Development' },
+  { label: 'Frontend Development', dataCategory: 'Frontend Development' },
+  { label: 'Databases', dataCategory: 'Database' },
+  { label: 'Tools & Workflow', dataCategory: 'Tools & Workflow' },
+  { label: 'AI & Automation', dataCategory: 'AI & Automation' },
+];
+
+const iconLookup: Record<string, React.ReactNode> = {
+  Terminal: <Terminal className="w-4 h-4" />,
+  Code: <Code className="w-4 h-4" />,
+  FileCode: <FileCode className="w-4 h-4" />,
+  Binary: <Binary className="w-4 h-4" />,
+  Cpu: <Cpu className="w-4 h-4" />,
+  Server: <Server className="w-4 h-4" />,
+  ShoppingBag: <ShoppingBag className="w-4 h-4" />,
+  Network: <Network className="w-4 h-4" />,
+  Layout: <Layout className="w-4 h-4" />,
+  Palette: <Palette className="w-4 h-4" />,
+  Columns: <Columns className="w-4 h-4" />,
+  Sparkles: <Sparkles className="w-4 h-4" />,
+  Database: <Database className="w-4 h-4" />,
+  HardDrive: <HardDrive className="w-4 h-4" />,
+  FolderGit2: <FolderGit2 className="w-4 h-4" />,
+  GitBranch: <GitBranch className="w-4 h-4" />,
+  Github: <Github className="w-4 h-4" />,
+  FolderTree: <FolderTree className="w-4 h-4" />,
+  CheckSquare: <CheckSquare className="w-4 h-4" />,
+  Brain: <Brain className="w-4 h-4" />,
+  MessageSquareCode: <MessageSquareCode className="w-4 h-4" />,
+  Search: <Search className="w-4 h-4" />,
+  ShieldCheck: <ShieldCheck className="w-4 h-4" />,
+  Bot: <Bot className="w-4 h-4" />,
+  Workflow: <Workflow className="w-4 h-4" />,
+};
 
 export const Skills: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [activeFilter, setActiveFilter] = useState<UIFilterCategory>('All');
+  const [allMinHeight, setAllMinHeight] = useState<number | undefined>(undefined);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const lastViewportWidthRef = useRef<number>(
+    typeof window !== 'undefined' ? window.innerWidth : 0
+  );
 
-  const categories = ['All', 'Programming', 'Backend', 'AI', 'Database', 'Frontend', 'Tools'];
+  // Preserve "All" content height so filtering never shrinks the section or shifts content below
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
 
-  const filteredSkills = selectedCategory === 'All'
-    ? SKILLS
-    : SKILLS.filter((s) => s.category === selectedCategory);
+    const measure = () => {
+      if (activeFilter === 'All') {
+        const h = el.getBoundingClientRect().height;
+        if (h > 0) setAllMinHeight(Math.ceil(h));
+      }
+    };
 
-  const getLevelBadgeClass = (level: string) => {
-    switch (level) {
-      case 'Core':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-medium';
-      case 'Strong':
-        return 'bg-[#6366F1]/15 text-[#818CF8] border-[#6366F1]/30 font-medium';
-      case 'Working Knowledge':
-        return 'bg-[#06B6D4]/10 text-[#06B6D4] border-[#06B6D4]/30';
-      default:
-        return 'bg-white/5 text-[#94A3B8] border-white/10';
-    }
+    measure();
+
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    observer?.observe(el);
+
+    const onResize = () => {
+      if (window.innerWidth !== lastViewportWidthRef.current) {
+        lastViewportWidthRef.current = window.innerWidth;
+        if (activeFilter !== 'All') {
+          setAllMinHeight(undefined);
+        } else {
+          measure();
+        }
+      }
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', onResize);
+    };
+  }, [activeFilter]);
+
+  const handleFilterClick = (label: UIFilterCategory) => {
+    if (label === activeFilter) return;
+    setActiveFilter(label);
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent('portfolio-layout-change'));
+    });
   };
 
+  const activeGroups = FILTER_OPTIONS.filter(
+    (opt) => opt.dataCategory !== 'All' && (activeFilter === 'All' || activeFilter === opt.label)
+  );
+
   return (
-    <section id="skills" className="py-14 sm:py-16 md:py-24 lg:py-28 bg-[#080B12] relative scroll-mt-20 overflow-hidden">
-      {/* Top subtle gradient divider line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent pointer-events-none" />
-
-      {/* Subtle ambient light */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-[#6366F1]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#6366F1] uppercase tracking-wider font-semibold">
-              <span className="text-[#6366F1]">//</span>
-              <span>SKILLS</span>
+    <section
+      id="skills"
+      className="surface-dark py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 md:pb-10 border-b border-[#F2F0E9]/14"
+        >
+          <div className="space-y-3">
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5FF45] font-semibold">
+              02 · Technical Skills
             </div>
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold font-display tracking-tight text-[#F8FAFC]">
-              Skills &amp; Capabilities
+            <h2 className="font-display font-extrabold text-3xl md:text-5xl tracking-tight text-[#F2F0E9]">
+              Engineering Stack &amp; Core Tools
             </h2>
-            <p className="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-xl">
-              Categorized by domain proficiency without superficial percentage ratings.
-            </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#0D1117] border border-white/5 self-start md:self-auto max-w-full overflow-x-auto">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
+          <p className="text-sm sm:text-base text-[#F2F0E9]/68 max-w-md">
+            Structured across backend frameworks, relational database engines, version control tooling, and applied LLM orchestration.
+          </p>
+        </motion.div>
+
+        {/* Horizontally Scrollable Mobile Filter Chips Row (Exact w-max edge-to-edge pattern) */}
+        <div
+          role="tablist"
+          aria-label="Filter technical skills by category"
+          className="-mx-5 sm:mx-0 mt-7 mb-7 overflow-x-auto px-5 sm:px-0 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div className="flex w-max gap-2">
+            {FILTER_OPTIONS.map((opt) => {
+              const isSelected = activeFilter === opt.label;
               return (
                 <button
-                  key={cat}
+                  key={opt.label}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
-                    active
-                      ? 'bg-[#6366F1] text-white shadow-[0_0_12px_rgba(99,102,241,0.4)]'
-                      : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleFilterClick(opt.label)}
+                  className={`whitespace-nowrap rounded-full border px-4 min-h-[44px] text-sm transition-colors duration-200 touch-manipulation cursor-pointer select-none ${
+                    isSelected
+                      ? 'bg-[#C5FF45] text-[#101114] border-[#C5FF45] font-semibold'
+                      : 'bg-[#181A20] border-[#F2F0E9]/15 text-[#F2F0E9]/80 hover:border-[#F2F0E9]/40 hover:text-[#F2F0E9]'
                   }`}
                 >
-                  {cat}
+                  {opt.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-          {filteredSkills.map((skill, idx) => (
-            <div
-              key={idx}
-              className="glass-card rounded-xl p-4 border border-white/5 flex flex-col justify-between group hover:border-[#6366F1]/40 transition-all duration-300 relative overflow-hidden"
+        {/* Stabilized Filtered Content Wrapper (Min-height equals "All" state, AnimatePresence mode="wait" prevents overlap) */}
+        <div
+          style={{ minHeight: allMinHeight ? `${allMinHeight}px` : undefined }}
+          className="transition-[min-height] duration-300 ease-out"
+        >
+          <AnimatePresence
+            mode="wait"
+            initial={false}
+            onExitComplete={() => {
+              window.dispatchEvent(new CustomEvent('portfolio-layout-change'));
+            }}
+          >
+            <motion.div
+              key={activeFilter}
+              ref={activeFilter === 'All' ? contentRef : undefined}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="divide-y divide-[#F2F0E9]/12 border-t border-b border-[#F2F0E9]/12"
             >
-              {/* Category indicator hint */}
-              <div className="flex items-start justify-between gap-2 mb-3">
-                <div className="w-9 h-9 rounded-lg bg-[#0D1117] border border-white/10 flex items-center justify-center text-[#94A3B8] group-hover:text-[#6366F1] group-hover:border-[#6366F1]/30 transition-colors">
-                  <DynamicIcon name={skill.iconName} className="w-4 h-4" />
-                </div>
-                <span className="font-mono text-[9px] text-[#94A3B8] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5">
-                  {skill.category}
-                </span>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-semibold text-[#F8FAFC] tracking-tight group-hover:text-white transition-colors">
-                  {skill.name}
-                </h4>
-                <div className="mt-2.5">
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-full font-mono text-[10px] border ${getLevelBadgeClass(
-                      skill.level
-                    )}`}
+              {activeGroups.map((group, idx) => {
+                const items = SKILLS.filter((s) => s.category === group.dataCategory);
+                return (
+                  <div
+                    key={group.label}
+                    className="py-6 md:py-8 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-8 items-start"
                   >
-                    {skill.level}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+                    {/* Domain Name on Top on Mobile (<768px), Left Column on Desktop (>=768px) */}
+                    <div className="w-full md:col-span-4 space-y-1">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#526BFF]">
+                        0{idx + 1} · Domain
+                      </span>
+                      <h3 className="font-display font-bold text-xl md:text-2xl text-[#F2F0E9]">
+                        {group.label}
+                      </h3>
+                    </div>
 
-        {/* Legend note */}
-        <div className="mt-10 p-4 rounded-xl bg-[#0D1117]/60 border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#94A3B8]">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[#F8FAFC]">Proficiency Guide:</span>
-            <span>Reflects honest, verifiable proficiency without superficial percentage ratings.</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-[11px]">
-            <span className="inline-flex items-center gap-1.5 text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" /> Core
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#818CF8]">
-              <span className="w-2 h-2 rounded-full bg-[#6366F1]" /> Strong
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#06B6D4]" title="Conceptual understanding, applied via AI-assisted development">
-              <span className="w-2 h-2 rounded-full bg-[#06B6D4]" /> Working Knowledge (Conceptual understanding, applied via AI-assisted development)
-            </span>
-          </div>
+                    {/* Skill Chips Full Width Wrapping Below Domain Name */}
+                    <div className="w-full md:col-span-8 flex flex-wrap gap-2">
+                      {items.map((skill) => (
+                        <div
+                          key={`${skill.category}-${skill.name}`}
+                          className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#16181D] border border-[#F2F0E9]/12 hover:border-[#C5FF45]/60 hover:bg-[#1B1E25] transition-colors"
+                        >
+                          <span className="text-[#526BFF] group-hover:text-[#C5FF45] transition-colors shrink-0">
+                            {iconLookup[skill.iconName] || <Terminal className="w-4 h-4" />}
+                          </span>
+                          <span className="text-sm font-medium text-[#F2F0E9] whitespace-nowrap">
+                            {skill.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
         </div>
-
       </div>
     </section>
   );

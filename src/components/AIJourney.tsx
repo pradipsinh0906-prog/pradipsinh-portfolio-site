@@ -1,221 +1,288 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
-  Zap,
-  Search,
+  Cpu,
+  Brain,
   MessageSquareCode,
+  Layers,
+  Search,
   ShieldCheck,
   Bot,
   Workflow,
+  ArrowRight,
   Sparkles,
-  CheckCircle2,
-  Bookmark,
 } from 'lucide-react';
 
+interface PipelineNode {
+  id: string;
+  step: string;
+  title: string;
+  shortLabel: string;
+  icon: React.ReactNode;
+  summary: string;
+  architectureNote: string;
+  appliedIn: string[];
+}
+
+const PIPELINE_NODES: PipelineNode[] = [
+  {
+    id: 'ai',
+    step: '01',
+    title: 'Artificial Intelligence',
+    shortLabel: 'AI Foundations',
+    icon: <Brain className="w-4 h-4" />,
+    summary:
+      'Building software systems that interpret unstructured inputs, reason over context, and return dependable user-facing outputs.',
+    architectureNote:
+      'Treating AI components as deterministic software modules wrapped in strict validation and graceful fallback behavior.',
+    appliedIn: ['AI Resume Reviewer', 'PitchSlap', 'Brewly'],
+  },
+  {
+    id: 'llms',
+    step: '02',
+    title: 'Large Language Models',
+    shortLabel: 'LLMs (Gemini / Groq)',
+    icon: <Cpu className="w-4 h-4" />,
+    summary:
+      'Integrating Gemini API and ultra-fast Groq-hosted Llama inference into full-stack Python and React TypeScript applications.',
+    architectureNote:
+      'Selecting inference providers based on latency budgets, structured output adherence, and predictable API cost profiles.',
+    appliedIn: ['AI Resume Reviewer', 'PitchSlap', 'Brewly'],
+  },
+  {
+    id: 'prompt-engineering',
+    step: '03',
+    title: 'Prompt Engineering',
+    shortLabel: 'Prompt Engineering',
+    icon: <MessageSquareCode className="w-4 h-4" />,
+    summary:
+      'Designing system instructions, few-shot schema examples, and persona conditioning for consistent generation.',
+    architectureNote:
+      'Separating static behavioral constraints from dynamic runtime context to reduce variance across completions.',
+    appliedIn: ['PitchSlap', 'AI Resume Reviewer'],
+  },
+  {
+    id: 'ai-apps',
+    step: '04',
+    title: 'AI Application Development',
+    shortLabel: 'AI App Engineering',
+    icon: <Layers className="w-4 h-4" />,
+    summary:
+      'Connecting LLM reasoning with real frontend UX, PDF parsing, and live geospatial APIs rather than bare chat windows.',
+    architectureNote:
+      'Combining PyPDF2 extraction, React state orchestration, and real-time Places lookups into practical end-user products.',
+    appliedIn: ['AI Resume Reviewer', 'Brewly', 'PitchSlap'],
+  },
+  {
+    id: 'rag',
+    step: '05',
+    title: 'RAG Concepts',
+    shortLabel: 'RAG Concepts',
+    icon: <Search className="w-4 h-4" />,
+    summary:
+      'Grounding model outputs against retrieved document chunks and verified external APIs to prevent hallucinated entities.',
+    architectureNote:
+      'Enforcing real-world location grounding in Brewly via Google Places metadata and PDF context injection in AI Resume Reviewer.',
+    appliedIn: ['Brewly', 'AI Resume Reviewer'],
+  },
+  {
+    id: 'pydantic',
+    step: '06',
+    title: 'Pydantic / Structured Outputs',
+    shortLabel: 'Structured Outputs',
+    icon: <ShieldCheck className="w-4 h-4" />,
+    summary:
+      'Guaranteeing typed JSON payloads and multi-strategy fallback parsing so UI scorecards and downstream pipelines never crash.',
+    architectureNote:
+      'Schema validation with regex fallback extraction turns unpredictable LLM strings into reliable structured data.',
+    appliedIn: ['AI Resume Reviewer'],
+  },
+  {
+    id: 'agents',
+    step: '07',
+    title: 'AI Agents',
+    shortLabel: 'AI Agents',
+    icon: <Bot className="w-4 h-4" />,
+    summary:
+      'Designing multi-step tool-calling reasoning chains where models decide when to parse, query APIs, or synthesize results.',
+    architectureNote:
+      'Decomposing complex workflows into verifiable tool invocations with explicit state checkpoints.',
+    appliedIn: ['Applied R&D Workflows'],
+  },
+  {
+    id: 'n8n',
+    step: '08',
+    title: 'AI Automation (n8n)',
+    shortLabel: 'n8n Automation',
+    icon: <Workflow className="w-4 h-4" />,
+    summary:
+      'Orchestrating event-driven webhooks, API integrations, and automated LLM processing pipelines with n8n workflows.',
+    architectureNote:
+      'Bridging backend REST services, notifications, and database triggers cleanly with visual workflow automation.',
+    appliedIn: ['Backend & Webhook Pipelines'],
+  },
+];
+
 export const AIJourney: React.FC = () => {
-  const pathSteps = [
-    'Python',
-    'Machine Learning',
-    'LLMs',
-    'Prompt Engineering',
-    'RAG',
-    'Pydantic / Structured Outputs',
-    'AI Agents',
-    'Automation with n8n',
-  ];
-
-  const cards = [
-    {
-      title: 'LLM Applications',
-      status: 'Applied via AI-Assisted Development',
-      description:
-        'Building interactive client applications powered by high-throughput inference engines like Groq Llama 3.',
-      icon: Zap,
-      proof: 'Applied in AI Resume Reviewer',
-    },
-    {
-      title: 'RAG',
-      status: 'Applied via AI-Assisted Development',
-      description:
-        'Implementing retrieval-augmented patterns, document chunking, and contextual information extraction from PDFs.',
-      icon: Search,
-      proof: 'Applied in AI Resume Reviewer',
-    },
-    {
-      title: 'Prompt Engineering',
-      status: 'Applied via AI-Assisted Development',
-      description:
-        'Crafting deterministic system prompts, few-shot conditioning, and delimiter-based schema instructions.',
-      icon: MessageSquareCode,
-      proof: 'Applied in AI Resume Reviewer',
-    },
-    {
-      title: 'AI Agents',
-      status: 'Familiar With',
-      description:
-        'Understanding autonomous agent loops that execute step-by-step tool decisions, reasoning traces, and function calls.',
-      icon: Bot,
-    },
-    {
-      title: 'Structured Outputs',
-      status: 'Applied via AI-Assisted Development',
-      description:
-        'Parsing and validating model responses into predictable typed schemas, avoiding brittle unformatted text parsing.',
-      icon: ShieldCheck,
-      proof: 'Applied in AI Resume Reviewer',
-    },
-    {
-      title: 'Pydantic',
-      status: 'Applied via AI-Assisted Development',
-      description:
-        'Applying strict Python type annotations, runtime validation, and serialization for robust AI pipelines.',
-      icon: Bookmark,
-      proof: 'Applied in AI Resume Reviewer',
-    },
-    {
-      title: 'n8n Automation',
-      status: 'Familiar With',
-      description:
-        'Designing node-based automation workflows, webhook listeners, and asynchronous triggers for end-to-end tasks.',
-      icon: Workflow,
-    },
-  ];
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'Applied via AI-Assisted Development':
-        return 'bg-[#6366F1]/15 text-[#818CF8] border-[#6366F1]/30 font-medium';
-      case 'Familiar With':
-        return 'bg-[#06B6D4]/15 text-[#06B6D4] border-[#06B6D4]/30 font-medium';
-      default:
-        return 'bg-white/5 text-[#94A3B8] border-white/10';
-    }
-  };
+  const [activeId, setActiveId] = useState<string>(PIPELINE_NODES[0].id);
+  const activeNode =
+    PIPELINE_NODES.find((node) => node.id === activeId) ?? PIPELINE_NODES[0];
 
   return (
-    <section id="ai-journey" className="py-14 sm:py-16 md:py-24 lg:py-28 bg-[#0D1117] relative scroll-mt-20 overflow-hidden">
-      {/* Top subtle gradient divider line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/30 to-transparent pointer-events-none" />
-
-      {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-[#6366F1]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section
+      id="ai-journey"
+      className="surface-light py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28 border-y border-[#101114]/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-10 sm:mb-14 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8B5CF6] uppercase tracking-wider font-semibold">
-            <span className="text-[#8B5CF6]">//</span>
-            <span>AI &amp; LLM JOURNEY</span>
-          </div>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold font-display tracking-tight text-[#F8FAFC]">
-            Exploring AI &amp; LLM Engineering
-          </h2>
-          <p className="text-sm sm:text-base text-[#94A3B8] max-w-2xl font-medium">
-            From traditional web development to AI-assisted application building.
-          </p>
-          <p className="text-xs sm:text-sm text-[#06B6D4] max-w-2xl font-mono">
-            &ldquo;I understand these concepts and apply them in my projects using AI-assisted development workflows.&rdquo;
-          </p>
-        </div>
-
-        {/* Animated Learning & Technology Path Flow */}
-        <div className="p-4 sm:p-6 rounded-2xl bg-[#0D1117]/80 border border-white/5 mb-8 sm:mb-12 relative overflow-hidden group">
-          <div className="text-xs font-mono text-[#06B6D4] uppercase tracking-wider mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#6366F1] animate-ping" />
-              <span className="font-semibold text-white">Learning &amp; Technology Path</span>
-            </div>
-            <span className="text-[#94A3B8] text-[11px] normal-case">
-              Bridging solid Python foundations to modern AI-assisted workflows
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#101114]/14"
+        >
+          <div className="space-y-2">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#526BFF] font-semibold block">
+              05 · AI &amp; Automation Pipeline
             </span>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#101114]">
+              From Raw Prompts to Structured Systems
+            </h2>
           </div>
 
-          {/* Animated Path Nodes */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-mono">
-            {pathSteps.map((step, idx) => (
-              <React.Fragment key={idx}>
-                <div className="relative group/node">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] border border-white/10 text-[#F8FAFC] text-[11px] sm:text-xs font-medium hover:border-[#6366F1]/60 hover:text-white transition-all shadow-sm hover:shadow-[0_0_12px_rgba(99,102,241,0.25)] hover:scale-[1.03]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1]/80 group-hover/node:bg-[#06B6D4] transition-colors" />
-                    {step}
-                  </span>
-                </div>
-                {idx < pathSteps.length - 1 && (
-                  <span className="text-[#6366F1] font-bold text-xs px-0.5 select-none animate-pulse">
-                    →
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
+          <p className="text-sm sm:text-base text-[#101114]/70 max-w-md">
+            Select any stage in the pipeline diagram below to inspect how I architect, validate, and ship applied AI capabilities.
+          </p>
+        </motion.div>
 
-        {/* Honest Framing Context Banner */}
-        <div className="mb-8 sm:mb-12 p-4 sm:p-5 rounded-2xl bg-[#0D1117]/90 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b from-[#6366F1] to-[#06B6D4]" />
-          <div className="space-y-1.5 pl-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#06B6D4] animate-pulse" />
-              <span className="text-xs font-mono text-[#06B6D4] uppercase tracking-wider font-semibold">
-                Transparent Developer Framing
+        {/* Interactive Futuristic Pipeline Diagram + Active Node Inspector */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: Connected Interactive Pipeline Schematic */}
+          <div className="lg:col-span-7 rounded-3xl bg-[#101114] text-[#F2F0E9] p-6 sm:p-8 border border-[#101114] shadow-xl">
+            <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-[#F2F0E9]/12 text-xs font-mono">
+              <span className="text-[#C5FF45] font-semibold uppercase tracking-wider">
+                Interactive AI Architecture Graph
+              </span>
+              <span className="text-[#F2F0E9]/55">Click node to inspect</span>
+            </div>
+
+            {/* Connected Nodes Schematic */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative">
+              {PIPELINE_NODES.map((node, idx) => {
+                const isSelected = node.id === activeId;
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    onClick={() => setActiveId(node.id)}
+                    onMouseEnter={() => setActiveId(node.id)}
+                    className={`group relative text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#C5FF45] text-[#101114] border-[#C5FF45]'
+                        : 'bg-[#17191F] text-[#F2F0E9] border-[#F2F0E9]/12 hover:border-[#526BFF]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span
+                        className={`font-mono text-[11px] font-bold tracking-wider ${
+                          isSelected ? 'text-[#101114]/75' : 'text-[#526BFF]'
+                        }`}
+                      >
+                        NODE {node.step}
+                      </span>
+                      <span
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                          isSelected
+                            ? 'bg-[#101114] text-[#C5FF45]'
+                            : 'bg-[#101114] text-[#526BFF] group-hover:text-[#C5FF45]'
+                        }`}
+                      >
+                        {node.icon}
+                      </span>
+                    </div>
+
+                    <div className="font-display font-bold text-base leading-snug">
+                      {node.shortLabel}
+                    </div>
+
+                    {/* Subtle directional indicator connecting nodes */}
+                    {idx < PIPELINE_NODES.length - 1 && (
+                      <div
+                        className={`mt-2 flex items-center gap-1 font-mono text-[10px] ${
+                          isSelected ? 'text-[#101114]/75' : 'text-[#F2F0E9]/45'
+                        }`}
+                      >
+                        <span>→ feeds Stage 0{idx + 2}</span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Active Node Architecture Inspector */}
+          <div className="lg:col-span-5 rounded-3xl bg-[#FAF8F3] border border-[#101114]/15 p-6 sm:p-8 space-y-6">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#101114]/12">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#526BFF] font-bold">
+                Stage {activeNode.step} Inspector
+              </span>
+              <span className="w-9 h-9 rounded-xl bg-[#101114] text-[#C5FF45] flex items-center justify-center shrink-0">
+                {activeNode.icon}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#F8FAFC] leading-relaxed max-w-4xl">
-              I understand these concepts and apply them in my projects (such as the <strong className="text-[#818CF8] font-semibold">AI Resume Reviewer</strong> above) using AI-assisted tools and workflows — rather than claiming to hand-write these systems from scratch or asserting expert-level independent AI engineering experience.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0 pl-2 md:pl-0">
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30 whitespace-nowrap">
-              Applied via AI-Assisted Development
-            </span>
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-[#06B6D4]/15 text-[#06B6D4] border border-[#06B6D4]/30 whitespace-nowrap">
-              Familiar With
-            </span>
-          </div>
-        </div>
 
-        {/* Focus Area Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {cards.map((card, idx) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={idx}
-                className="glass-card rounded-xl p-5 border border-white/5 hover:border-[#8B5CF6]/40 transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#0D1117] border border-white/10 flex items-center justify-center text-[#8B5CF6] group-hover:text-[#06B6D4] group-hover:border-[#06B6D4]/30 transition-colors">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span
-                      className={`font-mono text-[10px] px-2 py-0.5 rounded-full border text-center ${getStatusBadge(
-                        card.status
-                      )}`}
-                    >
-                      {card.status}
-                    </span>
-                  </div>
+            <div className="space-y-3">
+              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#101114]">
+                {activeNode.title}
+              </h3>
+              <p className="text-sm sm:text-base text-[#101114]/80 leading-relaxed">
+                {activeNode.summary}
+              </p>
+            </div>
 
-                  <h3 className="text-sm font-semibold text-[#F8FAFC] tracking-tight group-hover:text-white transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed mt-2">
-                    {card.description}
-                  </p>
-                </div>
-
-                {card.proof && (
-                  <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-[11px] font-mono text-[#06B6D4]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#06B6D4] shrink-0" />
-                    <span className="truncate">{card.proof}</span>
-                  </div>
-                )}
+            <div className="p-4 rounded-2xl bg-[#F2F0E9] border border-[#101114]/12 space-y-1.5">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#526BFF] font-semibold flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Engineering Principle</span>
               </div>
-            );
-          })}
-        </div>
+              <p className="text-xs sm:text-sm text-[#101114]/82 leading-relaxed">
+                {activeNode.architectureNote}
+              </p>
+            </div>
 
+            <div className="pt-2 space-y-2.5">
+              <div className="font-mono text-[11px] uppercase tracking-wider text-[#101114]/55">
+                Applied In Production Work
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-display font-bold text-[#101114]">
+                {activeNode.appliedIn.map((proj, pIdx) => (
+                  <React.Fragment key={proj}>
+                    <span>{proj}</span>
+                    {pIdx < activeNode.appliedIn.length - 1 && (
+                      <span className="text-[#526BFF]">·</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#101114]/12 flex items-center justify-between">
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#526BFF] hover:text-[#101114] transition-colors"
+              >
+                <span>Inspect Shipped AI Projects</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

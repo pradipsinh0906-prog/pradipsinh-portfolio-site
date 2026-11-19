@@ -1,165 +1,143 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, Terminal, Sparkles } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
   activeSection: string;
-  onOpenResume: () => void;
+  onSelectSection?: (sectionId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onOpenResume }) => {
+const NAV_LINKS = [
+  { id: 'hero', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'ai-journey', label: 'AI Journey' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, onSelectSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'ai-journey', label: 'AI Journey' },
-    { id: 'services', label: 'Services' },
-    { id: 'contact', label: 'Contact' },
-  ];
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -75;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+    onSelectSection?.(targetId);
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#080B12]/85 backdrop-blur-md border-b border-white/5 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2">
-          {/* Brand Logo */}
+    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <div
+        className={`pointer-events-auto max-w-6xl mx-auto rounded-full transition-colors duration-200 border ${
+          isScrolled
+            ? 'bg-[#101114]/96 md:bg-[#101114]/90 md:backdrop-blur-md border-[#F2F0E9]/16 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+            : 'bg-[#101114]/92 md:bg-[#101114]/80 md:backdrop-blur-sm border-[#F2F0E9]/12'
+        }`}
+      >
+        <div className="flex items-center justify-between h-14 sm:h-16 px-3 sm:px-5 gap-3">
+          {/* Brand Monogram */}
           <a
             href="#hero"
-            onClick={(e) => handleNavClick(e, 'hero')}
-            className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none min-w-0"
-            aria-label="Pradipsinh Jadeja - Home"
+            onClick={(e) => handleLinkClick(e, 'hero')}
+            className="flex items-center gap-2.5 group shrink-0 touch-manipulation"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#8B5CF6] p-[1px] shadow-[0_0_15px_rgba(99,102,241,0.35)] group-hover:shadow-[0_0_20px_rgba(99,102,241,0.6)] transition-all shrink-0">
-              <div className="w-full h-full bg-[#0D1117] rounded-[11px] flex items-center justify-center text-white font-mono text-xs sm:text-sm font-semibold tracking-wider">
-                PJ
-              </div>
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-display text-xs sm:text-base font-semibold text-[#F8FAFC] tracking-tight group-hover:text-[#6366F1] transition-colors truncate max-w-[150px] sm:max-w-[260px] md:max-w-none">
-                Pradipsinh Jadeja
-              </span>
-              <span className="font-mono text-[9px] sm:text-[10px] text-[#94A3B8] flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span className="truncate max-w-[140px] sm:max-w-[240px] md:max-w-none">Python &amp; Django • AI/LLM</span>
-              </span>
-            </div>
+            <span className="w-9 h-9 rounded-full bg-[#181A20] border border-[#526BFF]/70 flex items-center justify-center font-display font-bold text-xs tracking-tight text-[#F2F0E9] group-hover:border-[#C5FF45] group-hover:text-[#C5FF45] transition-colors">
+              PJ
+            </span>
+            <span className="font-display font-bold text-sm sm:text-base tracking-tight text-[#F2F0E9] whitespace-nowrap">
+              {PERSONAL_INFO.name}
+            </span>
           </a>
 
-          {/* Desktop Navigation Links (Visible on Large Desktops) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-[#0D1117]/80 backdrop-blur-md border border-white/5 px-3 xl:px-4 py-1.5 rounded-full shadow-inner">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-1"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
               return (
                 <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                  key={link.id}
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  className={`px-3 py-2 rounded-full text-xs font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 touch-manipulation ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#6366F1]/20 to-[#8B5CF6]/20 text-[#F8FAFC] border border-[#6366F1]/40 shadow-[0_0_12px_rgba(99,102,241,0.25)]'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/5'
+                      ? 'bg-[#F2F0E9]/12 text-[#C5FF45] font-semibold'
+                      : 'text-[#F2F0E9]/72 hover:text-[#F2F0E9]'
                   }`}
                 >
-                  {item.label}
+                  {link.label}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Action: Resume & Mobile/Tablet Menu Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          {/* Actions */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={PERSONAL_INFO.resumeUrl}
+              download="Pradipsinh_Jadeja_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              download="Pradipsinh_Jadeja_Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium text-white bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#4F46E5] hover:to-[#7C3AED] shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
-              aria-label="Download Pradipsinh Jadeja Resume (PDF)"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs font-bold tracking-tight bg-[#C5FF45] text-[#101114] hover:bg-[#d4ff73] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 shrink-0" />
               <span>Resume</span>
             </a>
 
-            {/* Mobile & Tablet Hamburger Button */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-[#0D1117] border border-white/10 text-[#94A3B8] hover:text-white focus:outline-none"
-              aria-label="Toggle Navigation Menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#F2F0E9]/15 bg-[#181A20] text-[#F2F0E9] hover:border-[#C5FF45] transition-colors cursor-pointer touch-manipulation"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
-
-        {/* Mobile & Tablet Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 sm:p-5 rounded-2xl bg-[#0D1117]/95 backdrop-blur-xl border border-white/10 shadow-2xl space-y-3 animate-in fade-in duration-200">
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-              {navItems.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium text-center transition-all ${
-                      isActive
-                        ? 'bg-[#6366F1]/20 text-[#6366F1] border border-[#6366F1]/30 font-semibold'
-                        : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
-            </div>
-
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between sm:hidden">
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Pradipsinh_Jadeja_Resume.pdf"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium text-white bg-gradient-to-r from-[#6366F1] to-[#8B5CF6]"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Resume (PDF)</span>
-              </a>
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Mobile Drawer (Solid dark on mobile to prevent heavy backdrop-blur scroll stutter) */}
+      {mobileMenuOpen && (
+        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#101114]/98 md:backdrop-blur-md border border-[#F2F0E9]/15 p-3 shadow-2xl">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  className={`px-4 py-3 min-h-[44px] rounded-xl text-sm font-medium flex items-center justify-between transition-colors touch-manipulation ${
+                    isActive
+                      ? 'bg-[#C5FF45]/14 text-[#C5FF45] font-semibold'
+                      : 'text-[#F2F0E9]/85 hover:bg-[#F2F0E9]/5'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && <span className="font-mono text-[11px] uppercase">Active</span>}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };

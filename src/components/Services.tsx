@@ -1,69 +1,86 @@
 import React from 'react';
+import { motion } from 'motion/react';
+import { Terminal, Layout, Network, ShoppingBag, Database, Cpu } from 'lucide-react';
 import { SERVICES } from '../data/portfolioData';
-import { DynamicIcon } from './DynamicIcon';
-import { Sparkles, ArrowRight } from 'lucide-react';
+
+const iconMap: Record<string, React.ReactNode> = {
+  Terminal: <Terminal className="w-4 h-4" />,
+  Layout: <Layout className="w-4 h-4" />,
+  Network: <Network className="w-4 h-4" />,
+  ShoppingBag: <ShoppingBag className="w-4 h-4" />,
+  Database: <Database className="w-4 h-4" />,
+  Cpu: <Cpu className="w-4 h-4" />,
+};
 
 export const Services: React.FC = () => {
   return (
-    <section id="services" className="py-14 sm:py-16 md:py-24 lg:py-28 bg-[#080B12] relative scroll-mt-20 overflow-hidden">
-      {/* Top subtle gradient divider line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/30 to-transparent pointer-events-none" />
-
-      {/* Subtle ambient light */}
-      <div className="absolute top-1/2 right-10 w-72 h-72 bg-[#06B6D4]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section id="services" className="surface-dark py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-10 sm:mb-14 space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#06B6D4] uppercase tracking-wider font-semibold">
-            <span className="text-[#06B6D4]">//</span>
-            <span>SERVICES</span>
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#F2F0E9]/14"
+        >
+          <div className="space-y-3">
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5FF45] font-semibold">
+              08 · Capabilities &amp; Services
+            </div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#F2F0E9]">
+              How I Help Teams Ship
+            </h2>
           </div>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold font-display tracking-tight text-[#F8FAFC]">
-            What I Can Build
-          </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-2xl">
-            Practical engineering services across backend systems, web architecture, and automated intelligence.
+
+          <p className="text-sm sm:text-base text-[#F2F0E9]/68 max-w-md">
+            Structured backend systems, Django applications, Magento 2 commerce customizations, and LLM-powered product workflows.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Numbered Horizontal Capabilities Ledger (No Repetitive Card Grid) */}
+        <div className="mt-8 divide-y divide-[#F2F0E9]/14 border-b border-[#F2F0E9]/14">
           {SERVICES.map((service, idx) => (
-            <div
-              key={idx}
-              className="glass-card rounded-2xl p-6 border border-white/5 hover:border-[#6366F1]/40 transition-all duration-300 flex flex-col justify-between group"
+            <motion.div
+              key={service.number}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className="group py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start transition-colors hover:bg-[#F2F0E9]/[0.02] px-3 rounded-xl"
             >
-              <div>
-                <div className="w-11 h-11 rounded-xl bg-[#0D1117] border border-white/10 flex items-center justify-center text-[#6366F1] group-hover:text-[#06B6D4] group-hover:border-[#06B6D4]/30 transition-colors mb-4">
-                  <DynamicIcon name={service.iconName} className="w-5 h-5" />
-                </div>
-
-                <h3 className="text-lg font-bold font-display text-[#F8FAFC] tracking-tight group-hover:text-white transition-colors">
+              {/* Index Number + Icon */}
+              <div className="lg:col-span-4 flex items-center gap-4">
+                <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#F2F0E9]/25 group-hover:text-[#C5FF45] transition-colors tabular-nums">
+                  {service.number}
+                </span>
+                <span className="w-9 h-9 rounded-xl bg-[#181A20] border border-[#F2F0E9]/14 text-[#526BFF] group-hover:border-[#C5FF45] group-hover:text-[#C5FF45] flex items-center justify-center shrink-0 transition-colors">
+                  {iconMap[service.iconName] || <Terminal className="w-4 h-4" />}
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#F2F0E9]">
                   {service.title}
                 </h3>
-
-                <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mt-2.5">
-                  {service.description}
-                </p>
               </div>
 
-              {/* Tags */}
-              <div className="mt-6 pt-4 border-t border-white/5 flex flex-wrap items-center gap-1.5">
+              {/* Description */}
+              <p className="lg:col-span-5 text-sm sm:text-base text-[#F2F0E9]/72 leading-relaxed">
+                {service.description}
+              </p>
+
+              {/* Inline Tags */}
+              <div className="lg:col-span-3 flex flex-wrap lg:justify-end items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#F2F0E9]/60">
                 {service.tags.map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-[#F8FAFC]"
-                  >
-                    {tag}
-                  </span>
+                  <React.Fragment key={tag}>
+                    <span className="group-hover:text-[#F2F0E9] transition-colors">{tag}</span>
+                    {tIdx < service.tags.length - 1 && (
+                      <span className="text-[#526BFF]">/</span>
+                    )}
+                  </React.Fragment>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

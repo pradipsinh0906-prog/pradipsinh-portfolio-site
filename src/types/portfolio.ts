@@ -21,12 +21,17 @@ export interface Project {
   downloadNote?: string;
 }
 
-export type SkillLevel = 'Core' | 'Strong' | 'Working Knowledge';
+export type SkillCategory =
+  | 'Programming Languages'
+  | 'Backend Development'
+  | 'Frontend Development'
+  | 'Database'
+  | 'Tools & Workflow'
+  | 'AI & Automation';
 
 export interface Skill {
   name: string;
-  category: 'Programming' | 'Backend' | 'Frontend' | 'Database' | 'Tools' | 'AI';
-  level: SkillLevel;
+  category: SkillCategory;
   iconName: string;
 }
 
@@ -51,10 +56,12 @@ export interface EducationItem {
 export interface CertificationItem {
   title: string;
   year: string;
-  issuer?: string;
+  issuer: string;
+  notes?: string;
 }
 
 export interface ServiceItem {
+  number: string;
   title: string;
   description: string;
   iconName: string;
@@ -64,16 +71,7 @@ export interface ServiceItem {
 export interface HeroStat {
   value: string;
   label: string;
-  highlight?: string;
-}
-
-export interface AIJourneyNode {
-  step: number;
-  title: string;
-  status: 'Applied via AI-Assisted Development' | 'Familiar With' | 'Core Foundation' | 'Production Tested' | 'Actively Building With' | 'Hands-on Experience';
-  description: string;
-  tech: string[];
-  proofPoint?: string;
+  highlight: string;
 }
 
 export interface QuickProfileCard {
@@ -81,4 +79,13 @@ export interface QuickProfileCard {
   subtitle: string;
   description: string;
   iconName: string;
+}
+
+export interface GitHubRepoItem {
+  name: string;
+  description: string;
+  language: string;
+  url: string;
+  liveUrl?: string;
+  topics: string[];
 }

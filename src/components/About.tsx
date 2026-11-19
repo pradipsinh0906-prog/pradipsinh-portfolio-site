@@ -1,113 +1,139 @@
 import React from 'react';
-import { Server, Layout, Database, Cpu, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Server, Layout, Database, Cpu, MapPin, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO, QUICK_PROFILE_CARDS } from '../data/portfolioData';
-import { DynamicIcon } from './DynamicIcon';
+
+const iconMap: Record<string, React.ReactNode> = {
+  Server: <Server className="w-4 h-4" />,
+  Layout: <Layout className="w-4 h-4" />,
+  Database: <Database className="w-4 h-4" />,
+  Cpu: <Cpu className="w-4 h-4" />,
+};
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-14 sm:py-16 md:py-24 lg:py-28 bg-[#0D1117] relative scroll-mt-20 overflow-hidden">
-      {/* Top subtle gradient divider line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/30 to-transparent pointer-events-none" />
-
-      {/* Subtle ambient light */}
-      <div className="absolute top-1/3 -right-24 w-72 h-72 bg-[#06B6D4]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section
+      id="about"
+      className="surface-light py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28 border-y border-[#101114]/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-10 sm:mb-14 space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#06B6D4] uppercase tracking-wider font-semibold">
-            <span className="text-[#06B6D4]">//</span>
-            <span>ABOUT</span>
-          </div>
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl font-bold font-display tracking-tight text-[#F8FAFC]">
-            About Me
-          </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-2xl">
-            Engineering robust backends, scalable relational databases, and modern AI pipelines.
-          </p>
-        </div>
-
-        {/* Two-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          
-          {/* Left Column: Narrative Summary */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="glass-card rounded-2xl p-4 sm:p-6 md:p-8 border border-white/5 space-y-4 sm:space-y-5 leading-relaxed text-[#94A3B8] text-xs sm:text-sm md:text-base">
-              <p>
-                {PERSONAL_INFO.aboutDescription}
-              </p>
-              
-              <div className="p-4 rounded-xl bg-gradient-to-r from-[#6366F1]/10 via-[#8B5CF6]/5 to-transparent border-l-2 border-[#6366F1]">
-                <p className="text-xs sm:text-sm text-[#F8FAFC] font-medium leading-relaxed">
-                  {PERSONAL_INFO.aboutFocusNote}
-                </p>
-              </div>
-
-              <p>
-                My background balances structured engineering rigor with forward-looking artificial intelligence tooling. Having worked directly on e-commerce customizations and production REST services, I focus on clean code separation, security controls, and reliable data contracts.
-              </p>
-
-              {/* Quick highlight checklist */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                <div className="flex items-center gap-2.5 text-xs text-[#F8FAFC]">
-                  <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0" />
-                  <span>Clean Pythonic Code</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-[#F8FAFC]">
-                  <CheckCircle2 className="w-4 h-4 text-[#6366F1] shrink-0" />
-                  <span>Secure Authentication &amp; RBAC</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-[#F8FAFC]">
-                  <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] shrink-0" />
-                  <span>Optimized Database Queries</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-[#F8FAFC]">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Pragmatic AI &amp; RAG Integration</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Location & Quick Contact Note */}
-            <div className="flex items-center justify-between p-4 rounded-xl bg-[#0D1117] border border-white/5 text-xs text-[#94A3B8]">
-              <div>
-                <span className="text-[#F8FAFC] font-medium">Based in: </span>
-                <span>{PERSONAL_INFO.location}</span>
-              </div>
-              <div className="font-mono text-[11px] text-[#06B6D4]">
-                Open for Full-time &amp; Intern Roles
-              </div>
-            </div>
+        {/* Top Editorial Masthead Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[#101114]/14"
+        >
+          <div className="lg:col-span-4 space-y-2">
+            <span className="font-display font-extrabold text-5xl sm:text-6xl leading-none text-[#526BFF] block">
+              01
+            </span>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#101114]/65 font-semibold block">
+              About Me · Monograph
+            </span>
           </div>
 
-          {/* Right Column: Quick Profile Cards */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {QUICK_PROFILE_CARDS.map((card, idx) => (
-              <div
-                key={idx}
-                className="glass-card rounded-2xl p-5 border border-white/5 hover:border-[#6366F1]/30 transition-all duration-300 space-y-3 group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#0D1117] border border-white/10 flex items-center justify-center text-[#6366F1] group-hover:text-[#06B6D4] group-hover:border-[#06B6D4]/30 transition-colors">
-                  <DynamicIcon name={card.iconName} className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-display text-base font-semibold text-[#F8FAFC] tracking-tight">
-                    {card.title}
-                  </h3>
-                  <div className="text-xs font-mono text-[#8B5CF6] font-medium">
-                    {card.subtitle}
+          <div className="lg:col-span-8">
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-[#101114]">
+              Engineering clean backend foundations paired with practical AI workflows.
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* Asymmetrical Editorial Narrative + Ruled Expertise Columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 pt-12 sm:pt-16">
+          {/* Left Column: Pull-Quote & Location Context */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5 space-y-8"
+          >
+            <blockquote className="text-xl sm:text-2xl font-display font-semibold leading-snug text-[#101114]">
+              &ldquo;{PERSONAL_INFO.aboutFocusNote}&rdquo;
+            </blockquote>
+
+            <div className="pt-6 border-t border-[#101114]/14 space-y-4">
+              <div className="flex items-center justify-between text-xs font-mono text-[#101114]/70">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#526BFF]" />
+                  <span>{PERSONAL_INFO.location}</span>
+                </span>
+                <span className="text-[#101114] font-semibold">MCA · BCA</span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#experience"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#101114] hover:text-[#526BFF] transition-colors"
+                >
+                  <span>Explore Experience</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <span className="text-[#101114]/25">·</span>
+                <a
+                  href="#projects"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#526BFF] hover:text-[#101114] transition-colors"
+                >
+                  <span>View Selected Work</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Narrative Bio + Hairline-Ruled Core Pillars (No Generic Card Grid) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="lg:col-span-7 space-y-10"
+          >
+            <div className="space-y-4 text-base sm:text-lg text-[#101114]/82 leading-relaxed">
+              <p>{PERSONAL_INFO.aboutDescription}</p>
+              <p className="text-[#101114]/72 text-sm sm:text-base">{PERSONAL_INFO.bioSummary}</p>
+            </div>
+
+            {/* Horizontal-Ruled Expertise List */}
+            <div className="divide-y divide-[#101114]/14 border-y border-[#101114]/14">
+              {QUICK_PROFILE_CARDS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start group"
+                >
+                  <div className="sm:col-span-5 flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-[#101114] text-[#C5FF45] flex items-center justify-center shrink-0">
+                      {iconMap[item.iconName] || <Server className="w-4 h-4" />}
+                    </span>
+                    <div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-[#526BFF] font-semibold">
+                        0{idx + 1} · {item.subtitle}
+                      </div>
+                      <h3 className="font-display font-bold text-base sm:text-lg text-[#101114]">
+                        {item.title}
+                      </h3>
+                    </div>
                   </div>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed pt-1">
-                    {card.description}
+
+                  <p className="sm:col-span-7 text-sm text-[#101114]/75 leading-relaxed">
+                    {item.description}
                   </p>
                 </div>
-              </div>
-            ))}
-          </div>
-
+              ))}
+            </div>
+          </motion.div>
         </div>
-
       </div>
     </section>
   );

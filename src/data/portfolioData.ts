@@ -6,153 +6,162 @@ import {
   CertificationItem,
   ServiceItem,
   HeroStat,
-  AIJourneyNode,
   QuickProfileCard,
+  GitHubRepoItem,
 } from '../types/portfolio';
+
+import aiResumeReviewerImg from '../assets/images/project_ai_resume_reviewer_1794938498369.jpg';
+import pitchSlapImg from '../assets/images/project_pitchslap_1794938499550.jpg';
+import brewlyImg from '../assets/images/project_brewly_1794938499501.jpg';
+import mathMagicImg from '../assets/images/project_math_magic_1794938499896.jpg';
 
 export const PERSONAL_INFO = {
   name: 'Pradipsinh Jadeja',
   shortName: 'PJ',
-  title: 'Python & Django Developer | AI/LLM Developer',
-  headline: "Python & Django Developer building AI-powered applications.",
-  location: 'Ahmedabad, India',
+  title: 'Python & Django Developer | AI/LLM Enthusiast',
+  headline: 'Building Scalable Applications & Intelligent Digital Experiences.',
+  heroIntro:
+    "I'm a Python & Django Developer passionate about building scalable backend systems, modern web applications and intelligent AI-powered solutions.",
+  location: 'Ahmedabad, Gujarat, India',
   email: 'pradipsinh0906@gmail.com',
   phone: '+91 97121 82021',
   phoneHref: 'tel:+919712182021',
   linkedIn: 'https://www.linkedin.com/in/pradipsinh-jadeja/',
-  github: 'https://github.com/pradipsinh0906-prog/',
+  github: 'https://github.com/pradipsinh0906-prog',
   resumeUrl: '/resume/Pradipsinh_Jadeja_Resume.pdf',
   bioSummary:
-    "I build scalable web applications and intelligent software solutions using Python, Django, APIs, databases and modern AI technologies including RAG and AI agents.",
+    'I build scalable web applications and intelligent software solutions using Python, Django, APIs, databases and modern AI technologies including RAG and AI agents.',
   aboutDescription:
-    "I'm a software developer with experience in backend and web application development. My core experience includes Python, Django, PHP, Magento 2, APIs and databases. Alongside this, I build with modern AI technologies — RAG pipelines, prompt engineering, AI agents, Pydantic-based structured outputs, and n8n automation.",
+    "I'm a software developer based in Ahmedabad with hands-on experience in backend and web application development. My core stack spans Python, Django, PHP, Magento 2, REST APIs, and relational databases. Alongside backend engineering, I actively build with modern AI and LLM workflows — including prompt engineering, RAG patterns, structured outputs, and automation.",
   aboutFocusNote:
-    "This portfolio showcases practical, production-ready engineering projects rather than only tutorials — demonstrating end-to-end architecture, clean APIs, database modeling, and real LLM integration.",
+    'My approach to building software prioritizes clean architectural boundaries, secure authentication and role-based access, efficient SQL modeling, and reliable integrations over unnecessary complexity.',
 };
 
 export const HERO_STATS: HeroStat[] = [
   {
-    value: '1+',
-    label: 'Years Professional Experience',
-    highlight: 'Industry Delivery',
+    value: 'Python & Django',
+    label: 'Backend Architecture & MVT Web Apps',
+    highlight: 'Core Engineering Stack',
   },
   {
-    value: 'Python',
-    label: 'Primary Development',
-    highlight: 'Core Language',
+    value: 'Magento 2 & APIs',
+    label: 'Custom Modules & Third-Party Integrations',
+    highlight: 'Production E-Commerce',
   },
   {
-    value: 'Django',
-    label: 'Web Framework',
-    highlight: 'MVT & REST APIs',
+    value: 'MySQL · PostgreSQL',
+    label: 'Relational Schema Design & Query Tuning',
+    highlight: 'Database Systems',
   },
   {
-    value: 'AI / LLM',
-    label: 'Current Focus',
-    highlight: 'RAG & Agents',
+    value: 'AI / LLM & RAG',
+    label: 'Structured Outputs & Intelligent Apps',
+    highlight: 'Applied AI Workflows',
   },
 ];
 
 export const QUICK_PROFILE_CARDS: QuickProfileCard[] = [
   {
     title: 'Backend Development',
-    subtitle: 'Python & Django',
-    description: 'Scalable REST APIs, session management, and robust role-based access control.',
+    subtitle: 'Python, Django & Magento 2',
+    description:
+      'Scalable server-side logic, REST APIs, session/JWT authentication, and role-based access control.',
     iconName: 'Server',
   },
   {
     title: 'Web Development',
-    subtitle: 'Full Stack Applications',
-    description: 'Clean Django MVT pattern with responsive HTML5, CSS3, Bootstrap, and JavaScript.',
+    subtitle: 'Full-Stack Applications',
+    description:
+      'Clean Django MVT platforms and responsive interfaces using HTML5, CSS3, Bootstrap, JavaScript, and React.',
     iconName: 'Layout',
   },
   {
-    title: 'Database',
-    subtitle: 'MySQL / PostgreSQL',
-    description: 'Schema normalization, query optimization, indexing, and ORM relationship modeling.',
+    title: 'Database Management',
+    subtitle: 'MySQL, PostgreSQL & SQLite',
+    description:
+      'Normalized relational schemas, ORM query optimization, indexing, and production data integrity.',
     iconName: 'Database',
   },
   {
     title: 'AI Development',
-    subtitle: 'RAG, AI Agents, LLM Applications',
-    description: 'Prompt engineering, structured outputs, LangChain chains, and document retrieval.',
+    subtitle: 'LLMs, RAG & Automation',
+    description:
+      'Practical LLM applications with Gemini and Groq, prompt engineering, structured JSON extraction, and n8n workflows.',
     iconName: 'Cpu',
   },
 ];
 
 export const SKILLS: Skill[] = [
-  // Programming
-  { name: 'Python', category: 'Programming', level: 'Core', iconName: 'Terminal' },
-  { name: 'PHP', category: 'Programming', level: 'Strong', iconName: 'Code' },
-  { name: 'JavaScript', category: 'Programming', level: 'Strong', iconName: 'FileCode' },
-  { name: 'C', category: 'Programming', level: 'Working Knowledge', iconName: 'Binary' },
-  { name: 'C++', category: 'Programming', level: 'Working Knowledge', iconName: 'Cpu' },
+  // Programming Languages
+  { name: 'Python', category: 'Programming Languages', iconName: 'Terminal' },
+  { name: 'PHP', category: 'Programming Languages', iconName: 'Code' },
+  { name: 'JavaScript', category: 'Programming Languages', iconName: 'FileCode' },
+  { name: 'C', category: 'Programming Languages', iconName: 'Binary' },
+  { name: 'C++', category: 'Programming Languages', iconName: 'Cpu' },
 
-  // Backend
-  { name: 'Django', category: 'Backend', level: 'Core', iconName: 'Server' },
-  { name: 'Django REST Framework', category: 'Backend', level: 'Strong', iconName: 'Layers' },
-  { name: 'Magento 2', category: 'Backend', level: 'Strong', iconName: 'ShoppingBag' },
-  { name: 'REST APIs', category: 'Backend', level: 'Strong', iconName: 'Network' },
+  // Backend Development
+  { name: 'Django', category: 'Backend Development', iconName: 'Server' },
+  { name: 'Magento 2', category: 'Backend Development', iconName: 'ShoppingBag' },
+  { name: 'REST APIs', category: 'Backend Development', iconName: 'Network' },
 
-  // Frontend
-  { name: 'HTML', category: 'Frontend', level: 'Strong', iconName: 'Layout' },
-  { name: 'CSS', category: 'Frontend', level: 'Strong', iconName: 'Palette' },
-  { name: 'JavaScript', category: 'Frontend', level: 'Strong', iconName: 'Sparkles' },
-  { name: 'Bootstrap', category: 'Frontend', level: 'Strong', iconName: 'Columns' },
-  { name: 'Tailwind CSS', category: 'Frontend', level: 'Working Knowledge', iconName: 'Boxes' },
+  // Frontend Development
+  { name: 'HTML', category: 'Frontend Development', iconName: 'Layout' },
+  { name: 'CSS', category: 'Frontend Development', iconName: 'Palette' },
+  { name: 'Bootstrap', category: 'Frontend Development', iconName: 'Columns' },
+  { name: 'JavaScript', category: 'Frontend Development', iconName: 'Sparkles' },
 
   // Database
-  { name: 'MySQL', category: 'Database', level: 'Strong', iconName: 'Database' },
-  { name: 'PostgreSQL', category: 'Database', level: 'Strong', iconName: 'HardDrive' },
-  { name: 'SQLite', category: 'Database', level: 'Working Knowledge', iconName: 'FolderGit2' },
+  { name: 'MySQL', category: 'Database', iconName: 'Database' },
+  { name: 'PostgreSQL', category: 'Database', iconName: 'HardDrive' },
+  { name: 'SQLite', category: 'Database', iconName: 'FolderGit2' },
 
-  // Tools
-  { name: 'Git', category: 'Tools', level: 'Strong', iconName: 'GitBranch' },
-  { name: 'GitHub', category: 'Tools', level: 'Strong', iconName: 'Github' },
-  { name: 'Bitbucket', category: 'Tools', level: 'Working Knowledge', iconName: 'FolderTree' },
-  { name: 'Jira', category: 'Tools', level: 'Working Knowledge', iconName: 'CheckSquare' },
+  // Tools & Workflow
+  { name: 'Git', category: 'Tools & Workflow', iconName: 'GitBranch' },
+  { name: 'GitHub', category: 'Tools & Workflow', iconName: 'Github' },
+  { name: 'Bitbucket', category: 'Tools & Workflow', iconName: 'FolderTree' },
+  { name: 'Jira', category: 'Tools & Workflow', iconName: 'CheckSquare' },
 
-  // AI / Emerging
-  { name: 'AI/ML', category: 'AI', level: 'Working Knowledge', iconName: 'Brain' },
-  { name: 'LLM Applications', category: 'AI', level: 'Working Knowledge', iconName: 'Zap' },
-  { name: 'RAG', category: 'AI', level: 'Working Knowledge', iconName: 'Search' },
-  { name: 'Prompt Engineering', category: 'AI', level: 'Working Knowledge', iconName: 'MessageSquareCode' },
-  { name: 'Pydantic', category: 'AI', level: 'Working Knowledge', iconName: 'ShieldCheck' },
-  { name: 'AI Agents', category: 'AI', level: 'Working Knowledge', iconName: 'Bot' },
-  { name: 'n8n Automation', category: 'AI', level: 'Working Knowledge', iconName: 'Workflow' },
+  // AI & Automation
+  { name: 'Large Language Models', category: 'AI & Automation', iconName: 'Brain' },
+  { name: 'Prompt Engineering', category: 'AI & Automation', iconName: 'MessageSquareCode' },
+  { name: 'RAG Concepts', category: 'AI & Automation', iconName: 'Search' },
+  { name: 'Pydantic', category: 'AI & Automation', iconName: 'ShieldCheck' },
+  { name: 'AI Agents', category: 'AI & Automation', iconName: 'Bot' },
+  { name: 'n8n Automation', category: 'AI & Automation', iconName: 'Workflow' },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'infinite-soft-tech',
-    role: 'Python & Django Developer Intern',
+    role: 'Python & Django Intern',
     company: 'Infinite Soft Tech',
-    location: 'Ahmedabad, India',
-    period: 'Dec 2025 – Apr 2026',
+    location: 'Ahmedabad, Gujarat',
+    period: 'December 2025 – April 2026',
     responsibilities: [
-      'Built full-stack web applications using Python, Django, HTML, CSS, Bootstrap, and JavaScript',
-      'Developed authentication systems — login, signup, and role-based access control',
-      'Designed and implemented REST APIs for frontend-backend communication',
-      'Modeled relational databases using SQLite and MySQL',
-      'Deployed Django applications to Render and PythonAnywhere',
-      'Maintained version-controlled codebases on GitHub with proper branching strategies',
+      'Python and Django development across full-stack web applications',
+      'Frontend implementation with HTML, CSS, Bootstrap, and JavaScript',
+      'Relational database modeling with SQLite and MySQL',
+      'User authentication systems and role-based access control',
+      'REST API design and backend debugging for frontend-backend integration',
+      'GitHub version control with structured branching workflows',
     ],
-    technologies: ['Python', 'Django', 'HTML', 'CSS', 'Bootstrap', 'JavaScript', 'SQLite', 'MySQL', 'Git'],
+    technologies: ['Python', 'Django', 'HTML', 'CSS', 'Bootstrap', 'JavaScript', 'SQLite', 'MySQL', 'GitHub'],
   },
   {
     id: 'kitchen365',
     role: 'Software Engineer',
     company: 'Kitchen365',
-    location: 'Ahmedabad, India',
-    period: 'Feb 2024 – Dec 2025',
+    location: 'Ahmedabad, Gujarat',
+    period: 'February 2024 – December 2025',
     responsibilities: [
-      'Led development of custom Magento 2 modules and feature enhancements for e-commerce clients',
-      'Executed customizations across cart, checkout, product, customer, and admin modules',
-      'Built and managed API integrations with third-party services',
-      'Optimized MySQL queries and managed database architecture for high-performance sites',
-      'Conducted bug fixing, performance tuning, and production support',
+      'Magento 2 custom module development and e-commerce feature enhancements',
+      'Cart and checkout customizations for production storefronts',
+      'Product, customer, and admin panel functionality customization',
+      'API and third-party service integrations for automated data workflows',
+      'MySQL query optimization and database architecture maintenance',
+      'Bug fixing, performance tuning, and production support',
     ],
-    technologies: ['Magento 2', 'PHP', 'MySQL', 'JavaScript', 'REST API', 'Git'],
+    technologies: ['Magento 2', 'PHP', 'MySQL', 'JavaScript', 'REST APIs', 'Git'],
   },
 ];
 
@@ -163,6 +172,7 @@ export const PROJECTS: Project[] = [
     category: 'AI / Python',
     featured: true,
     badge: 'Primary Featured Project',
+    image: aiResumeReviewerImg,
     description:
       'A Python application that reads a resume and returns structured, LLM-based feedback through a custom scoring interface instead of a plain text dump.',
     technologies: ['Python', 'LangChain', 'Groq', 'PyPDF2', 'Streamlit'],
@@ -180,21 +190,21 @@ export const PROJECTS: Project[] = [
     challenges: [
       'Handling unstructured multi-column PDF layouts where raw text extraction jumbles headers and bullet points.',
       'Enforcing strict JSON output structure across varied prompt completions through multi-strategy fallback extraction.',
-      'Achieving sub-second response times without incurring heavy inference API costs.',
+      'Achieving fast response times without incurring heavy inference API costs.',
     ],
     learned: [
       'Advanced prompt framing techniques with few-shot schema examples.',
       'Resilient parsing algorithms using fallback regex patterns when strict JSON.parse fails.',
       'Building responsive developer interfaces with Streamlit components.',
     ],
-    mockupSnippet: 'SCORE: 88/100 • ATS Compliant • Skills Match 92%',
   },
   {
     id: 'pitchslap',
     title: 'PitchSlap',
-    category: 'AI / Fun',
+    category: 'AI / Web',
     featured: true,
     badge: 'Featured AI Project',
+    image: pitchSlapImg,
     description:
       'A satirical startup-pitch generator that randomly combines industries, problems, and tech buzzwords into absurd, Silicon-Valley-style pitches using the Gemini API.',
     technologies: ['Gemini API', 'React', 'TypeScript'],
@@ -206,20 +216,19 @@ export const PROJECTS: Project[] = [
       'Clean, fast single-page interface',
     ],
     problem:
-      'Silicon Valley elevator pitches and startup jargon often sound so inflated that it is hard to distinguish hype from reality. Creating satirical parodies manually is slow, while raw LLM prompts often return lukewarm corporate summaries rather than razor-sharp comedic timing.',
+      'Silicon Valley elevator pitches and startup jargon often sound so inflated that it is hard to distinguish hype from reality. Creating satirical parodies manually is slow, while raw LLM prompts often return lukewarm corporate summaries rather than sharp comedic timing.',
     solution:
-      'Engineered an instant pitch generator combining a pseudo-random seed engine (industries, problems, absurd buzzwords) with prompt-calibrated Google Gemini API calls to dynamically craft hilarious startup pitches, mock valuations, and fictional problem-solution pairings in a single click.',
+      'Engineered an instant pitch generator combining a pseudo-random seed engine (industries, problems, absurd buzzwords) with prompt-calibrated Google Gemini API calls to dynamically craft startup pitches and fictional problem-solution pairings in a single click.',
     challenges: [
-      'Prompt engineering Gemini with few-shot satirical conditioning to maintain sharp, consistent Silicon Valley parody humor without slipping into generic tech jargon.',
+      'Prompt engineering Gemini with few-shot satirical conditioning to maintain sharp Silicon Valley parody humor without slipping into generic tech jargon.',
       'Creating a snappy, responsive client UI with instant feedback loops while orchestrating generative API requests.',
       'Managing state transitions between random parameter shuffles and asynchronous AI generation smoothly.',
     ],
     learned: [
-      'Fine-tuning Gemini API system instructions for creative personas and comedic tone control.',
+      'Fine-tuning Gemini API system instructions for creative personas and tone control.',
       'Designing clean, distraction-free single-page React interfaces with robust loading and error recovery states.',
-      'Deploying modern TypeScript applications to cloud hosting (Render) with streamlined build pipelines.',
+      'Deploying modern TypeScript applications to Render with streamlined build pipelines.',
     ],
-    mockupSnippet: 'VALUATION: $420M • "Uber for artisanal cloud moisture" • Status: Pre-Revenue',
   },
   {
     id: 'brewly',
@@ -227,6 +236,7 @@ export const PROJECTS: Project[] = [
     category: 'AI / Web',
     featured: true,
     badge: 'Featured AI / Web Project',
+    image: brewlyImg,
     description:
       'An AI-powered cafe discovery platform that helps users find the right cafe nearby, combining Gemini with real Google Places data.',
     technologies: ['Gemini API', 'Google Places API', 'React', 'TypeScript'],
@@ -242,16 +252,15 @@ export const PROJECTS: Project[] = [
     solution:
       'Architected Brewly to bridge generative AI semantic intelligence with authentic Google Places geographical and business data. Gemini analyzes user preferences and query vibes, pairing recommendations with real-time locations, ratings, and operating statuses.',
     challenges: [
-      'Grounding Gemini recommendations in actual, verified Google Places metadata to completely prevent hallucinations of fake cafe venues.',
+      'Grounding Gemini recommendations in actual, verified Google Places metadata to prevent hallucinations of fake cafe venues.',
       'Optimizing API calls to manage latency and respect Google Places API quota thresholds effectively.',
-      'Designing a frictionless, mobile-responsive discovery UI that lets users filter by vibe, distance, and working environment seamlessly.',
+      'Designing a frictionless, mobile-responsive discovery UI that lets users filter by vibe, distance, and working environment.',
     ],
     learned: [
       'Integrating external Google Places REST APIs within modern React/TypeScript architectures.',
       'Grounding LLM reasoning against structured external geospatial databases for trustworthy user experiences.',
-      'Implementing effective caching mechanisms to improve perceived performance and eliminate duplicate API requests.',
+      'Implementing effective caching mechanisms to improve perceived performance and reduce duplicate API requests.',
     ],
-    mockupSnippet: 'FOUND: 4 Cafes Nearby • Vibe: "Quiet + Good WiFi" • Gemini Verified',
   },
   {
     id: 'math-magic',
@@ -259,6 +268,7 @@ export const PROJECTS: Project[] = [
     category: 'Android / Mobile',
     featured: true,
     badge: 'Featured Android App',
+    image: mathMagicImg,
     description:
       'An interactive, gamified Android math learning application for kids designed with speed quizzes, balloon-popping arithmetic challenges, pair matching, and instant star rewards.',
     technologies: ['Android', 'Kotlin', 'Jetpack Compose'],
@@ -274,125 +284,97 @@ export const PROJECTS: Project[] = [
     problem:
       'Traditional math flashcards and repetitive worksheets quickly disengage young learners, making foundational arithmetic feel stressful rather than fun.',
     solution:
-      'Built Math Magic with Jetpack Compose as a vibrant, distraction-free Android application. Combined tactile mechanics (popping answer balloons, timed speed challenges, card matching) with progressive difficulty levels to build arithmetic fluency and confidence through play.',
+      'Built Math Magic with Jetpack Compose as a vibrant, distraction-free Android application. Combined tactile mechanics (popping answer balloons, timed speed challenges, card matching) with progressive difficulty levels to build arithmetic fluency through play.',
     challenges: [
-      'Designing smooth 60fps animations and stateful game loops in declarative Jetpack Compose without frame drops on budget Android devices.',
+      'Designing smooth animations and stateful game loops in declarative Jetpack Compose without frame drops on budget Android devices.',
       'Balancing pedagogical math progression with dynamic game pacing so arithmetic remains engaging for young children.',
-      'Managing local state, high scores, and star achievements reliably without requiring intrusive accounts or ads.',
+      'Managing local state, high scores, and star achievements reliably without requiring accounts or ads.',
     ],
     learned: [
       'Deep dive into Jetpack Compose UI architecture, Canvas animations, and state hoisting patterns.',
-      'Packaging, signing, and releasing production-ready APK bundles via GitHub Releases with automated build workflows.',
-      'Child-friendly UX principles: large touch targets, high-contrast visual cues, and instant haptic/sound reinforcement.',
+      'Packaging, signing, and releasing production-ready APK bundles via GitHub Releases.',
+      'Child-friendly UX principles: large touch targets, high-contrast visual cues, and instant feedback.',
     ],
-    mockupSnippet: 'SPEED QUIZ • Balloon Pop • Score: 100★',
   },
 ];
 
-export const AI_JOURNEY_NODES: AIJourneyNode[] = [
+export const GITHUB_REPOS: GitHubRepoItem[] = [
   {
-    step: 1,
-    title: 'Python Core & Systems',
-    status: 'Core Foundation',
+    name: 'AI-Resume-Reviewer',
     description:
-      'Strong foundational mastery of object-oriented programming, data structures, generators, asynchronous logic, and systems programming.',
-    tech: ['Python 3.12', 'OOP', 'File I/O', 'Virtualenvs'],
+      'Python & LangChain application extracting PDF resumes and generating structured LLM feedback via Groq.',
+    language: 'Python',
+    url: 'https://github.com/pradipsinh0906-prog/AI-Resume-Reviewer',
+    topics: ['Python', 'LangChain', 'Groq', 'Streamlit'],
   },
   {
-    step: 2,
-    title: 'Web & API Backend',
-    status: 'Production Tested',
+    name: 'pitchslap',
     description:
-      'Production-tested architecture using Django, Django REST Framework, authentication systems, and database modeling.',
-    tech: ['Django', 'REST APIs', 'PostgreSQL', 'MySQL'],
+      'Satirical startup-pitch generator built with React, TypeScript, and the Google Gemini API.',
+    language: 'TypeScript',
+    url: 'https://github.com/pradipsinh0906-prog/pitchslap',
+    liveUrl: 'https://pitchslap-pgc6.onrender.com/',
+    topics: ['TypeScript', 'React', 'Gemini API'],
   },
   {
-    step: 3,
-    title: 'LLMs & Prompt Engineering',
-    status: 'Applied via AI-Assisted Development',
+    name: 'brewly-cafe-finder',
     description:
-      'Applying foundation models via Groq and LangChain with few-shot prompt framing in practical applications.',
-    tech: ['Groq Llama 3', 'LangChain', 'Prompt Design'],
-    proofPoint: 'AI Resume Reviewer project',
-  },
-  {
-    step: 4,
-    title: 'RAG Architectures',
-    status: 'Applied via AI-Assisted Development',
-    description:
-      'Implementing retrieval-augmented generation pipelines with document chunking, embeddings, and structured information extraction.',
-    tech: ['LangChain', 'Vector Search', 'Document Parsing'],
-    proofPoint: 'AI Resume Reviewer project',
-  },
-  {
-    step: 5,
-    title: 'Pydantic & Structured Outputs',
-    status: 'Applied via AI-Assisted Development',
-    description:
-      'Guaranteed schema validation to force LLM outputs into deterministic, validated Python data models.',
-    tech: ['Pydantic v2', 'JSON Schema', 'Type Hints'],
-    proofPoint: 'AI Resume Reviewer project',
-  },
-  {
-    step: 6,
-    title: 'AI Agents & Tool Calling',
-    status: 'Familiar With',
-    description:
-      'Understanding agentic loops where models reason, choose tools (calculators, web scrapers, database queries), and act autonomously.',
-    tech: ['Agentic Workflows', 'Tool Execution', 'State Graphs'],
-  },
-  {
-    step: 7,
-    title: 'Automation & Orchestration',
-    status: 'Familiar With',
-    description:
-      'Connecting webhook-driven workflows, asynchronous message queues, and automation pipelines with n8n.',
-    tech: ['n8n', 'Webhooks', 'Event Triggers', 'ETL Pipelines'],
+      'AI-assisted nearby cafe discovery platform combining Gemini reasoning with live Google Places data.',
+    language: 'TypeScript',
+    url: 'https://github.com/pradipsinh0906-prog/brewly-cafe-finder',
+    liveUrl: 'https://brewly-cafe-finder.netlify.app/',
+    topics: ['TypeScript', 'React', 'Google Places API'],
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    title: 'Python Backend',
+    number: '01',
+    title: 'Python Development',
     description:
-      'Architecture and development of high-performance server-side services, data transformation scripts, and modular Python packages.',
-    iconName: 'Server',
-    tags: ['Python', 'OOP', 'Data Pipelines', 'Async'],
+      'Clean, maintainable Python services, automation scripts, PDF/data processing utilities, and modular backend architecture.',
+    iconName: 'Terminal',
+    tags: ['Python', 'OOP', 'Scripting', 'Data Processing'],
   },
   {
-    title: 'Django Applications',
+    number: '02',
+    title: 'Django Web Development',
     description:
-      'Full-stack web applications utilizing Django MVT pattern, secure user authentication, role permissions, and customized admin consoles.',
+      'Full-stack web platforms using Django MVT, secure authentication, role-based access control, and customized admin consoles.',
     iconName: 'Layout',
-    tags: ['Django', 'MVT', 'Auth & RBAC', 'Admin Modules'],
+    tags: ['Django', 'MVT', 'Auth & RBAC', 'Admin'],
   },
   {
-    title: 'REST APIs',
+    number: '03',
+    title: 'Backend API Development',
     description:
-      'Designing and deploying clean, documented RESTful endpoints with Django REST Framework, JWT/session authentication, and serialization.',
+      'Designing and integrating structured RESTful endpoints, JSON serialization, and third-party API consumption workflows.',
     iconName: 'Network',
-    tags: ['DRF', 'JSON API', 'JWT', 'Serialization'],
+    tags: ['REST APIs', 'DRF', 'JWT / Session', 'Integrations'],
   },
   {
-    title: 'AI-Powered Applications',
+    number: '04',
+    title: 'Magento 2 Customization',
     description:
-      'Building smart applications with LLM integration, custom prompt chaining, document RAG, and structured output parsing.',
-    iconName: 'Cpu',
-    tags: ['LangChain', 'Groq', 'RAG', 'Prompt Engineering'],
+      'Custom Magento 2 modules, cart and checkout enhancements, customer/admin customizations, and third-party commerce syncs.',
+    iconName: 'ShoppingBag',
+    tags: ['Magento 2', 'PHP', 'Checkout', 'Custom Modules'],
   },
   {
-    title: 'Database-Driven Systems',
+    number: '05',
+    title: 'Database Integration',
     description:
-      'Relational database modeling, query tuning, indexing, and migration management with MySQL, PostgreSQL, and SQLite.',
+      'Relational schema design, SQL query optimization, indexing, and ORM relationship modeling with MySQL, PostgreSQL, and SQLite.',
     iconName: 'Database',
-    tags: ['MySQL', 'PostgreSQL', 'SQLite', 'ORM Tuning'],
+    tags: ['MySQL', 'PostgreSQL', 'SQLite', 'Query Tuning'],
   },
   {
-    title: 'Automation Workflows',
+    number: '06',
+    title: 'AI-Powered Web Applications',
     description:
-      'Automating repetitive business processes, media extraction, external API consumption, and webhook integrations.',
-    iconName: 'Workflow',
-    tags: ['Automation', 'APIs', 'Regex', 'n8n'],
+      'Integrating Gemini and Groq LLMs, prompt engineering, RAG retrieval patterns, and structured JSON output pipelines into web apps.',
+    iconName: 'Cpu',
+    tags: ['Gemini API', 'LangChain', 'RAG', 'n8n'],
   },
 ];
 
@@ -418,10 +400,12 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'C++ Language Certification',
     year: '2023',
     issuer: 'Authorized Institute of Technical Education',
+    notes: 'Object-oriented programming, memory management, and foundational data structures.',
   },
   {
     title: 'C Language Certification',
     year: '2022',
     issuer: 'Authorized Institute of Technical Education',
+    notes: 'Procedural systems programming, pointers, control flow, and algorithmic logic.',
   },
 ];

@@ -40,7 +40,7 @@ export const GitHubShowcase: React.FC = () => {
         </motion.div>
 
         {/* Repository Showcase Columns */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {GITHUB_REPOS.map((repo, idx) => (
             <motion.article
               key={repo.name}
@@ -48,9 +48,9 @@ export const GitHubShowcase: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="editorial-card-light rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+              className="editorial-card-light rounded-2xl p-6 sm:p-7 h-full min-w-0 flex flex-col justify-between gap-6"
             >
-              <div className="space-y-4">
+              <div className="space-y-4 min-w-0">
                 <div className="flex items-center justify-between gap-3">
                   <span className="w-9 h-9 rounded-xl bg-[#101114] text-[#C5FF45] flex items-center justify-center shrink-0">
                     <Code2 className="w-4 h-4" />
@@ -67,17 +67,19 @@ export const GitHubShowcase: React.FC = () => {
                 <p className="text-sm text-[#101114]/75 leading-relaxed">{repo.description}</p>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-[#101114]/10">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#101114]/65">
-                  {repo.topics.map((topic, tIdx) => (
-                    <React.Fragment key={topic}>
-                      <span>{topic}</span>
-                      {tIdx < repo.topics.length - 1 && (
-                        <span className="text-[#101114]/25">·</span>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
+              <div className="space-y-4 pt-4 border-t border-[#101114]/10 min-w-0">
+                {repo.topics.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#101114]/65">
+                    {repo.topics.map((topic, tIdx) => (
+                      <React.Fragment key={topic}>
+                        <span>{topic}</span>
+                        {tIdx < repo.topics.length - 1 && (
+                          <span className="text-[#101114]/25">·</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                )}
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a

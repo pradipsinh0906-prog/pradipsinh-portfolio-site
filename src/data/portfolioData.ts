@@ -10,7 +10,8 @@ import {
   GitHubRepoItem,
 } from '../types/portfolio';
 
-import aiResumeReviewerImg from '../assets/images/project_ai_resume_reviewer_1794938498369.jpg';
+import resumeAiImg from '../assets/images/project_resumeai_1795326503625.jpg';
+import typeKaroImg from '../assets/images/project_typekaro_1795326503335.jpg';
 import pitchSlapImg from '../assets/images/project_pitchslap_1794938499550.jpg';
 import brewlyImg from '../assets/images/project_brewly_1794938499501.jpg';
 import mathMagicImg from '../assets/images/project_math_magic_1794938499896.jpg';
@@ -167,35 +168,72 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'ai-resume-reviewer',
-    title: 'AI Resume Reviewer',
-    category: 'AI / Python',
+    id: 'resumeai',
+    title: 'ResumeAI (AI Resume Checker)',
+    category: 'AI / Web',
     featured: true,
-    badge: 'Primary Featured Project',
-    image: aiResumeReviewerImg,
+    badge: 'Featured AI / Web Project',
+    image: resumeAiImg,
     description:
-      'A Python application that reads a resume and returns structured, LLM-based feedback through a custom scoring interface instead of a plain text dump.',
-    technologies: ['Python', 'LangChain', 'Groq', 'PyPDF2', 'Streamlit'],
-    github: 'https://github.com/pradipsinh0906-prog/AI-Resume-Reviewer',
+      'A free AI resume checker. Upload your resume as a PDF, optionally paste a job description, and get a score out of 100 with strengths, weaknesses and concrete improvement tips.',
+    technologies: ['Python', 'FastAPI', 'LangChain', 'Groq', 'PyPDF2', 'JavaScript', 'Netlify', 'Render'],
+    github: 'https://github.com/pradipsinh0906-prog/resumeai-site',
+    liveDemo: 'https://resumeai-check.netlify.app/',
+    liveLabel: 'Live',
     features: [
-      'Reliable JSON parsing via multi-strategy fallback extraction',
-      'Custom UI with gradient score cards',
-      'Groq-backed LLM inference',
-      'PDF resume parsing',
+      'PDF upload (up to 10 MB) with text extraction',
+      'Optional job description, so the resume is also judged against the target role',
+      'Score out of 100 with a clear headline and summary',
+      'Strengths, weaknesses, improvement suggestions and missing ATS keywords',
+      'Friendly error messages for scanned or unreadable PDFs',
     ],
     problem:
-      'Standard resume analyzers either dump massive unformatted blobs of LLM output or fail entirely when the model does not strictly emit valid JSON syntax, leaving job candidates frustrated.',
+      'Evaluating a resume clearly—both on its own and against a specific job description—can be difficult when uploaded PDFs fail silently or feedback lacks concrete improvement tips and missing ATS keywords.',
     solution:
-      'Built an end-to-end Python analyzer with LangChain and ultra-fast Groq Llama 3 inference. Implemented an extraction pipeline that parses PDF contents, validates candidate credentials, and formats the output into categorized scorecards.',
+      'Built ResumeAI with a Python, FastAPI, LangChain, Groq, and PyPDF2 backend on Render and a JavaScript frontend on Netlify. Users upload a PDF resume (up to 10 MB), optionally paste a target job description, and receive a score out of 100 with a clear headline, summary, strengths, weaknesses, improvement suggestions, and missing ATS keywords.',
     challenges: [
-      'Handling unstructured multi-column PDF layouts where raw text extraction jumbles headers and bullet points.',
-      'Enforcing strict JSON output structure across varied prompt completions through multi-strategy fallback extraction.',
-      'Achieving fast response times without incurring heavy inference API costs.',
+      'Handling PDF uploads up to 10 MB and extracting readable text with PyPDF2.',
+      'Detecting scanned or unreadable PDFs and returning friendly error messages to the user.',
+      'Combining resume evaluation with an optional target job description in a single structured score out of 100 alongside strengths, weaknesses, improvement tips, and missing ATS keywords.',
     ],
     learned: [
-      'Advanced prompt framing techniques with few-shot schema examples.',
-      'Resilient parsing algorithms using fallback regex patterns when strict JSON.parse fails.',
-      'Building responsive developer interfaces with Streamlit components.',
+      'Building PDF upload and text extraction endpoints with FastAPI and PyPDF2.',
+      'Using LangChain and Groq to produce structured resume feedback, scoring out of 100, and missing ATS keyword analysis.',
+      'Connecting a JavaScript frontend on Netlify with a Python FastAPI backend hosted on Render.',
+    ],
+  },
+  {
+    id: 'typekaro',
+    title: 'TypeKaro',
+    category: 'Web',
+    featured: true,
+    badge: 'Featured Web Project',
+    image: typeKaroImg,
+    description:
+      'A free typing speed test and touch typing practice site. It shows live WPM and accuracy, and tracks your progress, streaks and weak keys.',
+    technologies: ['Netlify'],
+    github: 'https://github.com/pradipsinh0906-prog/typekaro',
+    liveDemo: 'https://typekaro-online.netlify.app/',
+    liveLabel: 'Live',
+    features: [
+      'Typing speed test with live WPM and accuracy',
+      'Touch typing lessons',
+      'Weak key drills',
+      'Progress and streak tracking',
+    ],
+    problem:
+      'Learners practicing touch typing need a free web tool that measures live WPM and accuracy while helping them practice touch typing lessons, work on weak keys, and keep track of streaks and progress.',
+    solution:
+      'Created TypeKaro and deployed it on Netlify, bringing together a typing speed test with live WPM and accuracy, touch typing lessons, targeted weak key drills, and progress and streak tracking.',
+    challenges: [
+      'Updating live WPM and accuracy in real time during typing speed tests.',
+      'Identifying weak keys so users can focus practice through targeted weak key drills.',
+      'Organizing typing speed tests, touch typing lessons, and progress and streak tracking in a single web site.',
+    ],
+    learned: [
+      'Implementing real-time WPM and accuracy calculation during typing tests.',
+      'Structuring touch typing lessons alongside targeted weak key drills.',
+      'Tracking user progress and streaks and deploying the web application on Netlify.',
     ],
   },
   {
@@ -300,12 +338,22 @@ export const PROJECTS: Project[] = [
 
 export const GITHUB_REPOS: GitHubRepoItem[] = [
   {
-    name: 'AI-Resume-Reviewer',
+    name: 'resumeai-site',
     description:
-      'Python & LangChain application extracting PDF resumes and generating structured LLM feedback via Groq.',
+      'Free AI resume checker. Upload a PDF resume and get a score, strengths, weaknesses and improvement tips. FastAPI backend with Groq through LangChain.',
     language: 'Python',
-    url: 'https://github.com/pradipsinh0906-prog/AI-Resume-Reviewer',
-    topics: ['Python', 'LangChain', 'Groq', 'Streamlit'],
+    url: 'https://github.com/pradipsinh0906-prog/resumeai-site',
+    liveUrl: 'https://resumeai-check.netlify.app/',
+    topics: ['Python', 'FastAPI', 'LangChain', 'Groq'],
+  },
+  {
+    name: 'typekaro',
+    description:
+      'Free typing speed test and touch typing practice with live WPM, accuracy and progress tracking.',
+    language: 'Web',
+    url: 'https://github.com/pradipsinh0906-prog/typekaro',
+    liveUrl: 'https://typekaro-online.netlify.app/',
+    topics: [],
   },
   {
     name: 'pitchslap',

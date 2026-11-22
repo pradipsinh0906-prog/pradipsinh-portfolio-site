@@ -3,12 +3,41 @@ import { motion } from 'motion/react';
 import { ArrowDownRight, Download, Mail, FileText, MapPin } from 'lucide-react';
 import { PERSONAL_INFO, HERO_STATS } from '../data/portfolioData';
 import { Hero3DCanvas } from './Hero3DCanvas';
+import { useHeroTypewriter } from '../hooks/useHeroTypewriter';
 
 interface HeroProps {
   onOpenResume: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+  const {
+    typedPrefix,
+    typedWord,
+    typedSuffix,
+    cursorLocation,
+    showCursor,
+    cursorVisible,
+    shouldBlink,
+    isIntroPhase,
+  } = useHeroTypewriter();
+
+  const cursorEl = showCursor ? (
+    <span
+      aria-hidden="true"
+      className="relative inline-block w-[2px] h-0 ml-1 align-baseline overflow-visible pointer-events-none"
+    >
+      <span
+        className={`absolute left-0 bottom-[-0.06em] block w-[2px] h-[0.86em] bg-[#C5FF45] transition-opacity duration-500 ${
+          cursorVisible
+            ? shouldBlink
+              ? 'hero-typewriter-cursor opacity-100'
+              : 'opacity-100'
+            : 'opacity-0'
+        }`}
+      />
+    </span>
+  ) : null;
+
   return (
     <section
       id="hero"
@@ -61,10 +90,54 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 Backend Systems · Full-Stack Web · Applied AI
               </p>
 
-              <h1 className="font-display font-extrabold text-[2.5rem] sm:text-6xl lg:text-[4.35rem] leading-[0.98] tracking-[-0.03em] text-[#F2F0E9]">
-                I Build{' '}
-                <span className="text-[#C5FF45] italic font-semibold">Intelligent</span>{' '}
-                Digital Experiences.
+              {/* Accessible static aria-label + zero-layout-shift 2-line ghost lock */}
+              <h1
+                aria-label="I Build Intelligent Digital Experiences."
+                className="font-display font-extrabold text-[clamp(1.65rem,7.8vw,3rem)] md:text-5xl lg:text-[3.05rem] xl:text-[4.15rem] leading-[1.02] tracking-[-0.03em] text-[#F2F0E9]"
+              >
+                <span aria-hidden="true" className="grid">
+                  {/* Invisible full-headline footprint in DOM from first render; locks exact layout width/height */}
+                  <span className="col-start-1 row-start-1 invisible select-none pointer-events-none">
+                    <span className="block whitespace-nowrap">
+                      I Build{' '}
+                      <span className="inline-grid align-baseline italic font-semibold pr-[0.06em]">
+                        <span className="col-start-1 row-start-1 whitespace-nowrap">
+                          Intelligent
+                        </span>
+                        <span className="col-start-1 row-start-1 whitespace-nowrap">
+                          AI-powered
+                        </span>
+                      </span>
+                    </span>
+                    <span className="block whitespace-nowrap">Digital Experiences.</span>
+                  </span>
+
+                  {/* Animated visible typewriter headline overlaid cleanly on top */}
+                  <span className="col-start-1 row-start-1">
+                    <span className="block whitespace-nowrap">
+                      <span className="whitespace-pre">{typedPrefix}</span>
+                      {cursorLocation === 'prefix' && cursorEl}
+                      {(!isIntroPhase || typedWord.length > 0 || cursorLocation === 'word') && (
+                        <span className="inline-grid align-baseline text-[#C5FF45] italic font-semibold pr-[0.06em]">
+                          <span className="col-start-1 row-start-1 invisible select-none pointer-events-none whitespace-nowrap">
+                            Intelligent
+                          </span>
+                          <span className="col-start-1 row-start-1 invisible select-none pointer-events-none whitespace-nowrap">
+                            AI-powered
+                          </span>
+                          <span className="col-start-1 row-start-1 whitespace-nowrap text-left">
+                            {typedWord}
+                            {cursorLocation === 'word' && cursorEl}
+                          </span>
+                        </span>
+                      )}
+                    </span>
+                    <span className="block whitespace-nowrap">
+                      {typedSuffix}
+                      {cursorLocation === 'suffix' && cursorEl}
+                    </span>
+                  </span>
+                </span>
               </h1>
             </motion.div>
 

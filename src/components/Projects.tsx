@@ -289,7 +289,7 @@ export const Projects: React.FC = () => {
                                 className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#526BFF] text-[#F2F0E9] font-semibold text-xs sm:text-sm hover:bg-[#667cff] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
                               >
                                 <ExternalLink className="w-4 h-4 shrink-0" />
-                                <span>Live Demo</span>
+                                <span>{project.liveLabel || 'Live Demo'}</span>
                               </a>
                             )}
 

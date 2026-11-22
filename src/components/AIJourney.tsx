@@ -35,7 +35,7 @@ const PIPELINE_NODES: PipelineNode[] = [
       'Building software systems that interpret unstructured inputs, reason over context, and return dependable user-facing outputs.',
     architectureNote:
       'Treating AI components as deterministic software modules wrapped in strict validation and graceful fallback behavior.',
-    appliedIn: ['AI Resume Reviewer', 'PitchSlap', 'Brewly'],
+    appliedIn: ['ResumeAI', 'PitchSlap', 'Brewly'],
   },
   {
     id: 'llms',
@@ -47,7 +47,7 @@ const PIPELINE_NODES: PipelineNode[] = [
       'Integrating Gemini API and ultra-fast Groq-hosted Llama inference into full-stack Python and React TypeScript applications.',
     architectureNote:
       'Selecting inference providers based on latency budgets, structured output adherence, and predictable API cost profiles.',
-    appliedIn: ['AI Resume Reviewer', 'PitchSlap', 'Brewly'],
+    appliedIn: ['ResumeAI', 'PitchSlap', 'Brewly'],
   },
   {
     id: 'prompt-engineering',
@@ -59,7 +59,7 @@ const PIPELINE_NODES: PipelineNode[] = [
       'Designing system instructions, few-shot schema examples, and persona conditioning for consistent generation.',
     architectureNote:
       'Separating static behavioral constraints from dynamic runtime context to reduce variance across completions.',
-    appliedIn: ['PitchSlap', 'AI Resume Reviewer'],
+    appliedIn: ['PitchSlap', 'ResumeAI'],
   },
   {
     id: 'ai-apps',
@@ -71,7 +71,7 @@ const PIPELINE_NODES: PipelineNode[] = [
       'Connecting LLM reasoning with real frontend UX, PDF parsing, and live geospatial APIs rather than bare chat windows.',
     architectureNote:
       'Combining PyPDF2 extraction, React state orchestration, and real-time Places lookups into practical end-user products.',
-    appliedIn: ['AI Resume Reviewer', 'Brewly', 'PitchSlap'],
+    appliedIn: ['ResumeAI', 'Brewly', 'PitchSlap'],
   },
   {
     id: 'rag',
@@ -82,8 +82,8 @@ const PIPELINE_NODES: PipelineNode[] = [
     summary:
       'Grounding model outputs against retrieved document chunks and verified external APIs to prevent hallucinated entities.',
     architectureNote:
-      'Enforcing real-world location grounding in Brewly via Google Places metadata and PDF context injection in AI Resume Reviewer.',
-    appliedIn: ['Brewly', 'AI Resume Reviewer'],
+      'Enforcing real-world location grounding in Brewly via Google Places metadata and PDF context injection in ResumeAI.',
+    appliedIn: ['Brewly', 'ResumeAI'],
   },
   {
     id: 'pydantic',
@@ -95,7 +95,7 @@ const PIPELINE_NODES: PipelineNode[] = [
       'Guaranteeing typed JSON payloads and multi-strategy fallback parsing so UI scorecards and downstream pipelines never crash.',
     architectureNote:
       'Schema validation with regex fallback extraction turns unpredictable LLM strings into reliable structured data.',
-    appliedIn: ['AI Resume Reviewer'],
+    appliedIn: ['ResumeAI'],
   },
   {
     id: 'agents',

@@ -17,6 +17,7 @@ export interface Project {
   badge?: string;
   mockupSnippet?: string;
   liveDemo?: string;
+  liveLabel?: string;
   downloadUrl?: string;
   downloadNote?: string;
 }

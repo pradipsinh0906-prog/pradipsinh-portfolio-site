@@ -244,7 +244,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-[#F2F0E9] bg-[#526BFF] hover:bg-[#667cff] transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  <span>Live Demo</span>
+                  <span>{project.liveLabel || 'Live Demo'}</span>
                 </a>
               )}
 

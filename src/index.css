@@ -115,6 +115,10 @@
   animation-duration: 56s;
 }
 
+.orbital-paused .orbit-ring {
+  animation-play-state: paused !important;
+}
+
 @keyframes node-tap-pulse {
   0% {
     transform: scale(1);

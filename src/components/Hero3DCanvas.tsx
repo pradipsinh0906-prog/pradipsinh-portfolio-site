@@ -22,7 +22,11 @@ const ANCHOR_NODES: AnchorNode[] = [
   { id: 'core-nw', x: 145, y: 168, color: '#526BFF' },
 ];
 
-export const Hero3DCanvas: React.FC = () => {
+interface Hero3DCanvasProps {
+  active?: boolean;
+}
+
+export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({ active = true }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const tiltWrapperRef = useRef<HTMLDivElement | null>(null);
 
@@ -42,6 +46,7 @@ export const Hero3DCanvas: React.FC = () => {
   const pulseTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!active) return;
     const tiltEl = tiltWrapperRef.current;
     if (!tiltEl) return;
 
@@ -95,7 +100,7 @@ export const Hero3DCanvas: React.FC = () => {
         window.clearTimeout(pulseTimeoutRef.current);
       }
     };
-  }, []);
+  }, [active]);
 
   const updateNormalizedPointer = (clientX: number, clientY: number) => {
     const container = containerRef.current;
@@ -213,7 +218,7 @@ export const Hero3DCanvas: React.FC = () => {
         >
           <svg
             viewBox="0 0 400 400"
-            className="w-full max-w-[360px] aspect-square block"
+            className={`w-full max-w-[360px] aspect-square block ${active ? '' : 'orbital-paused'}`}
             role="img"
             aria-label="Rotating multi-ring geometric orbital diagram"
           >

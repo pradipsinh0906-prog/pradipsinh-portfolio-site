@@ -16,8 +16,27 @@ import { ResumeCTA } from './components/ResumeCTA';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
+import { ParticleIntro } from './components/ParticleIntro';
+
+function canPlayParticleIntro(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.location.hash && window.location.hash.length > 0) return false;
+    if (window.sessionStorage.getItem('introSeen') === '1') return false;
+    const testCanvas = document.createElement('canvas');
+    if (!testCanvas || typeof testCanvas.getContext !== 'function') return false;
+    const ctx = testCanvas.getContext('2d');
+    if (!ctx) return false;
+    return typeof window.requestAnimationFrame === 'function';
+  } catch {
+    return false;
+  }
+}
 
 export function App() {
+  const [introPlanned] = useState<boolean>(() => canPlayParticleIntro());
+  const [showIntro, setShowIntro] = useState<boolean>(() => introPlanned);
+  const [heroReady, setHeroReady] = useState<boolean>(() => !introPlanned);
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
@@ -143,6 +162,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100svh] bg-[#101114] text-[#F2F0E9] font-sans relative overflow-x-clip">
+        {showIntro && (
+          <ParticleIntro
+            onHeroStart={() => setHeroReady(true)}
+            onComplete={() => setShowIntro(false)}
+          />
+        )}
+
         <CustomCursor />
 
         {/* 1. Floating Sticky Navigation Bar */}
@@ -150,7 +176,11 @@ export function App() {
 
         <main ref={mainRef} id="main-content" className="relative z-10">
           {/* 2. Dark Hero (#101114) */}
-          <Hero onOpenResume={() => setIsResumeOpen(true)} />
+          <Hero
+            onOpenResume={() => setIsResumeOpen(true)}
+            introActive={introPlanned}
+            heroReady={heroReady}
+          />
 
           {/* 3. Light Editorial About (#F2F0E9) */}
           <About />

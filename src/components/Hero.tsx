@@ -7,9 +7,15 @@ import { useHeroTypewriter } from '../hooks/useHeroTypewriter';
 
 interface HeroProps {
   onOpenResume: () => void;
+  introActive?: boolean;
+  heroReady?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onOpenResume,
+  introActive = false,
+  heroReady = true,
+}) => {
   const {
     typedPrefix,
     typedWord,
@@ -19,7 +25,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     cursorVisible,
     shouldBlink,
     isIntroPhase,
-  } = useHeroTypewriter();
+  } = useHeroTypewriter({
+    enabled: heroReady,
+    initialDelayMs: introActive ? 0 : 400,
+  });
 
   const cursorEl = showCursor ? (
     <span
@@ -205,7 +214,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
           {/* Interactive 3D Object — always visible on mobile (<768px centered max-w-[360px]) and desktop */}
           <div className="lg:col-span-5 w-full flex justify-center">
-            <Hero3DCanvas />
+            <Hero3DCanvas active={heroReady} />
           </div>
         </div>
 

@@ -84,11 +84,15 @@ const FULL_STATIC_STATE: RenderState = {
   state: 'stopped',
 };
 
-function computeIntroState(elapsedMs: number, reducedMotion: boolean): {
+function computeIntroState(
+  elapsedMs: number,
+  reducedMotion: boolean,
+  startDelayMs: number
+): {
   render: RenderState;
   introDone: boolean;
 } {
-  if (elapsedMs < INTRO_START_DELAY_MS) {
+  if (elapsedMs < startDelayMs) {
     return {
       introDone: false,
       render: {
@@ -105,9 +109,9 @@ function computeIntroState(elapsedMs: number, reducedMotion: boolean): {
     };
   }
 
-  const typingElapsed = elapsedMs - INTRO_START_DELAY_MS;
+  const typingElapsed = elapsedMs - startDelayMs;
   const count = Math.min(INTRO_TOTAL_CHARS, Math.floor(typingElapsed / INTRO_CHAR_MS) + 1);
-  const introDone = elapsedMs >= INTRO_COMPLETE_ELAPSED_MS;
+  const introDone = elapsedMs >= startDelayMs + INTRO_TOTAL_CHARS * INTRO_CHAR_MS;
 
   const prefixEnd = PREFIX.length; // 8
   const wordEnd = prefixEnd + ROTATING_WORDS[0].length; // 19
@@ -265,7 +269,16 @@ function stateKey(s: RenderState): string {
   return `${s.typedPrefix}|${s.typedWord}|${s.typedSuffix}|${s.cursorLocation}|${s.showCursor}|${s.cursorVisible}|${s.shouldBlink}|${s.isIntroPhase}|${s.state}`;
 }
 
-export function useHeroTypewriter(): HeroTypewriterResult {
+export interface UseHeroTypewriterOptions {
+  enabled?: boolean;
+  initialDelayMs?: number;
+}
+
+export function useHeroTypewriter(
+  options: UseHeroTypewriterOptions = {}
+): HeroTypewriterResult {
+  const { enabled = true, initialDelayMs = INTRO_START_DELAY_MS } = options;
+
   const canAnimate =
     typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function';
 
@@ -291,12 +304,18 @@ export function useHeroTypewriter(): HeroTypewriterResult {
 
   const startedRef = useRef<boolean>(false);
   const reducedMotionRef = useRef<boolean>(initialReducedMotion);
+  const hasCompletedOrRunningRef = useRef<boolean>(false);
+  const initialDelayRef = useRef<number>(initialDelayMs);
 
   useEffect(() => {
+    if (!enabled || hasCompletedOrRunningRef.current) return;
     if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
       setRenderState(FULL_STATIC_STATE);
       return;
     }
+
+    hasCompletedOrRunningRef.current = true;
+    const activeDelayMs = initialDelayRef.current;
 
     const motionQuery =
       typeof window.matchMedia === 'function'
@@ -364,14 +383,14 @@ export function useHeroTypewriter(): HeroTypewriterResult {
       if (isStopped) return;
 
       const elapsedSinceMount = now - introStartMs;
-      if (elapsedSinceMount >= INTRO_START_DELAY_MS) {
+      if (elapsedSinceMount >= activeDelayMs) {
         startedRef.current = true;
       }
 
       const reduced = reducedMotionRef.current;
 
       if (!introDone) {
-        const intro = computeIntroState(elapsedSinceMount, reduced);
+        const intro = computeIntroState(elapsedSinceMount, reduced, activeDelayMs);
         commit(intro.render);
         if (intro.introDone) {
           introDone = true;
@@ -430,6 +449,7 @@ export function useHeroTypewriter(): HeroTypewriterResult {
 
     return () => {
       isStopped = true;
+      hasCompletedOrRunningRef.current = false;
       window.clearTimeout(fallbackTimerId);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
@@ -443,7 +463,7 @@ export function useHeroTypewriter(): HeroTypewriterResult {
         }
       }
     };
-  }, []);
+  }, [enabled]);
 
   return renderState;
 }

@@ -240,7 +240,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
 
     let ctx: CanvasRenderingContext2D | null = null;
     try {
-      ctx = canvas.getContext('2d');
+      ctx = canvas.getContext('2d', { alpha: true });
     } catch {
       ctx = null;
     }
@@ -263,8 +263,16 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let width =
+      overlayRef.current?.clientWidth ||
+      window.innerWidth ||
+      document.documentElement.clientWidth ||
+      360;
+    let height =
+      overlayRef.current?.clientHeight ||
+      window.innerHeight ||
+      document.documentElement.clientHeight ||
+      640;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let cx = width / 2;
     let cy = Math.max(115, height * 0.42);
@@ -276,8 +284,16 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     let particles: Particle[] = [];
 
     const layoutAndSample = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width =
+        overlayRef.current?.clientWidth ||
+        window.innerWidth ||
+        document.documentElement.clientWidth;
+      height =
+        overlayRef.current?.clientHeight ||
+        window.innerHeight ||
+        document.documentElement.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cx = width / 2;
       cy = Math.max(115, height * 0.42);
@@ -382,6 +398,19 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
 
     const renderFrame = (now: number) => {
       if (finishedRef.current || !ctx) return;
+
+      if (particles.length === 0) {
+        try {
+          layoutAndSample();
+        } catch {
+          finishIntro();
+          return;
+        }
+        if (particles.length === 0) {
+          rafId = window.requestAnimationFrame(renderFrame);
+          return;
+        }
+      }
 
       const isVisible =
         typeof document === 'undefined' || document.visibilityState === 'visible';
@@ -636,7 +665,8 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
       ref={overlayRef}
       aria-hidden="true"
       onClick={finishIntro}
-      className="fixed inset-0 z-50 w-full h-[100dvh] overflow-hidden select-none cursor-pointer"
+      className="fixed inset-0 z-[60] w-full h-[100dvh] bg-[#101114] overflow-hidden select-none cursor-pointer touch-manipulation"
+      style={{ backgroundColor: 'transparent' }}
     >
       <canvas ref={canvasRef} className="block w-full h-full" />
 

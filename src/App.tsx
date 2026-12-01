@@ -20,12 +20,18 @@ import { ParticleIntro } from './components/ParticleIntro';
 
 function canPlayParticleIntro(): boolean {
   if (typeof window === 'undefined') return false;
+  if (window.location.hash && window.location.hash.length > 1) return false;
+
   try {
-    if (window.location.hash && window.location.hash.length > 0) return false;
     if (window.sessionStorage.getItem('introSeen') === '1') return false;
+  } catch {
+    // If sessionStorage is blocked (e.g. strict iframe/privacy settings), still allow intro
+  }
+
+  try {
     const testCanvas = document.createElement('canvas');
     if (!testCanvas || typeof testCanvas.getContext !== 'function') return false;
-    const ctx = testCanvas.getContext('2d');
+    const ctx = testCanvas.getContext('2d', { alpha: true });
     if (!ctx) return false;
     return typeof window.requestAnimationFrame === 'function';
   } catch {
@@ -161,14 +167,14 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100svh] bg-[#101114] text-[#F2F0E9] font-sans relative overflow-x-clip">
-        {showIntro && (
-          <ParticleIntro
-            onHeroStart={() => setHeroReady(true)}
-            onComplete={() => setShowIntro(false)}
-          />
-        )}
+      {showIntro && (
+        <ParticleIntro
+          onHeroStart={() => setHeroReady(true)}
+          onComplete={() => setShowIntro(false)}
+        />
+      )}
 
+      <div className="min-h-[100svh] bg-[#101114] text-[#F2F0E9] font-sans relative overflow-x-clip">
         <CustomCursor />
 
         {/* 1. Floating Sticky Navigation Bar */}

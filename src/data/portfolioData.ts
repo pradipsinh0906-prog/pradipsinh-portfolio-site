@@ -10,6 +10,9 @@ import {
   GitHubRepoItem,
 } from '../types/portfolio';
 
+import englishUpImg from '../assets/images/project_englishup_1796706908472.jpg';
+import storyTimeImg from '../assets/images/project_story_time_1796706908363.jpg';
+import aashapuraTradersImg from '../assets/images/project_aashapura_traders_1796706911362.jpg';
 import resumeAiImg from '../assets/images/project_resumeai_1795326503625.jpg';
 import typeKaroImg from '../assets/images/project_typekaro_1795326503335.jpg';
 import pitchSlapImg from '../assets/images/project_pitchslap_1794938499550.jpg';
@@ -167,6 +170,102 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'englishup',
+    title: 'EnglishUp',
+    category: 'AI / Web',
+    featured: true,
+    badge: 'Featured AI / Web Project',
+    image: englishUpImg,
+    description:
+      'An AI English tutor for Gujarati and Hindi speakers. Practice speaking, reading, writing, vocabulary and grammar.',
+    technologies: ['React', 'TypeScript', 'AI / LLM', 'Vercel'],
+    liveDemo: 'https://englishup-virid.vercel.app/',
+    liveLabel: 'Live',
+    features: [
+      'Bilingual support tailored for Gujarati and Hindi speakers',
+      'Guided speaking, reading, and writing practice modes',
+      'Interactive vocabulary building and grammar exercises',
+    ],
+    problem:
+      'Gujarati and Hindi speakers learning English often struggle with generic apps that do not bridge native language context with everyday speaking, reading, writing, vocabulary, and grammar practice.',
+    solution:
+      'Built EnglishUp as an AI English tutor designed specifically for Gujarati and Hindi speakers, combining conversational speaking practice, reading comprehension, writing feedback, vocabulary drills, and grammar lessons in one web app.',
+    challenges: [
+      'Structuring bilingual explanations so learners can connect Gujarati and Hindi concepts naturally to English grammar and vocabulary.',
+      'Designing a clean mobile-first practice flow across speaking, reading, writing, and grammar modes.',
+      'Keeping AI tutor responses clear, encouraging, and practical for everyday learners.',
+    ],
+    learned: [
+      'Designing accessible bilingual AI learning workflows for regional-language learners.',
+      'Balancing structured grammar and vocabulary drills with conversational AI speaking practice.',
+      'Deploying fast, responsive web experiences on Vercel.',
+    ],
+  },
+  {
+    id: 'story-time',
+    title: 'Story Time',
+    category: 'Web',
+    featured: true,
+    badge: 'Featured Web Project',
+    image: storyTimeImg,
+    description:
+      'Illustrated fairy tales, moral stories and Gujarati folk tales in English and Gujarati, with calm bedtime audio.',
+    technologies: ['React', 'TypeScript', 'Web Audio', 'Cloudflare Pages'],
+    liveDemo: 'https://story-time-1jn.pages.dev/',
+    liveLabel: 'Live',
+    features: [
+      'Illustrated fairy tales, moral stories, and Gujarati folk tales',
+      'Bilingual reading experience in English and Gujarati',
+      'Calm bedtime audio narration for relaxed listening',
+    ],
+    problem:
+      'Families looking for gentle bedtime stories often have to jump between cluttered ad-heavy pages or lack well-presented bilingual English and Gujarati folk and moral tales with soothing audio.',
+    solution:
+      'Created Story Time as a serene, illustrated reading and listening experience featuring classic fairy tales, moral stories, and Gujarati folk tales in both English and Gujarati alongside calm bedtime audio.',
+    challenges: [
+      'Creating a tranquil, distraction-free reading layout that feels warm and readable on phones at night.',
+      'Pairing bilingual English and Gujarati story text cleanly with illustrated scenes.',
+      'Integrating smooth, gentle bedtime audio playback controls across mobile and desktop browsers.',
+    ],
+    learned: [
+      'Designing calm editorial typography and bilingual reading flows for English and Gujarati scripts.',
+      'Building reliable browser audio playback experiences suited for bedtime listening.',
+      'Shipping lightweight static web apps on Cloudflare Pages.',
+    ],
+  },
+  {
+    id: 'aashapura-traders',
+    title: 'Aashapura Traders',
+    category: 'Web',
+    featured: true,
+    badge: 'Featured Web Project',
+    image: aashapuraTradersImg,
+    description:
+      'A business website for a construction materials supplier (cement, sand, aggregates and building materials), made for easy customer enquiries.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
+    liveDemo: 'https://aashapura-traders.pages.dev/',
+    liveLabel: 'Live',
+    features: [
+      'Clear catalogue of cement, sand, aggregates, and building materials',
+      'Streamlined enquiry experience for contractors and builders',
+      'Mobile-friendly responsive layout for quick on-site browsing',
+    ],
+    problem:
+      'Local contractors and homeowners sourcing bulk cement, sand, aggregates, and building supplies need a straightforward way to review available materials and submit project enquiries quickly from mobile devices.',
+    solution:
+      'Designed and built a clean, reliable business website for Aashapura Traders showcasing core construction materials and making customer enquiries effortless across desktop and mobile screens.',
+    challenges: [
+      'Presenting bulk construction material categories clearly without overwhelming first-time visitors.',
+      'Optimizing page load speed and readability for builders browsing on mobile connections at work sites.',
+      'Structuring straightforward customer enquiry pathways with zero friction.',
+    ],
+    learned: [
+      'Crafting focused local-business websites centered on clarity, trust, and fast enquiry conversion.',
+      'Optimizing responsive layouts and asset delivery for fast loading on Cloudflare Pages.',
+      'Structuring product and material listings for quick scanning on small screens.',
+    ],
+  },
   {
     id: 'resumeai',
     title: 'ResumeAI (AI Resume Checker)',

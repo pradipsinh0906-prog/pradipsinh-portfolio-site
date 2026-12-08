@@ -203,7 +203,7 @@ export const Projects: React.FC = () => {
 
                         {/* Minimal Top-Left Number Tag (Lightened mobile backdrop without heavy blur) */}
                         <div className="pointer-events-none absolute top-4 left-4 px-3 py-1 rounded-full bg-[#101114]/94 md:bg-[#101114]/88 md:backdrop-blur-sm border border-[#F2F0E9]/16 font-mono text-[11px] font-semibold text-[#C5FF45]">
-                          0{index + 1} · {project.category}
+                          {String(index + 1).padStart(2, '0')} · {project.category}
                         </div>
                       </div>
 

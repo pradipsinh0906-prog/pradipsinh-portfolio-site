@@ -1,4 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+import {
+  createIntroSoundController,
+  IntroSoundController,
+} from '../audio/introSound';
 
 interface ParticleIntroProps {
   onHeroStart: () => void;
@@ -210,13 +215,22 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
   const [textCenterY, setTextCenterY] = useState<number>(() =>
     typeof window !== 'undefined' ? Math.max(115, window.innerHeight * 0.42) + 86 : 380
   );
+  type SoundMode = 'playing' | 'blocked' | 'muted' | 'hidden';
   const [isDone, setIsDone] = useState<boolean>(false);
+  const [soundMode, setSoundMode] = useState<SoundMode>(() =>
+    initialReduced ? 'hidden' : 'playing'
+  );
 
   const finishedRef = useRef<boolean>(false);
+  const soundRef = useRef<IntroSoundController | null>(null);
+  const elapsedRef = useRef<number>(0);
+  const userToggledSoundRef = useRef<boolean>(false);
 
-  const finishIntro = () => {
+  const finishIntro = (immediateAudioStop = true) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
+    soundRef.current?.stopAndCleanup(immediateAudioStop);
+    soundRef.current = null;
     if (overlayRef.current) {
       overlayRef.current.style.pointerEvents = 'none';
     }
@@ -224,6 +238,32 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     onHeroStartRef.current();
     setIsDone(true);
     onCompleteRef.current();
+  };
+
+  const handleToggleSound = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    const controller = soundRef.current;
+    if (!controller || finishedRef.current || elapsedRef.current >= TOTAL_DURATION_MS) {
+      return;
+    }
+    userToggledSoundRef.current = true;
+
+    if (soundMode === 'blocked' || !controller.hasStartedPlayback()) {
+      const ok = await controller.unlockFromGesture(
+        () => elapsedRef.current / 1000
+      );
+      if (!finishedRef.current && soundRef.current === controller) {
+        setSoundMode(ok ? 'playing' : 'blocked');
+      }
+      return;
+    }
+
+    const nextMuted = soundMode === 'playing';
+    setSoundMode(nextMuted ? 'muted' : 'playing');
+    const active = await controller.setMuted(nextMuted, elapsedRef.current / 1000);
+    if (!finishedRef.current && soundRef.current === controller) {
+      setSoundMode(nextMuted ? 'muted' : active ? 'playing' : 'blocked');
+    }
   };
 
   useEffect(() => {
@@ -240,7 +280,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
 
     let ctx: CanvasRenderingContext2D | null = null;
     try {
-      ctx = canvas.getContext('2d', { alpha: true });
+      ctx = canvas.getContext('2d');
     } catch {
       ctx = null;
     }
@@ -263,16 +303,27 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let width =
-      overlayRef.current?.clientWidth ||
-      window.innerWidth ||
-      document.documentElement.clientWidth ||
-      360;
-    let height =
-      overlayRef.current?.clientHeight ||
-      window.innerHeight ||
-      document.documentElement.clientHeight ||
-      640;
+    let soundController: IntroSoundController | null = null;
+    if (!reducedMotion) {
+      soundController = createIntroSoundController();
+      soundRef.current = soundController;
+      void soundController
+        .start(() => elapsedRef.current / 1000)
+        .then((result) => {
+          if (
+            !finishedRef.current &&
+            soundRef.current === soundController &&
+            !userToggledSoundRef.current
+          ) {
+            setSoundMode(result === 'unsupported' ? 'hidden' : result);
+          }
+        });
+    } else {
+      setSoundMode('hidden');
+    }
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let cx = width / 2;
     let cy = Math.max(115, height * 0.42);
@@ -284,16 +335,8 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     let particles: Particle[] = [];
 
     const layoutAndSample = () => {
-      width =
-        overlayRef.current?.clientWidth ||
-        window.innerWidth ||
-        document.documentElement.clientWidth;
-      height =
-        overlayRef.current?.clientHeight ||
-        window.innerHeight ||
-        document.documentElement.clientHeight;
-      if (width <= 0 || height <= 0) return;
-
+      width = window.innerWidth;
+      height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cx = width / 2;
       cy = Math.max(115, height * 0.42);
@@ -346,6 +389,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     let lastTickMs: number | null = performance.now();
     let heroTriggered = false;
     let lastDecodeKey = '';
+    let prevDecodedCount = 0;
     let hasStartedMotion = false;
     let rafId = 0;
 
@@ -370,6 +414,9 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
         lastTickMs = performance.now();
+        soundController?.setTabVisible(true);
+      } else {
+        soundController?.setTabVisible(false);
       }
     };
 
@@ -379,7 +426,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
 
     // Hard 4s failsafe so the overlay can never block the site
     const failsafeId = window.setTimeout(() => {
-      finishIntro();
+      finishIntro(true);
     }, HARD_FAILSAFE_MS);
 
     const drawParticlesStatic = () => {
@@ -399,24 +446,12 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
     const renderFrame = (now: number) => {
       if (finishedRef.current || !ctx) return;
 
-      if (particles.length === 0) {
-        try {
-          layoutAndSample();
-        } catch {
-          finishIntro();
-          return;
-        }
-        if (particles.length === 0) {
-          rafId = window.requestAnimationFrame(renderFrame);
-          return;
-        }
-      }
-
       const isVisible =
         typeof document === 'undefined' || document.visibilityState === 'visible';
       if (isVisible && lastTickMs !== null) {
         elapsedMs += Math.min(Math.max(0, now - lastTickMs), 64);
       }
+      elapsedRef.current = elapsedMs;
       lastTickMs = now;
 
       if (elapsedMs > 20) {
@@ -434,7 +469,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
           }
         }
         if (elapsedMs >= REDUCED_TOTAL_MS) {
-          finishIntro();
+          finishIntro(true);
           return;
         }
         rafId = window.requestAnimationFrame(renderFrame);
@@ -606,6 +641,15 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
             return pickScrambledChar(scrambleBucket, idx);
           });
           setDecodedChars(nextChars);
+
+          if (decodedCount < FULL_NAME.length) {
+            const settled = decodedCount > prevDecodedCount;
+            prevDecodedCount = decodedCount;
+            soundController?.triggerDecodeTick(decodedCount, settled);
+          } else if (prevDecodedCount < FULL_NAME.length) {
+            prevDecodedCount = FULL_NAME.length;
+            soundController?.triggerDecodeTick(FULL_NAME.length, true);
+          }
         }
       }
 
@@ -637,7 +681,7 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
       }
 
       if (elapsedMs >= TOTAL_DURATION_MS) {
-        finishIntro();
+        finishIntro(false);
         return;
       }
 
@@ -654,6 +698,10 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      soundController?.stopAndCleanup(true);
+      if (soundRef.current === soundController) {
+        soundRef.current = null;
+      }
       document.body.style.overflow = prevBodyOverflow;
     };
   }, []);
@@ -663,16 +711,15 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
   return (
     <div
       ref={overlayRef}
-      aria-hidden="true"
-      onClick={finishIntro}
-      className="fixed inset-0 z-[60] w-full h-[100dvh] bg-[#101114] overflow-hidden select-none cursor-pointer touch-manipulation"
-      style={{ backgroundColor: 'transparent' }}
+      onClick={() => finishIntro(true)}
+      className="fixed inset-0 z-50 w-full h-[100dvh] overflow-hidden select-none cursor-pointer"
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas ref={canvasRef} aria-hidden="true" className="block w-full h-full" />
 
       {/* Decoded Name & Role Subtitle centered below PJ */}
       <div
         ref={textWrapRef}
+        aria-hidden="true"
         style={{ top: `${textCenterY}px` }}
         className="pointer-events-none fixed left-1/2 -translate-x-1/2 w-[92vw] max-w-md text-center space-y-2"
       >
@@ -694,6 +741,42 @@ export const ParticleIntro: React.FC<ParticleIntroProps> = ({
           {SUBTITLE}
         </div>
       </div>
+
+      {!initialReduced && soundMode !== 'hidden' && (
+        <button
+          type="button"
+          data-sound-state={soundMode}
+          onPointerDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+          onClick={handleToggleSound}
+          aria-label={
+            soundMode === 'playing'
+              ? 'Mute intro sound'
+              : soundMode === 'blocked'
+                ? 'Enable intro sound'
+                : 'Unmute intro sound'
+          }
+          aria-pressed={soundMode === 'playing'}
+          className={`fixed bottom-5 right-5 z-10 inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-full bg-[#101114]/90 backdrop-blur-md border font-mono text-[11px] tracking-[0.08em] uppercase transition-all touch-manipulation cursor-pointer ${
+            soundMode === 'blocked'
+              ? 'border-[#C5FF45]/60 text-[#F2F0E9] shadow-[0_0_16px_rgba(197,255,69,0.16)] hover:border-[#C5FF45] hover:text-[#C5FF45]'
+              : 'border-[#F2F0E9]/18 text-[#F2F0E9]/70 hover:border-[#C5FF45]/50 hover:text-[#C5FF45]'
+          }`}
+        >
+          {soundMode === 'muted' ? (
+            <VolumeX className="w-3.5 h-3.5" />
+          ) : (
+            <Volume2 className="w-3.5 h-3.5 text-[#C5FF45]" />
+          )}
+          <span>
+            {soundMode === 'playing'
+              ? 'Sound ON'
+              : soundMode === 'blocked'
+                ? 'Enable Sound'
+                : 'Sound OFF'}
+          </span>
+        </button>
+      )}
     </div>
   );
 };

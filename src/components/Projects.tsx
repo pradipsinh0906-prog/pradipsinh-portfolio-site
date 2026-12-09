@@ -1,331 +1,276 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import {
-  ArrowUpRight,
-  Github,
-  ExternalLink,
-  Download,
-  Layers,
-  Smartphone,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { PROJECT_SCREENSHOTS } from 'virtual:public-assets';
+import { ArrowUpRight, Github, Download, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
-import { Project, ProjectCategory } from '../types/portfolio';
-import { ProjectModal } from './ProjectModal';
+import { Project } from '../types/portfolio';
+import { SpotlightCard } from './reactbits/SpotlightCard';
+import { TextScramble } from './motion/TextScramble';
 
-const FILTER_TABS: ProjectCategory[] = ['All', 'AI', 'Web', 'Android'];
+interface ProjectsProps {
+  onSelectProject: (project: Project) => void;
+}
 
-export const Projects: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const [allMinHeight, setAllMinHeight] = useState<number | undefined>(undefined);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const lastViewportWidthRef = useRef<number>(
-    typeof window !== 'undefined' ? window.innerWidth : 0
+
+  const resolveImage = (project: Project): string | null => {
+    const pngName = `${project.id}.png`;
+    if (PROJECT_SCREENSHOTS.includes(pngName)) {
+      return `/projects/${pngName}`;
+    }
+    return project.image ?? null;
+  };
+
+  const renderProjectImage = (
+    project: Project,
+    indexLabel: string,
+    aspectClass = 'aspect-[16/10]'
+  ) => {
+    const imgSrc = resolveImage(project);
+    const hasFailed = failedImages[project.id];
+
+    return (
+      <div
+        className={`relative w-full ${aspectClass} rounded-xl overflow-hidden bg-[#05070D] border border-white/10 transition-colors duration-200 group-hover:border-[#22D3EE]/45`}
+      >
+        {imgSrc && !hasFailed ? (
+          <img
+            src={imgSrc}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() =>
+              setFailedImages((prev) => ({ ...prev, [project.id]: true }))
+            }
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <div className="w-full h-full p-6 sm:p-8 flex flex-col justify-between bg-[#05070D] text-[#F8FAFC]">
+            <div className="flex items-center justify-between font-mono text-xs text-[#22D3EE]">
+              <span>{indexLabel}</span>
+              <span>{project.category}</span>
+            </div>
+            <div className="space-y-2">
+              <div className="font-display font-bold text-2xl text-[#F8FAFC]">
+                {project.title}
+              </div>
+              <div className="font-mono text-xs text-[#94A3B8]">
+                {project.technologies.join(' · ')}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderTechLine = (technologies: string[]) => (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#94A3B8]">
+      {technologies.map((tech, idx) => (
+        <React.Fragment key={tech}>
+          <span className="text-[#F8FAFC]/90">{tech}</span>
+          {idx < technologies.length - 1 && (
+            <span className="text-white/20" aria-hidden="true">/</span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
   );
 
-  // Measure the "All" state height so switching filters keeps the section height stable and stops page jumping
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
+  const renderActions = (project: Project) => (
+    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+      {project.liveDemo && (
+        <a
+          href={project.liveDemo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group/btn inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white hover:brightness-110 font-display font-bold text-xs tracking-wide transition-all duration-200 whitespace-nowrap shrink-0 touch-manipulation active:scale-[0.98]"
+        >
+          <span>View Live Project</span>
+          <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transform-none" />
+        </a>
+      )}
 
-    const measure = () => {
-      if (activeCategory === 'All') {
-        const h = el.getBoundingClientRect().height;
-        if (h > 0) setAllMinHeight(Math.ceil(h));
-      }
-    };
+      {project.downloadUrl && (
+        <a
+          href={project.downloadUrl}
+          download="MathMagic.apk"
+          className="group/btn inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white hover:brightness-110 font-display font-bold text-xs tracking-wide transition-all duration-200 whitespace-nowrap shrink-0 touch-manipulation active:scale-[0.98]"
+        >
+          <Download className="w-3.5 h-3.5 shrink-0" />
+          <span>Download APK</span>
+        </a>
+      )}
 
-    measure();
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/15 bg-[#05070D]/80 text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] font-display font-semibold text-xs transition-colors duration-200 whitespace-nowrap shrink-0 touch-manipulation active:scale-[0.98]"
+        >
+          <Github className="w-3.5 h-3.5 shrink-0" />
+          <span>GitHub</span>
+        </a>
+      )}
 
-    const observer =
-      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
-    observer?.observe(el);
+      <button
+        type="button"
+        onClick={() => onSelectProject(project)}
+        aria-label={`View details for ${project.title}`}
+        className="group/btn inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-[#94A3B8] hover:text-[#22D3EE] font-mono text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+      >
+        <span>Details</span>
+        <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1 motion-reduce:transform-none" />
+      </button>
+    </div>
+  );
 
-    const onResize = () => {
-      if (window.innerWidth !== lastViewportWidthRef.current) {
-        lastViewportWidthRef.current = window.innerWidth;
-        if (activeCategory !== 'All') {
-          setAllMinHeight(undefined);
-        } else {
-          measure();
-        }
-      }
-    };
-    window.addEventListener('resize', onResize);
-
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', onResize);
-    };
-  }, [activeCategory]);
-
-  const handleCategoryClick = (tab: ProjectCategory) => {
-    if (tab === activeCategory) return;
-    setActiveCategory(tab);
-    requestAnimationFrame(() => {
-      window.dispatchEvent(new CustomEvent('portfolio-layout-change'));
-    });
-  };
-
-  const filteredProjects = PROJECTS.filter((project) => {
-    if (activeCategory === 'All') return true;
-    const cat = project.category.toLowerCase();
-    if (activeCategory === 'AI') return cat.includes('ai');
-    if (activeCategory === 'Web') return cat.includes('web');
-    if (activeCategory === 'Android') return cat.includes('android');
-    return true;
-  });
-
-  const handleImageError = (id: string) => {
-    setFailedImages((prev) => ({ ...prev, [id]: true }));
-  };
+  const featuredProjects = PROJECTS.slice(0, 3); // AI Resume Reviewer, PitchSlap, Brewly
+  const secondaryProjects = PROJECTS.slice(3); // EnglishUp, Story Time, Math Magic, TypeKaro, Aashapura Traders
 
   return (
     <section
-      id="projects"
-      className="surface-dark py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28"
+      id="work"
+      className="relative py-20 sm:py-28 bg-[#070A14] text-[#F8FAFC] border-b border-white/10 scroll-mt-24"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#F2F0E9]/14"
-        >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_80%_20%,rgba(139,92,246,0.12),transparent_50%),radial-gradient(ellipse_at_15%_75%,rgba(6,182,212,0.10),transparent_50%)]"
+      />
+      <span id="projects" className="sr-only" aria-hidden="true" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-20">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
           <div className="space-y-3">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5FF45] font-semibold">
-              04 · Featured Work
+            <div className="font-mono text-xs tracking-[0.18em] uppercase text-[#22D3EE]">
+              <TextScramble text="SELECTED WORK / CASE STUDIES" />
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#F2F0E9]">
-              Selected Projects
+            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-tight text-[#F8FAFC]">
+              Selected work.
+              <br />
+              <span className="bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
+                Real digital products.
+              </span>
             </h2>
           </div>
 
-          {/* Horizontally Scrollable Filter Tabs (44px min height, touch-manipulation, scroll snap) */}
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory py-1.5"
-          >
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeCategory === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleCategoryClick(tab)}
-                  className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 snap-start cursor-pointer touch-manipulation select-none ${
-                    isActive
-                      ? 'bg-[#C5FF45] text-[#101114] font-bold border border-[#C5FF45]'
-                      : 'bg-[#181A20] text-[#F2F0E9]/78 border border-[#F2F0E9]/14 hover:border-[#F2F0E9]/40 hover:text-[#F2F0E9] font-medium'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
+          <p className="text-sm sm:text-base text-[#94A3B8] max-w-md leading-[1.7]">
+            Live web platforms, AI tools, bilingual learning experiences, an Android app, and commercial client builds.
+          </p>
+        </div>
 
-        {/* Stabilized Filtered Content Wrapper */}
-        <div
-          style={{ minHeight: allMinHeight ? `${allMinHeight}px` : undefined }}
-          className="mt-12 transition-[min-height] duration-300 ease-out"
-        >
-          <AnimatePresence
-            mode="wait"
-            initial={false}
-            onExitComplete={() => {
-              window.dispatchEvent(new CustomEvent('portfolio-layout-change'));
-            }}
-          >
-            <motion.div
-              key={activeCategory}
-              ref={activeCategory === 'All' ? contentRef : undefined}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              className="space-y-10 sm:space-y-12"
-            >
-              {filteredProjects.map((project, index) => {
-                const isPrimary = index === 0 && activeCategory === 'All';
-                const isImageFlipped = index % 2 === 1;
-                const imgFailed = failedImages[project.id];
-
-                return (
-                  <article
-                    key={project.id}
-                    className={`editorial-card-dark rounded-3xl overflow-hidden ${
-                      isPrimary
-                        ? 'border-[#C5FF45]/40 bg-[#15171C]'
-                        : 'bg-[#14161B]'
-                    }`}
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                      {/* Large Project Preview Frame */}
+        {/* 1–3. Flagship Featured Case Study Cards (non-sticky for clean scroll restoration) */}
+        <div className="space-y-8 md:space-y-10">
+          {featuredProjects.map((project, idx) => {
+            const number = String(idx + 1).padStart(2, '0');
+            const isEven = idx % 2 === 1;
+            return (
+              <article key={project.id} className="group">
+                <div className="rounded-2xl p-[1px] bg-gradient-to-br from-[#8B5CF6]/40 via-white/10 to-[#06B6D4]/40 shadow-[0_20px_50px_rgba(5,7,13,0.85)]">
+                  <SpotlightCard className="p-5 sm:p-8 lg:p-10 bg-[#0B101D]/98">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
                       <div
-                        className={`lg:col-span-6 relative bg-[#0B0C0F] min-h-[240px] sm:min-h-[320px] overflow-hidden ${
-                          isImageFlipped ? 'lg:order-2' : 'lg:order-1'
+                        className={`lg:col-span-7 ${
+                          isEven ? 'lg:order-2' : 'lg:order-1'
                         }`}
                       >
-                        {project.image && !imgFailed ? (
-                          <img
-                            src={project.image}
-                            alt={`${project.title} — ${project.category} application preview`}
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                            onError={() => handleImageError(project.id)}
-                            className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
-                          />
-                        ) : (
-                          <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#181A22] to-[#101114] text-center space-y-3">
-                            <span className="w-12 h-12 rounded-2xl bg-[#526BFF]/15 border border-[#526BFF]/40 flex items-center justify-center text-[#C5FF45]">
-                              {project.downloadUrl ? (
-                                <Smartphone className="w-6 h-6" />
-                              ) : (
-                                <Layers className="w-6 h-6" />
-                              )}
-                            </span>
-                            <div className="font-display font-bold text-xl text-[#F2F0E9]">
-                              {project.title}
-                            </div>
-                            <div className="font-mono text-xs text-[#F2F0E9]/60">
-                              {project.technologies.join(' · ')}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Minimal Top-Left Number Tag (Lightened mobile backdrop without heavy blur) */}
-                        <div className="pointer-events-none absolute top-4 left-4 px-3 py-1 rounded-full bg-[#101114]/94 md:bg-[#101114]/88 md:backdrop-blur-sm border border-[#F2F0E9]/16 font-mono text-[11px] font-semibold text-[#C5FF45]">
-                          {String(index + 1).padStart(2, '0')} · {project.category}
-                        </div>
+                        {renderProjectImage(project, number, 'aspect-[16/10]')}
                       </div>
 
-                      {/* Asymmetric Content Panel */}
                       <div
-                        className={`lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${
-                          isImageFlipped ? 'lg:order-1' : 'lg:order-2'
+                        className={`lg:col-span-5 space-y-5 ${
+                          isEven ? 'lg:order-1' : 'lg:order-2'
                         }`}
                       >
-                        <div className="space-y-4">
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono">
-                            <span
-                              className={
-                                isPrimary ? 'text-[#C5FF45] font-semibold' : 'text-[#526BFF] font-semibold'
-                              }
-                            >
-                              {project.badge || 'Featured Project'}
-                            </span>
-                            <span className="text-[#F2F0E9]/25">/</span>
-                            <span className="text-[#F2F0E9]/60">{project.category}</span>
-                          </div>
-
-                          <h3 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#F2F0E9]">
-                            {project.title}
-                          </h3>
-
-                          <p className="text-sm sm:text-base text-[#F2F0E9]/76 leading-relaxed">
-                            {project.description}
-                          </p>
-
-                          <ul className="space-y-1.5 pt-2 border-t border-[#F2F0E9]/10">
-                            {project.features.slice(0, 3).map((feat, fIdx) => (
-                              <li
-                                key={fIdx}
-                                className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F2F0E9]/78"
-                              >
-                                <span className="font-mono text-[#C5FF45] mt-0.5">—</span>
-                                <span>{feat}</span>
-                              </li>
-                            ))}
-                          </ul>
+                        <div className="flex items-center gap-3 font-mono text-xs">
+                          <span className="text-[#22D3EE] font-semibold">
+                            {number} · FEATURED
+                          </span>
+                          <span className="text-white/20" aria-hidden="true">/</span>
+                          <span className="text-[#94A3B8]">{project.category}</span>
                         </div>
 
-                        <div className="space-y-5 pt-4 border-t border-[#F2F0E9]/10">
-                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#F2F0E9]/68">
-                            {project.technologies.map((tech, tIdx) => (
-                              <React.Fragment key={tech}>
-                                <span className="text-[#F2F0E9]">{tech}</span>
-                                {tIdx < project.technologies.length - 1 && (
-                                  <span className="text-[#F2F0E9]/25">·</span>
-                                )}
-                              </React.Fragment>
-                            ))}
-                          </div>
+                        <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#F8FAFC]">
+                          {project.title}
+                        </h3>
 
-                          <div className="flex flex-wrap items-center gap-2.5">
-                            <button
-                              type="button"
-                              onClick={() => setSelectedProject(project)}
-                              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#C5FF45] text-[#101114] font-display font-bold text-xs sm:text-sm hover:bg-[#d5ff78] transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
-                            >
-                              <span>View Details</span>
-                              <ArrowUpRight className="w-4 h-4 shrink-0" />
-                            </button>
+                        <p className="text-sm sm:text-base text-[#94A3B8] leading-[1.7]">
+                          {project.description}
+                        </p>
 
-                            {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#1C1E26] border border-[#F2F0E9]/15 text-[#F2F0E9] font-medium text-xs sm:text-sm hover:border-[#C5FF45] hover:text-[#C5FF45] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
-                              >
-                                <Github className="w-4 h-4 shrink-0" />
-                                <span>GitHub</span>
-                              </a>
-                            )}
-
-                            {project.liveDemo && (
-                              <a
-                                href={project.liveDemo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#526BFF] text-[#F2F0E9] font-semibold text-xs sm:text-sm hover:bg-[#667cff] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
-                              >
-                                <ExternalLink className="w-4 h-4 shrink-0" />
-                                <span>{project.liveLabel || 'Live Demo'}</span>
-                              </a>
-                            )}
-
-                            {project.downloadUrl && (
-                              <a
-                                href={project.downloadUrl}
-                                download="MathMagic.apk"
-                                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#526BFF] text-[#F2F0E9] font-semibold text-xs sm:text-sm hover:bg-[#667cff] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
-                              >
-                                <Download className="w-4 h-4 shrink-0" />
-                                <span>Download APK</span>
-                              </a>
-                            )}
-                          </div>
-
-                          {project.downloadNote && (
-                            <p className="text-[11px] font-mono text-[#F2F0E9]/55">
-                              {project.downloadNote}
-                            </p>
-                          )}
+                        <div className="pt-3 border-t border-white/10 space-y-3">
+                          {renderTechLine(project.technologies)}
+                          {renderActions(project)}
                         </div>
                       </div>
                     </div>
-                  </article>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
+                  </SpotlightCard>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* 4–8. Asymmetric Editorial Bento Showcase */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-7 items-stretch">
+          {secondaryProjects.map((project, idx) => {
+            const number = String(idx + 4).padStart(2, '0');
+            const spanClass =
+              idx === 0
+                ? 'md:col-span-7'
+                : idx === 1
+                  ? 'md:col-span-5'
+                  : idx === 4
+                    ? 'md:col-span-12 lg:col-span-4'
+                    : 'md:col-span-6 lg:col-span-4';
+
+            return (
+              <article key={project.id} className={`${spanClass} group flex`}>
+                <SpotlightCard className="w-full p-5 sm:p-6 flex flex-col">
+                  <div className="flex flex-col justify-between h-full gap-5">
+                    {renderProjectImage(
+                      project,
+                      number,
+                      idx === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]'
+                    )}
+
+                    <div className="space-y-4 flex-1 flex flex-col justify-between">
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2.5 font-mono text-xs">
+                          <span className="text-[#22D3EE] font-semibold">{number}</span>
+                          <span className="text-white/20" aria-hidden="true">/</span>
+                          <span className="text-[#94A3B8] truncate">{project.category}</span>
+                        </div>
+
+                        <h3 className="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#F8FAFC]">
+                          {project.title}
+                        </h3>
+
+                        <p className="text-sm text-[#94A3B8] leading-[1.65]">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      <div className="space-y-3 pt-4 border-t border-white/10">
+                        {renderTechLine(project.technologies)}
+                        {renderActions(project)}
+                        {project.downloadNote && (
+                          <p className="font-mono text-[11px] text-[#94A3B8]">
+                            {project.downloadNote}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </article>
+            );
+          })}
         </div>
       </div>
-
-      {/* Shared Project Details Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 };

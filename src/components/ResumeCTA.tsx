@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Download, Eye, FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -11,28 +10,22 @@ export const ResumeCTA: React.FC<ResumeCTAProps> = ({ onOpenResume }) => {
   return (
     <section
       id="resume-cta"
-      className="surface-light py-16 sm:py-24 scroll-mt-24 sm:scroll-mt-28 border-y border-[#101114]/10"
+      className="py-12 sm:py-16 scroll-mt-20 border-t border-[#D9DEE5]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="rounded-3xl bg-[#C5FF45] text-[#101114] p-8 sm:p-12 lg:p-16 border border-[#101114] flex flex-col lg:flex-row lg:items-center justify-between gap-8"
-        >
-          <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] font-bold text-[#101114]/75">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-[#0B1F3A] text-white rounded-2xl border-2 border-[#0B1F3A] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#FFD34E] font-semibold">
               <FileText className="w-4 h-4" />
-              <span>Curriculum Vitae · PDF</span>
+              <span>Curriculum Vitae · PDF Pass</span>
             </div>
 
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.04] text-[#101114]">
-              Ready to review my full engineering background?
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-white">
+              Want to review my full background?
             </h2>
 
-            <p className="text-sm sm:text-base text-[#101114]/80 leading-relaxed">
-              Download the complete PDF resume or inspect the interactive single-page CV directly in your browser.
+            <p className="text-sm sm:text-base text-[#C4D0E0] leading-relaxed">
+              Download the PDF resume or open the interactive CV view directly in your browser.
             </p>
           </div>
 
@@ -42,22 +35,22 @@ export const ResumeCTA: React.FC<ResumeCTAProps> = ({ onOpenResume }) => {
               download="Pradipsinh_Jadeja_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-4 min-h-[50px] rounded-full bg-[#101114] text-[#F2F0E9] font-display font-bold text-sm hover:bg-[#526BFF] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 min-h-[48px] rounded-lg bg-[#FFD34E] text-[#0B1F3A] hover:bg-white font-display font-bold text-sm transition-colors whitespace-nowrap shrink-0 touch-manipulation"
             >
-              <Download className="w-4 h-4 text-[#C5FF45] shrink-0" />
+              <Download className="w-4 h-4 shrink-0" />
               <span>Download Resume</span>
             </a>
 
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-6 py-4 min-h-[50px] rounded-full bg-transparent border-2 border-[#101114] text-[#101114] font-display font-bold text-sm hover:bg-[#101114] hover:text-[#F2F0E9] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 min-h-[48px] rounded-lg border border-white/30 text-white hover:border-[#FFD34E] hover:text-[#FFD34E] font-display font-bold text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
             >
               <Eye className="w-4 h-4 shrink-0" />
               <span>Preview Online</span>
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

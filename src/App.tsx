@@ -1,244 +1,299 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { MotionConfig } from 'motion/react';
-import { ArrowUp } from 'lucide-react';
-import { CustomCursor } from './components/CustomCursor';
+import { ArrowUpRight } from 'lucide-react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Project } from './types/portfolio';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Projects } from './components/Projects';
+import { ProjectModal } from './components/ProjectModal';
 import { About } from './components/About';
+import { Expertise } from './components/Expertise';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
-import { Projects } from './components/Projects';
-import { AIJourney } from './components/AIJourney';
+import { Process } from './components/Process';
 import { Education } from './components/Education';
 import { GitHubShowcase } from './components/GitHubShowcase';
 import { Services } from './components/Services';
-import { ResumeCTA } from './components/ResumeCTA';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
-import { ParticleIntro } from './components/ParticleIntro';
+import { Preloader } from './components/motion/Preloader';
+import { CustomCursor } from './components/motion/CustomCursor';
 
-function canPlayParticleIntro(): boolean {
-  if (typeof window === 'undefined') return false;
-  if (window.location.hash && window.location.hash.length > 1) return false;
+gsap.registerPlugin(ScrollTrigger);
 
-  try {
-    if (window.sessionStorage.getItem('introSeen') === '1') return false;
-  } catch {
-    // If sessionStorage is blocked (e.g. strict iframe/privacy settings), still allow intro
-  }
+const NAV_SECTION_IDS = [
+  'hero',
+  'work',
+  'about',
+  'expertise',
+  'experience',
+  'contact',
+] as const;
 
-  try {
-    const testCanvas = document.createElement('canvas');
-    if (!testCanvas || typeof testCanvas.getContext !== 'function') return false;
-    const ctx = testCanvas.getContext('2d', { alpha: true });
-    if (!ctx) return false;
-    return typeof window.requestAnimationFrame === 'function';
-  } catch {
-    return false;
-  }
+function immediateScrollTo(y: number) {
+  if (typeof window === 'undefined') return;
+  window.scrollTo({ top: y, left: 0, behavior: 'instant' as ScrollBehavior });
+  document.documentElement.scrollTop = y;
+  document.body.scrollTop = y;
 }
 
 export function App() {
-  const [introPlanned] = useState<boolean>(() => canPlayParticleIntro());
-  const [showIntro, setShowIntro] = useState<boolean>(() => introPlanned);
-  const [heroReady, setHeroReady] = useState<boolean>(() => !introPlanned);
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
-  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
-  const mainRef = useRef<HTMLElement | null>(null);
 
-  // Recalculate active section by geometry inside the -40% 0px -55% 0px viewport band
-  const syncActiveSectionFromBand = useCallback(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>('main section[id]')
-    );
-    if (sections.length === 0) return;
+  const savedScrollYRef = useRef<number>(0);
+  const hasSavedScrollRef = useRef<boolean>(false);
+  const lenisRef = useRef<Lenis | null>(null);
+  const tickerFnRef = useRef<((time: number) => void) | null>(null);
+
+  const isOverlayOpen = Boolean(selectedProject) || isResumeOpen;
+
+  const syncActiveSectionFromScroll = useCallback(() => {
+    if (typeof window === 'undefined') return;
 
     if (window.scrollY < 40) {
       setActiveSection('hero');
       return;
     }
 
-    const bandCenter = window.innerHeight * 0.425;
-    let matchedId: string | null = null;
-    let closestDistance = Infinity;
+    const docBottom = document.documentElement.scrollHeight;
+    if (window.innerHeight + window.scrollY >= docBottom - 60) {
+      setActiveSection('contact');
+      return;
+    }
 
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= bandCenter && rect.bottom >= bandCenter) {
-        matchedId = section.id;
-        break;
-      }
-      const dist = Math.min(
-        Math.abs(rect.top - bandCenter),
-        Math.abs(rect.bottom - bandCenter)
-      );
-      if (dist < closestDistance) {
-        closestDistance = dist;
-        matchedId = section.id;
+    const triggerY = window.innerHeight * 0.35;
+    let current: string = 'hero';
+
+    for (const id of NAV_SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        current = id;
       }
     }
 
-    if (matchedId) {
-      setActiveSection(matchedId);
+    setActiveSection(current);
+  }, []);
+
+  const destroyLenis = useCallback(() => {
+    if (tickerFnRef.current) {
+      gsap.ticker.remove(tickerFnRef.current);
+      tickerFnRef.current = null;
+    }
+    if (lenisRef.current) {
+      lenisRef.current.destroy();
+      lenisRef.current = null;
     }
   }, []);
 
+  const initLenis = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (prefersReducedMotion) return;
+
+    destroyLenis();
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+
+    const onLenisScroll = () => {
+      ScrollTrigger.update();
+      syncActiveSectionFromScroll();
+    };
+
+    lenis.on('scroll', onLenisScroll);
+
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
+
+    lenisRef.current = lenis;
+    tickerFnRef.current = updateLenis;
+  }, [destroyLenis, syncActiveSectionFromScroll]);
+
+  // Coordinate Lenis pause/destroy, scroll-to-top on open, and exact scroll restoration + ScrollTrigger.refresh() on close
   useEffect(() => {
-    const mainEl = mainRef.current;
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>('main section[id]')
-    );
+    if (typeof window === 'undefined') return;
 
-    const handleScrollBtn = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
+    if (isOverlayOpen) {
+      destroyLenis();
+      immediateScrollTo(0);
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.documentElement.style.overflow = '';
+      document.documentElement.style.position = '';
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const intersecting = entries.filter((entry) => entry.isIntersecting);
-        if (intersecting.length > 0) {
-          // Pick the intersecting section closest to the 42.5% band center
-          const bandCenter = window.innerHeight * 0.425;
-          let best = intersecting[0];
-          let bestDist = Infinity;
-          for (const entry of intersecting) {
-            const rect = entry.boundingClientRect;
-            const centerDist =
-              rect.top <= bandCenter && rect.bottom >= bandCenter
-                ? 0
-                : Math.min(
-                    Math.abs(rect.top - bandCenter),
-                    Math.abs(rect.bottom - bandCenter)
-                  );
-            if (centerDist < bestDist) {
-              bestDist = centerDist;
-              best = entry;
-            }
-          }
-          const targetId = (best.target as HTMLElement).id;
-          if (targetId) {
-            setActiveSection(targetId);
-          }
-        }
-      },
-      {
-        rootMargin: '-40% 0px -55% 0px',
-        threshold: 0,
+      if (hasSavedScrollRef.current) {
+        const targetY = savedScrollYRef.current;
+        hasSavedScrollRef.current = false;
+        immediateScrollTo(targetY);
       }
-    );
 
-    sections.forEach((sec) => observer.observe(sec));
-
-    const handleLayoutChange = () => {
-      // Re-evaluate active section after a filter changes a section's height
-      requestAnimationFrame(() => {
-        syncActiveSectionFromBand();
+      initLenis();
+      const rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        syncActiveSectionFromScroll();
       });
-    };
-
-    const resizeObserver =
-      typeof ResizeObserver !== 'undefined' && mainEl
-        ? new ResizeObserver(() => {
-            syncActiveSectionFromBand();
-          })
-        : null;
-    if (mainEl && resizeObserver) {
-      resizeObserver.observe(mainEl);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        destroyLenis();
+      };
     }
 
-    window.addEventListener('scroll', handleScrollBtn, { passive: true });
-    window.addEventListener('portfolio-layout-change', handleLayoutChange);
-    handleScrollBtn();
-    syncActiveSectionFromBand();
+    return () => {
+      destroyLenis();
+    };
+  }, [isOverlayOpen, destroyLenis, initLenis, syncActiveSectionFromScroll]);
+
+  // Refresh ScrollTrigger once initial page load and images/fonts settle
+  useEffect(() => {
+    const handleLoadRefresh = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('load', handleLoadRefresh);
+    const rafId = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      window.removeEventListener('load', handleLoadRefresh);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!isOverlayOpen) {
+        syncActiveSectionFromScroll();
+      }
+    };
+
+    const onResize = () => {
+      if (!isOverlayOpen) {
+        syncActiveSectionFromScroll();
+        ScrollTrigger.refresh();
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    onScroll();
 
     return () => {
-      observer.disconnect();
-      resizeObserver?.disconnect();
-      window.removeEventListener('scroll', handleScrollBtn);
-      window.removeEventListener('portfolio-layout-change', handleLayoutChange);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
-  }, [syncActiveSectionFromBand]);
+  }, [isOverlayOpen, syncActiveSectionFromScroll]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleOpenProject = useCallback(
+    (project: Project) => {
+      if (!isOverlayOpen) {
+        savedScrollYRef.current = window.scrollY || window.pageYOffset || 0;
+        hasSavedScrollRef.current = true;
+      }
+      destroyLenis();
+      immediateScrollTo(0);
+      setSelectedProject(project);
+    },
+    [isOverlayOpen, destroyLenis]
+  );
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
+  const handleOpenResume = useCallback(() => {
+    if (!isOverlayOpen) {
+      savedScrollYRef.current = window.scrollY || window.pageYOffset || 0;
+      hasSavedScrollRef.current = true;
+    }
+    destroyLenis();
+    immediateScrollTo(0);
+    setIsResumeOpen(true);
+  }, [isOverlayOpen, destroyLenis]);
+
+  const handleCloseResume = useCallback(() => {
+    setIsResumeOpen(false);
+  }, []);
+
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setActiveSection('contact');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      {showIntro && (
-        <ParticleIntro
-          onHeroStart={() => setHeroReady(true)}
-          onComplete={() => setShowIntro(false)}
-        />
-      )}
-
-      <div className="min-h-[100svh] bg-[#101114] text-[#F2F0E9] font-sans relative overflow-x-clip">
+      <div className="min-h-[100dvh] bg-[#05070D] text-[#F8FAFC] font-sans relative">
+        <Preloader />
         <CustomCursor />
 
-        {/* 1. Floating Sticky Navigation Bar */}
+        {/* Subtle non-blocking atmospheric film-grain overlay */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[70] pointer-events-none film-grain-overlay"
+        />
+
         <Navbar activeSection={activeSection} onSelectSection={setActiveSection} />
 
-        <main ref={mainRef} id="main-content" className="relative z-10">
-          {/* 2. Dark Hero (#101114) */}
-          <Hero
-            onOpenResume={() => setIsResumeOpen(true)}
-            introActive={introPlanned}
-            heroReady={heroReady}
-          />
+        <main id="main-content" className="relative z-10 overflow-x-clip">
+          <Hero />
 
-          {/* 3. Light Editorial About (#F2F0E9) */}
+          <Projects onSelectProject={handleOpenProject} />
+
           <About />
 
-          {/* 4. Dark Technical Skills (#101114) */}
+          <Expertise />
+
           <Skills />
 
-          {/* 5. Light Experience Timeline (#F2F0E9) */}
           <Experience />
 
-          {/* 6. Dark Featured Projects (#101114) */}
-          <Projects />
+          <Process />
 
-          {/* 7. Light AI & Automation Pipeline (#F2F0E9) */}
-          <AIJourney />
-
-          {/* 8. Dark Education & Certifications (#101114) */}
           <Education />
 
-          {/* 9. Light GitHub & Open Source (#F2F0E9) */}
           <GitHubShowcase />
 
-          {/* 10. Dark Services Ledger (#101114) */}
-          <Services />
+          <Services onOpenResume={handleOpenResume} />
 
-          {/* 11. Light Frame + Acid Lime Resume CTA (#F2F0E9 + #C5FF45) */}
-          <ResumeCTA onOpenResume={() => setIsResumeOpen(true)} />
-
-          {/* 12. Dark Contact & Inquiry Dispatch (#101114) */}
           <Contact />
         </main>
 
-        {/* 13. Dark Minimal Editorial Footer (#101114) */}
         <Footer />
 
-        {/* Interactive Resume Preview Modal */}
-        <ResumeModal
-          isOpen={isResumeOpen}
-          onClose={() => setIsResumeOpen(false)}
+        {/* Sticky Mobile Floating Hire Me CTA (compact single pill, total sticky height < 15% viewport) */}
+        <a
+          href="#contact"
+          onClick={scrollToContact}
+          className="md:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white font-display font-bold text-xs tracking-wide shadow-[0_10px_28px_rgba(139,92,246,0.45)] border border-white/20 touch-manipulation active:scale-[0.97]"
+        >
+          <span>Hire Me</span>
+          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+        </a>
+
+        <ProjectModal
+          project={selectedProject}
+          onClose={handleCloseProject}
         />
 
-        {/* Floating Scroll to Top Button */}
-        {showScrollTop && (
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 p-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#101114]/95 md:bg-[#101114]/90 md:backdrop-blur-sm border border-[#F2F0E9]/20 text-[#F2F0E9] hover:border-[#C5FF45] hover:text-[#C5FF45] shadow-lg transition-transform hover:scale-105 active:scale-95 cursor-pointer touch-manipulation"
-            aria-label="Scroll to top of page"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </button>
-        )}
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={handleCloseResume}
+        />
       </div>
     </MotionConfig>
   );

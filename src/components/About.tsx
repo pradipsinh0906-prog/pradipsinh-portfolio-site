@@ -1,138 +1,215 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Server, Layout, Database, Cpu, MapPin, ArrowUpRight } from 'lucide-react';
-import { PERSONAL_INFO, QUICK_PROFILE_CARDS } from '../data/portfolioData';
-
-const iconMap: Record<string, React.ReactNode> = {
-  Server: <Server className="w-4 h-4" />,
-  Layout: <Layout className="w-4 h-4" />,
-  Database: <Database className="w-4 h-4" />,
-  Cpu: <Cpu className="w-4 h-4" />,
-};
+import React, { useState } from 'react';
+import { PROFILE_PHOTO } from 'virtual:public-assets';
+import { ArrowUpRight } from 'lucide-react';
+import { PERSONAL_INFO, PROJECTS, GITHUB_REPOS } from '../data/portfolioData';
+import { ScrollReveal } from './reactbits/ScrollReveal';
+import { SpotlightCard } from './reactbits/SpotlightCard';
+import { AnimatedCounter } from './motion/AnimatedCounter';
+import { TextScramble } from './motion/TextScramble';
 
 export const About: React.FC = () => {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       id="about"
-      className="surface-light py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28 border-y border-[#101114]/10"
+      className="relative py-20 sm:py-28 bg-[#05070D] text-[#F8FAFC] border-b border-white/10 scroll-mt-24 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Editorial Masthead Row */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[#101114]/14"
-        >
-          <div className="lg:col-span-4 space-y-2">
-            <span className="font-display font-extrabold text-5xl sm:text-6xl leading-none text-[#526BFF] block">
-              01
-            </span>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#101114]/65 font-semibold block">
-              About Me · Monograph
-            </span>
-          </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_20%_35%,rgba(139,92,246,0.14),transparent_55%),radial-gradient(ellipse_at_85%_70%,rgba(6,182,212,0.12),transparent_55%)]"
+      />
 
-          <div className="lg:col-span-8">
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-[#101114]">
-              Engineering clean backend foundations paired with practical AI workflows.
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/10">
+          <div className="space-y-3">
+            <div className="font-mono text-xs tracking-[0.18em] uppercase text-[#22D3EE]">
+              <TextScramble text="ABOUT / PERSONAL BRAND" />
+            </div>
+            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-tight text-[#F8FAFC]">
+              Developer by craft.
+              <br />
+              <span className="bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
+                Creator by curiosity.
+              </span>
             </h2>
           </div>
-        </motion.div>
 
-        {/* Asymmetrical Editorial Narrative + Ruled Expertise Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 pt-12 sm:pt-16">
-          {/* Left Column: Pull-Quote & Location Context */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-8"
-          >
-            <blockquote className="text-xl sm:text-2xl font-display font-semibold leading-snug text-[#101114]">
-              &ldquo;{PERSONAL_INFO.aboutFocusNote}&rdquo;
-            </blockquote>
+          <div className="font-mono text-xs text-[#94A3B8] uppercase tracking-wider">
+            {PERSONAL_INFO.location}
+          </div>
+        </div>
 
-            <div className="pt-6 border-t border-[#101114]/14 space-y-4">
-              <div className="flex items-center justify-between text-xs font-mono text-[#101114]/70">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#526BFF]" />
-                  <span>{PERSONAL_INFO.location}</span>
-                </span>
-                <span className="text-[#101114] font-semibold">MCA · BCA</span>
-              </div>
+        {/* Animated Bento Grid for About + Real Factual Counters */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Tile 1: Profile Portrait / Luminous Monogram Plate */}
+          <SpotlightCard className="lg:col-span-5 p-0 overflow-hidden flex flex-col">
+            {PROFILE_PHOTO && !photoFailed ? (
+              <>
+                <div className="flex-1 min-h-[320px] overflow-hidden">
+                  <img
+                    src={PROFILE_PHOTO}
+                    alt={PERSONAL_INFO.name}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setPhotoFailed(true)}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="px-6 py-4 bg-[#0B101D] border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                  <span className="text-[#F8FAFC] uppercase tracking-wider">
+                    {PERSONAL_INFO.name}
+                  </span>
+                  <span className="text-[#22D3EE]">{PERSONAL_INFO.location}</span>
+                </div>
+              </>
+            ) : (
+              <div className="w-full h-full min-h-[380px] p-7 sm:p-9 flex flex-col justify-between bg-[#0B101D]/90">
+                <div className="flex items-center justify-between font-mono text-xs text-[#94A3B8] pb-4 border-b border-white/10">
+                  <span>{PERSONAL_INFO.name.toUpperCase()}</span>
+                  <span className="text-[#22D3EE] font-semibold">PJ</span>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#experience"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#101114] hover:text-[#526BFF] transition-colors"
-                >
-                  <span>Explore Experience</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <span className="text-[#101114]/25">·</span>
-                <a
-                  href="#projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-1.5 text-sm font-display font-bold text-[#526BFF] hover:text-[#101114] transition-colors"
-                >
-                  <span>View Selected Work</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Narrative Bio + Hairline-Ruled Core Pillars (No Generic Card Grid) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="lg:col-span-7 space-y-10"
-          >
-            <div className="space-y-4 text-base sm:text-lg text-[#101114]/82 leading-relaxed">
-              <p>{PERSONAL_INFO.aboutDescription}</p>
-              <p className="text-[#101114]/72 text-sm sm:text-base">{PERSONAL_INFO.bioSummary}</p>
-            </div>
-
-            {/* Horizontal-Ruled Expertise List */}
-            <div className="divide-y divide-[#101114]/14 border-y border-[#101114]/14">
-              {QUICK_PROFILE_CARDS.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-5 items-start group"
-                >
-                  <div className="sm:col-span-5 flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#101114] text-[#C5FF45] flex items-center justify-center shrink-0">
-                      {iconMap[item.iconName] || <Server className="w-4 h-4" />}
-                    </span>
-                    <div>
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-[#526BFF] font-semibold">
-                        0{idx + 1} · {item.subtitle}
-                      </div>
-                      <h3 className="font-display font-bold text-base sm:text-lg text-[#101114]">
-                        {item.title}
-                      </h3>
+                <div className="my-auto py-8 flex flex-col items-center justify-center text-center space-y-5">
+                  <div className="w-36 h-36 rounded-full p-[1.5px] aurora-border-glow">
+                    <div className="w-full h-full rounded-full bg-[#05070D] flex items-center justify-center">
+                      <span className="font-display font-bold text-4xl sm:text-5xl tracking-tight bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
+                        PJ
+                      </span>
                     </div>
                   </div>
-
-                  <p className="sm:col-span-7 text-sm text-[#101114]/75 leading-relaxed">
-                    {item.description}
-                  </p>
+                  <div className="space-y-1.5">
+                    <div className="font-display font-bold text-xl sm:text-2xl text-[#F8FAFC]">
+                      {PERSONAL_INFO.name}
+                    </div>
+                    <div className="font-mono text-xs text-[#94A3B8]">
+                      Python · Django · AI Applications
+                    </div>
+                  </div>
                 </div>
-              ))}
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-[#94A3B8]">
+                  <span>{PERSONAL_INFO.location}</span>
+                  <span className="text-[#F59E0B]">MCA · BCA</span>
+                </div>
+              </div>
+            )}
+          </SpotlightCard>
+
+          {/* Tile 2: Story & Narrative */}
+          <SpotlightCard className="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-8">
+            <div className="space-y-6">
+              <ScrollReveal
+                text={PERSONAL_INFO.aboutParagraphs[0]}
+                className="font-display font-medium text-2xl sm:text-3xl leading-[1.38] text-[#F8FAFC]"
+              />
+
+              <p className="text-base sm:text-lg text-[#94A3B8] leading-[1.75]">
+                {PERSONAL_INFO.aboutParagraphs[1]}
+              </p>
+
+              <p className="text-base sm:text-lg text-[#94A3B8] leading-[1.75]">
+                {PERSONAL_INFO.aboutParagraphs[2]}
+              </p>
             </div>
-          </motion.div>
+
+            <div className="pt-5 border-t border-white/10 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                onClick={(e) => scrollTo(e, 'work')}
+                className="group/link inline-flex items-center gap-1.5 min-h-[44px] font-display font-bold text-sm text-[#22D3EE] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>View My Work</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transform-none" />
+              </a>
+              <span className="text-white/20" aria-hidden="true">|</span>
+              <a
+                href="#experience"
+                onClick={(e) => scrollTo(e, 'experience')}
+                className="group/link inline-flex items-center gap-1.5 min-h-[44px] font-display font-bold text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Experience Timeline</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transform-none" />
+              </a>
+              <span className="text-white/20" aria-hidden="true">|</span>
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, 'contact')}
+                className="group/link inline-flex items-center gap-1.5 min-h-[44px] font-display font-bold text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Hire Me</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transform-none" />
+              </a>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 3: Real Factual Animated Counters (Experience + Shipped Projects + Public Repos) */}
+          <SpotlightCard className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-[#22D3EE]">
+              Verified Numbers
+            </div>
+            <div className="grid grid-cols-3 gap-3 pt-1">
+              <div>
+                <div className="font-display font-bold text-3xl sm:text-4xl text-[#F8FAFC]">
+                  <AnimatedCounter value={2} suffix="+" />
+                </div>
+                <div className="font-mono text-[11px] text-[#94A3B8] mt-1">
+                  Yrs Exp
+                </div>
+              </div>
+
+              <div>
+                <div className="font-display font-bold text-3xl sm:text-4xl bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
+                  <AnimatedCounter value={PROJECTS.length} />
+                </div>
+                <div className="font-mono text-[11px] text-[#94A3B8] mt-1">
+                  Projects
+                </div>
+              </div>
+
+              <div>
+                <div className="font-display font-bold text-3xl sm:text-4xl text-[#F59E0B]">
+                  <AnimatedCounter value={GITHUB_REPOS.length} />
+                </div>
+                <div className="font-mono text-[11px] text-[#94A3B8] mt-1">
+                  Repos
+                </div>
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 4: Industry Roles */}
+          <SpotlightCard className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-2">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-[#8B5CF6]">
+              Experience
+            </div>
+            <div className="font-display font-bold text-lg text-[#F8FAFC]">
+              Software Engineer &amp; Django Intern
+            </div>
+            <div className="text-sm text-[#94A3B8]">
+              Kitchen365 (2024–2025) · Infinite Soft Tech (2025–2026)
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 5: Academic Degrees */}
+          <SpotlightCard className="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-2">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B]">
+              Education
+            </div>
+            <div className="font-display font-bold text-lg text-[#F8FAFC]">
+              MCA &amp; BCA
+            </div>
+            <div className="text-sm text-[#94A3B8]">
+              Rudra Goswami College of Computer Application
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -7,52 +7,87 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-[#101114] text-[#F2F0E9] border-t border-[#F2F0E9]/12 pt-10 pb-24 md:pb-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-          <span className="w-9 h-9 rounded-full bg-[#151821] border border-[#526BFF]/75 flex items-center justify-center font-display font-bold text-xs text-[#F2F0E9]">
-            PJ
-          </span>
-          <div className="text-sm font-mono text-[#A6A49B]">
-            © 2026 <span className="text-[#F2F0E9] font-semibold">{PERSONAL_INFO.name}</span> ·{' '}
-            {PERSONAL_INFO.location}
+    <footer className="bg-[#05070D] text-[#F8FAFC] pt-12 pb-24 md:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2.5 font-display font-bold text-base tracking-[0.06em] uppercase text-[#F8FAFC]">
+            <span className="font-mono bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
+              {PERSONAL_INFO.shortMark}
+            </span>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <span>PRADIPSINH JADEJA</span>
+          </div>
+          <div className="font-mono text-xs text-[#94A3B8]">
+            Independent Developer · {PERSONAL_INFO.location}
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-11 h-11 flex items-center justify-center rounded-full border border-[#F2F0E9]/16 text-[#D4D2CA] hover:text-[#C5FF45] hover:border-[#C5FF45] transition-colors"
-            aria-label="GitHub Profile"
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#94A3B8]"
           >
-            <Github className="w-4 h-4" />
-          </a>
-
-          <a
-            href={PERSONAL_INFO.linkedIn}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-11 h-11 flex items-center justify-center rounded-full border border-[#F2F0E9]/16 text-[#D4D2CA] hover:text-[#8496FF] hover:border-[#526BFF] transition-colors"
-            aria-label="LinkedIn Profile"
-          >
-            <Linkedin className="w-4 h-4" />
-          </a>
-
-          <a
-            href={`mailto:${PERSONAL_INFO.email}`}
-            className="w-11 h-11 flex items-center justify-center rounded-full border border-[#F2F0E9]/16 text-[#D4D2CA] hover:text-[#C5FF45] hover:border-[#C5FF45] transition-colors"
-            aria-label="Send Email"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
+            <a
+              href="#work"
+              onClick={(e) => scrollTo(e, 'work')}
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              Work
+            </a>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <a
+              href="#about"
+              onClick={(e) => scrollTo(e, 'about')}
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              About
+            </a>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <a
+              href="#contact"
+              onClick={(e) => scrollTo(e, 'contact')}
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              Contact
+            </a>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              GitHub
+            </a>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <a
+              href={PERSONAL_INFO.linkedIn}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              LinkedIn
+            </a>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <a
+              href={`mailto:${PERSONAL_INFO.email}`}
+              className="inline-flex items-center min-h-[44px] px-1.5 hover:text-[#22D3EE] transition-colors whitespace-nowrap"
+            >
+              Email
+            </a>
+          </nav>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full border border-[#F2F0E9]/16 text-xs font-mono font-semibold text-[#F2F0E9] hover:border-[#C5FF45] hover:text-[#C5FF45] transition-colors cursor-pointer"
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-white/15 bg-[#0B101D] text-xs font-mono text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] transition-colors cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" />

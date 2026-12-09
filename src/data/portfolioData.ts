@@ -1,12 +1,8 @@
 import {
   Project,
-  Skill,
   ExperienceItem,
   EducationItem,
   CertificationItem,
-  ServiceItem,
-  HeroStat,
-  QuickProfileCard,
   GitHubRepoItem,
 } from '../types/portfolio';
 
@@ -21,125 +17,149 @@ import mathMagicImg from '../assets/images/project_math_magic_1794938499896.jpg'
 
 export const PERSONAL_INFO = {
   name: 'Pradipsinh Jadeja',
-  shortName: 'PJ',
-  title: 'Python & Django Developer | AI/LLM Enthusiast',
-  headline: 'Building Scalable Applications & Intelligent Digital Experiences.',
-  heroIntro:
-    "I'm a Python & Django Developer passionate about building scalable backend systems, modern web applications and intelligent AI-powered solutions.",
-  location: 'Ahmedabad, Gujarat, India',
+  shortMark: 'PJ®',
+  positioning: 'Independent Developer | Digital Product Builder',
+  title: 'Python & Django Developer | AI Application Builder',
+  location: 'Ahmedabad, India',
   email: 'pradipsinh0906@gmail.com',
   phone: '+91 97121 82021',
   phoneHref: 'tel:+919712182021',
+  whatsappHref: 'https://wa.me/919712182021',
   linkedIn: 'https://www.linkedin.com/in/pradipsinh-jadeja/',
   github: 'https://github.com/pradipsinh0906-prog',
   resumeUrl: '/resume/Pradipsinh_Jadeja_Resume.pdf',
-  bioSummary:
-    'I build scalable web applications and intelligent software solutions using Python, Django, APIs, databases and modern AI technologies including RAG and AI agents.',
-  aboutDescription:
-    "I'm a software developer based in Ahmedabad with hands-on experience in backend and web application development. My core stack spans Python, Django, PHP, Magento 2, REST APIs, and relational databases. Alongside backend engineering, I actively build with modern AI and LLM workflows — including prompt engineering, RAG patterns, structured outputs, and automation.",
-  aboutFocusNote:
-    'My approach to building software prioritizes clean architectural boundaries, secure authentication and role-based access, efficient SQL modeling, and reliable integrations over unnecessary complexity.',
+  heroSupportingText:
+    "I'm Pradipsinh Jadeja, a Python & Django Developer creating modern web applications, AI-powered tools and digital products that solve real problems.",
+  aboutParagraphs: [
+    "I'm a software developer based in Ahmedabad, India, working across Python, Django, PHP, Magento 2, REST APIs and relational database engineering.",
+    'Alongside backend architecture and database integration, I build AI-powered web applications using Gemini and Groq as well as Android applications in Kotlin and Jetpack Compose.',
+    'My focus is writing dependable code, structuring clean systems, and shipping digital products that businesses and everyday users can open and rely on.',
+  ],
 };
 
-export const HERO_STATS: HeroStat[] = [
+export interface ExpertiseBlockItem {
+  number: string;
+  id: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+}
+
+export const EXPERTISE_BLOCKS: ExpertiseBlockItem[] = [
   {
-    value: 'Python & Django',
-    label: 'Backend Architecture & MVT Web Apps',
-    highlight: 'Core Engineering Stack',
+    number: '01',
+    id: 'web',
+    title: 'WEB DEVELOPMENT',
+    summary: 'Modern responsive business websites and web experiences.',
+    deliverables: ['React & TypeScript', 'Responsive Mobile Architecture', 'Clean UI Execution'],
   },
   {
-    value: 'Magento 2 & APIs',
-    label: 'Custom Modules & Third-Party Integrations',
-    highlight: 'Production E-Commerce',
+    number: '02',
+    id: 'backend',
+    title: 'BACKEND ENGINEERING',
+    summary: 'Python, Django, REST APIs and database-driven applications.',
+    deliverables: ['Django MVT & FastAPI', 'Authentication & Access Control', 'MySQL & PostgreSQL Design'],
   },
   {
-    value: 'MySQL · PostgreSQL',
-    label: 'Relational Schema Design & Query Tuning',
-    highlight: 'Database Systems',
+    number: '03',
+    id: 'ai',
+    title: 'AI-POWERED APPLICATIONS',
+    summary: 'Gemini, Groq, LLM integrations and practical AI workflows.',
+    deliverables: ['Structured JSON Outputs', 'RAG & Geospatial Grounding', 'Automated Document Parsing'],
   },
   {
-    value: 'AI / LLM & RAG',
-    label: 'Structured Outputs & Intelligent Apps',
-    highlight: 'Applied AI Workflows',
+    number: '04',
+    id: 'android',
+    title: 'ANDROID DEVELOPMENT',
+    summary: 'Kotlin and Android applications.',
+    deliverables: ['Jetpack Compose Screens', 'Responsive Touch Loops', 'Production APK Builds'],
+  },
+  {
+    number: '05',
+    id: 'solutions',
+    title: 'DIGITAL BUSINESS SOLUTIONS',
+    summary: 'Custom websites, business platforms and application development.',
+    deliverables: ['Customer Enquiry Pathways', 'Product & Supply Catalogues', 'End-to-End Delivery'],
   },
 ];
 
-export const QUICK_PROFILE_CARDS: QuickProfileCard[] = [
+export interface TechGroup {
+  category: string;
+  items: string[];
+}
+
+export const TECH_STACK_GROUPS: TechGroup[] = [
   {
-    title: 'Backend Development',
-    subtitle: 'Python, Django & Magento 2',
-    description:
-      'Scalable server-side logic, REST APIs, session/JWT authentication, and role-based access control.',
-    iconName: 'Server',
+    category: 'Backend',
+    items: ['Python', 'Django', 'PHP', 'Magento 2', 'REST APIs'],
   },
   {
-    title: 'Web Development',
-    subtitle: 'Full-Stack Applications',
-    description:
-      'Clean Django MVT platforms and responsive interfaces using HTML5, CSS3, Bootstrap, JavaScript, and React.',
-    iconName: 'Layout',
+    category: 'Frontend',
+    items: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'React'],
   },
   {
-    title: 'Database Management',
-    subtitle: 'MySQL, PostgreSQL & SQLite',
-    description:
-      'Normalized relational schemas, ORM query optimization, indexing, and production data integrity.',
-    iconName: 'Database',
+    category: 'Database',
+    items: ['MySQL', 'PostgreSQL', 'SQLite'],
   },
   {
-    title: 'AI Development',
-    subtitle: 'LLMs, RAG & Automation',
-    description:
-      'Practical LLM applications with Gemini and Groq, prompt engineering, structured JSON extraction, and n8n workflows.',
-    iconName: 'Cpu',
+    category: 'AI & Automation',
+    items: ['Gemini', 'Groq', 'LLMs', 'RAG Concepts', 'Prompt Engineering', 'AI Agents'],
+  },
+  {
+    category: 'Mobile',
+    items: ['Kotlin', 'Android'],
+  },
+  {
+    category: 'Tools & Workflow',
+    items: ['Git', 'GitHub', 'Jira'],
   },
 ];
 
-export const SKILLS: Skill[] = [
-  // Programming Languages
-  { name: 'Python', category: 'Programming Languages', iconName: 'Terminal' },
-  { name: 'PHP', category: 'Programming Languages', iconName: 'Code' },
-  { name: 'JavaScript', category: 'Programming Languages', iconName: 'FileCode' },
-  { name: 'C', category: 'Programming Languages', iconName: 'Binary' },
-  { name: 'C++', category: 'Programming Languages', iconName: 'Cpu' },
+export const PROCESS_STEPS = [
+  {
+    number: '01',
+    title: 'Discuss',
+    description: 'Understand the business, goals and project requirements.',
+    detail: 'Clarify audience, user actions, constraints, and technical priorities before writing code.',
+  },
+  {
+    number: '02',
+    title: 'Design',
+    description: 'Define the visual architecture, user flow and technical plan.',
+    detail: 'Map routes, responsive layouts, database models, and API contracts for clean execution.',
+  },
+  {
+    number: '03',
+    title: 'Build',
+    description: 'Develop, test and refine the digital product.',
+    detail: 'Ship responsive frontend interfaces, dependable backend services, and verify across devices.',
+  },
+  {
+    number: '04',
+    title: 'Launch',
+    description: 'Deploy the solution and deliver the final project.',
+    detail: 'Configure production hosting, verify performance, and hand over clean maintainable code.',
+  },
+] as const;
 
-  // Backend Development
-  { name: 'Django', category: 'Backend Development', iconName: 'Server' },
-  { name: 'Magento 2', category: 'Backend Development', iconName: 'ShoppingBag' },
-  { name: 'REST APIs', category: 'Backend Development', iconName: 'Network' },
-
-  // Frontend Development
-  { name: 'HTML', category: 'Frontend Development', iconName: 'Layout' },
-  { name: 'CSS', category: 'Frontend Development', iconName: 'Palette' },
-  { name: 'Bootstrap', category: 'Frontend Development', iconName: 'Columns' },
-  { name: 'JavaScript', category: 'Frontend Development', iconName: 'Sparkles' },
-
-  // Database
-  { name: 'MySQL', category: 'Database', iconName: 'Database' },
-  { name: 'PostgreSQL', category: 'Database', iconName: 'HardDrive' },
-  { name: 'SQLite', category: 'Database', iconName: 'FolderGit2' },
-
-  // Tools & Workflow
-  { name: 'Git', category: 'Tools & Workflow', iconName: 'GitBranch' },
-  { name: 'GitHub', category: 'Tools & Workflow', iconName: 'Github' },
-  { name: 'Bitbucket', category: 'Tools & Workflow', iconName: 'FolderTree' },
-  { name: 'Jira', category: 'Tools & Workflow', iconName: 'CheckSquare' },
-
-  // AI & Automation
-  { name: 'Large Language Models', category: 'AI & Automation', iconName: 'Brain' },
-  { name: 'Prompt Engineering', category: 'AI & Automation', iconName: 'MessageSquareCode' },
-  { name: 'RAG Concepts', category: 'AI & Automation', iconName: 'Search' },
-  { name: 'Pydantic', category: 'AI & Automation', iconName: 'ShieldCheck' },
-  { name: 'AI Agents', category: 'AI & Automation', iconName: 'Bot' },
-  { name: 'n8n Automation', category: 'AI & Automation', iconName: 'Workflow' },
+export const LOGO_LOOP_TOOLS: { name: string; tag: string }[] = [
+  { name: 'Python', tag: 'PY' },
+  { name: 'Django', tag: 'DJ' },
+  { name: 'React', tag: 'RE' },
+  { name: 'MySQL', tag: 'MY' },
+  { name: 'PostgreSQL', tag: 'PG' },
+  { name: 'Gemini', tag: 'GM' },
+  { name: 'Groq', tag: 'GQ' },
+  { name: 'Kotlin', tag: 'KT' },
+  { name: 'Git', tag: 'GT' },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'infinite-soft-tech',
-    role: 'Python & Django Intern',
+    role: 'Django Intern',
     company: 'Infinite Soft Tech',
-    location: 'Ahmedabad, Gujarat',
+    location: 'Ahmedabad, India',
     period: 'December 2025 – April 2026',
     responsibilities: [
       'Python and Django development across full-stack web applications',
@@ -155,7 +175,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'kitchen365',
     role: 'Software Engineer',
     company: 'Kitchen365',
-    location: 'Ahmedabad, Gujarat',
+    location: 'Ahmedabad, India',
     period: 'February 2024 – December 2025',
     responsibilities: [
       'Magento 2 custom module development and e-commerce feature enhancements',
@@ -171,114 +191,18 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'englishup',
-    title: 'EnglishUp',
-    category: 'AI / Web',
-    featured: true,
-    badge: 'Featured AI / Web Project',
-    image: englishUpImg,
-    description:
-      'An AI English tutor for Gujarati and Hindi speakers. Practice speaking, reading, writing, vocabulary and grammar.',
-    technologies: ['React', 'TypeScript', 'AI / LLM', 'Vercel'],
-    liveDemo: 'https://englishup-virid.vercel.app/',
-    liveLabel: 'Live',
-    features: [
-      'Bilingual support tailored for Gujarati and Hindi speakers',
-      'Guided speaking, reading, and writing practice modes',
-      'Interactive vocabulary building and grammar exercises',
-    ],
-    problem:
-      'Gujarati and Hindi speakers learning English often struggle with generic apps that do not bridge native language context with everyday speaking, reading, writing, vocabulary, and grammar practice.',
-    solution:
-      'Built EnglishUp as an AI English tutor designed specifically for Gujarati and Hindi speakers, combining conversational speaking practice, reading comprehension, writing feedback, vocabulary drills, and grammar lessons in one web app.',
-    challenges: [
-      'Structuring bilingual explanations so learners can connect Gujarati and Hindi concepts naturally to English grammar and vocabulary.',
-      'Designing a clean mobile-first practice flow across speaking, reading, writing, and grammar modes.',
-      'Keeping AI tutor responses clear, encouraging, and practical for everyday learners.',
-    ],
-    learned: [
-      'Designing accessible bilingual AI learning workflows for regional-language learners.',
-      'Balancing structured grammar and vocabulary drills with conversational AI speaking practice.',
-      'Deploying fast, responsive web experiences on Vercel.',
-    ],
-  },
-  {
-    id: 'story-time',
-    title: 'Story Time',
-    category: 'Web',
-    featured: true,
-    badge: 'Featured Web Project',
-    image: storyTimeImg,
-    description:
-      'Illustrated fairy tales, moral stories and Gujarati folk tales in English and Gujarati, with calm bedtime audio.',
-    technologies: ['React', 'TypeScript', 'Web Audio', 'Cloudflare Pages'],
-    liveDemo: 'https://story-time-1jn.pages.dev/',
-    liveLabel: 'Live',
-    features: [
-      'Illustrated fairy tales, moral stories, and Gujarati folk tales',
-      'Bilingual reading experience in English and Gujarati',
-      'Calm bedtime audio narration for relaxed listening',
-    ],
-    problem:
-      'Families looking for gentle bedtime stories often have to jump between cluttered ad-heavy pages or lack well-presented bilingual English and Gujarati folk and moral tales with soothing audio.',
-    solution:
-      'Created Story Time as a serene, illustrated reading and listening experience featuring classic fairy tales, moral stories, and Gujarati folk tales in both English and Gujarati alongside calm bedtime audio.',
-    challenges: [
-      'Creating a tranquil, distraction-free reading layout that feels warm and readable on phones at night.',
-      'Pairing bilingual English and Gujarati story text cleanly with illustrated scenes.',
-      'Integrating smooth, gentle bedtime audio playback controls across mobile and desktop browsers.',
-    ],
-    learned: [
-      'Designing calm editorial typography and bilingual reading flows for English and Gujarati scripts.',
-      'Building reliable browser audio playback experiences suited for bedtime listening.',
-      'Shipping lightweight static web apps on Cloudflare Pages.',
-    ],
-  },
-  {
-    id: 'aashapura-traders',
-    title: 'Aashapura Traders',
-    category: 'Web',
-    featured: true,
-    badge: 'Featured Web Project',
-    image: aashapuraTradersImg,
-    description:
-      'A business website for a construction materials supplier (cement, sand, aggregates and building materials), made for easy customer enquiries.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
-    liveDemo: 'https://aashapura-traders.pages.dev/',
-    liveLabel: 'Live',
-    features: [
-      'Clear catalogue of cement, sand, aggregates, and building materials',
-      'Streamlined enquiry experience for contractors and builders',
-      'Mobile-friendly responsive layout for quick on-site browsing',
-    ],
-    problem:
-      'Local contractors and homeowners sourcing bulk cement, sand, aggregates, and building supplies need a straightforward way to review available materials and submit project enquiries quickly from mobile devices.',
-    solution:
-      'Designed and built a clean, reliable business website for Aashapura Traders showcasing core construction materials and making customer enquiries effortless across desktop and mobile screens.',
-    challenges: [
-      'Presenting bulk construction material categories clearly without overwhelming first-time visitors.',
-      'Optimizing page load speed and readability for builders browsing on mobile connections at work sites.',
-      'Structuring straightforward customer enquiry pathways with zero friction.',
-    ],
-    learned: [
-      'Crafting focused local-business websites centered on clarity, trust, and fast enquiry conversion.',
-      'Optimizing responsive layouts and asset delivery for fast loading on Cloudflare Pages.',
-      'Structuring product and material listings for quick scanning on small screens.',
-    ],
-  },
-  {
     id: 'resumeai',
-    title: 'ResumeAI (AI Resume Checker)',
-    category: 'AI / Web',
+    title: 'AI Resume Reviewer',
+    category: 'AI / Web Application',
     featured: true,
-    badge: 'Featured AI / Web Project',
+    badge: 'ResumeAI',
     image: resumeAiImg,
     description:
       'A free AI resume checker. Upload your resume as a PDF, optionally paste a job description, and get a score out of 100 with strengths, weaknesses and concrete improvement tips.',
-    technologies: ['Python', 'FastAPI', 'LangChain', 'Groq', 'PyPDF2', 'JavaScript', 'Netlify', 'Render'],
+    technologies: ['Python', 'FastAPI', 'LangChain', 'Groq', 'PyPDF2', 'JavaScript'],
     github: 'https://github.com/pradipsinh0906-prog/resumeai-site',
     liveDemo: 'https://resumeai-check.netlify.app/',
-    liveLabel: 'Live',
+    liveLabel: 'View Live Project',
     features: [
       'PDF upload (up to 10 MB) with text extraction',
       'Optional job description, so the resume is also judged against the target role',
@@ -302,51 +226,18 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'typekaro',
-    title: 'TypeKaro',
-    category: 'Web',
-    featured: true,
-    badge: 'Featured Web Project',
-    image: typeKaroImg,
-    description:
-      'A free typing speed test and touch typing practice site. It shows live WPM and accuracy, and tracks your progress, streaks and weak keys.',
-    technologies: ['Netlify'],
-    github: 'https://github.com/pradipsinh0906-prog/typekaro',
-    liveDemo: 'https://typekaro-online.netlify.app/',
-    liveLabel: 'Live',
-    features: [
-      'Typing speed test with live WPM and accuracy',
-      'Touch typing lessons',
-      'Weak key drills',
-      'Progress and streak tracking',
-    ],
-    problem:
-      'Learners practicing touch typing need a free web tool that measures live WPM and accuracy while helping them practice touch typing lessons, work on weak keys, and keep track of streaks and progress.',
-    solution:
-      'Created TypeKaro and deployed it on Netlify, bringing together a typing speed test with live WPM and accuracy, touch typing lessons, targeted weak key drills, and progress and streak tracking.',
-    challenges: [
-      'Updating live WPM and accuracy in real time during typing speed tests.',
-      'Identifying weak keys so users can focus practice through targeted weak key drills.',
-      'Organizing typing speed tests, touch typing lessons, and progress and streak tracking in a single web site.',
-    ],
-    learned: [
-      'Implementing real-time WPM and accuracy calculation during typing tests.',
-      'Structuring touch typing lessons alongside targeted weak key drills.',
-      'Tracking user progress and streaks and deploying the web application on Netlify.',
-    ],
-  },
-  {
     id: 'pitchslap',
     title: 'PitchSlap',
-    category: 'AI / Web',
+    category: 'AI / Web Product',
     featured: true,
-    badge: 'Featured AI Project',
+    badge: 'Gemini API',
     image: pitchSlapImg,
     description:
       'A satirical startup-pitch generator that randomly combines industries, problems, and tech buzzwords into absurd, Silicon-Valley-style pitches using the Gemini API.',
     technologies: ['Gemini API', 'React', 'TypeScript'],
     github: 'https://github.com/pradipsinh0906-prog/pitchslap',
     liveDemo: 'https://pitchslap-pgc6.onrender.com/',
+    liveLabel: 'View Live Project',
     features: [
       'Instant AI-generated satirical pitch on demand',
       'Random industry/problem/buzzword combination engine',
@@ -370,15 +261,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'brewly',
     title: 'Brewly',
-    category: 'AI / Web',
+    category: 'AI / Location Discovery',
     featured: true,
-    badge: 'Featured AI / Web Project',
+    badge: 'Gemini + Google Places',
     image: brewlyImg,
     description:
       'An AI-powered cafe discovery platform that helps users find the right cafe nearby, combining Gemini with real Google Places data.',
     technologies: ['Gemini API', 'Google Places API', 'React', 'TypeScript'],
     github: 'https://github.com/pradipsinh0906-prog/brewly-cafe-finder',
     liveDemo: 'https://brewly-cafe-finder.netlify.app/',
+    liveLabel: 'View Live Project',
     features: [
       'AI-assisted cafe recommendations',
       'Google Places integration for real location data',
@@ -400,11 +292,75 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'englishup',
+    title: 'EnglishUp',
+    category: 'AI / Learning App',
+    featured: true,
+    badge: 'Language Learning',
+    image: englishUpImg,
+    description:
+      'An AI English tutor for Gujarati and Hindi speakers. Practice speaking, reading, writing, vocabulary and grammar.',
+    technologies: ['React', 'TypeScript', 'AI / LLM', 'Vercel'],
+    liveDemo: 'https://englishup-virid.vercel.app/',
+    liveLabel: 'View Live Project',
+    features: [
+      'Bilingual support tailored for Gujarati and Hindi speakers',
+      'Guided speaking, reading, and writing practice modes',
+      'Interactive vocabulary building and grammar exercises',
+    ],
+    problem:
+      'Gujarati and Hindi speakers learning English often struggle with generic apps that do not bridge native language context with everyday speaking, reading, writing, vocabulary, and grammar practice.',
+    solution:
+      'Built EnglishUp as an AI English tutor designed specifically for Gujarati and Hindi speakers, combining conversational speaking practice, reading comprehension, writing feedback, vocabulary drills, and grammar lessons in one web app.',
+    challenges: [
+      'Structuring bilingual explanations so learners can connect Gujarati and Hindi concepts naturally to English grammar and vocabulary.',
+      'Designing a clean mobile-first practice flow across speaking, reading, writing, and grammar modes.',
+      'Keeping AI tutor responses clear, encouraging, and practical for everyday learners.',
+    ],
+    learned: [
+      'Designing accessible bilingual AI learning workflows for regional-language learners.',
+      'Balancing structured grammar and vocabulary drills with conversational AI speaking practice.',
+      'Deploying fast, responsive web experiences on Vercel.',
+    ],
+  },
+  {
+    id: 'story-time',
+    title: 'Story Time',
+    category: 'Web / Audio Experience',
+    featured: true,
+    badge: 'Illustrated Stories',
+    image: storyTimeImg,
+    description:
+      'Illustrated fairy tales, moral stories and Gujarati folk tales in English and Gujarati, with calm bedtime audio.',
+    technologies: ['React', 'TypeScript', 'Web Audio', 'Cloudflare Pages'],
+    liveDemo: 'https://story-time-1jn.pages.dev/',
+    liveLabel: 'View Live Project',
+    features: [
+      'Illustrated fairy tales, moral stories, and Gujarati folk tales',
+      'Bilingual reading experience in English and Gujarati',
+      'Calm bedtime audio narration for relaxed listening',
+    ],
+    problem:
+      'Families looking for gentle bedtime stories often have to jump between cluttered ad-heavy pages or lack well-presented bilingual English and Gujarati folk and moral tales with soothing audio.',
+    solution:
+      'Created Story Time as a serene, illustrated reading and listening experience featuring classic fairy tales, moral stories, and Gujarati folk tales in both English and Gujarati alongside calm bedtime audio.',
+    challenges: [
+      'Creating a tranquil, distraction-free reading layout that feels warm and readable on phones at night.',
+      'Pairing bilingual English and Gujarati story text cleanly with illustrated scenes.',
+      'Integrating smooth, gentle bedtime audio playback controls across mobile and desktop browsers.',
+    ],
+    learned: [
+      'Designing calm editorial typography and bilingual reading flows for English and Gujarati scripts.',
+      'Building reliable browser audio playback experiences suited for bedtime listening.',
+      'Shipping lightweight static web apps on Cloudflare Pages.',
+    ],
+  },
+  {
     id: 'math-magic',
     title: 'Math Magic',
-    category: 'Android / Mobile',
+    category: 'Android Application',
     featured: true,
-    badge: 'Featured Android App',
+    badge: 'Kotlin & Jetpack Compose',
     image: mathMagicImg,
     description:
       'An interactive, gamified Android math learning application for kids designed with speed quizzes, balloon-popping arithmetic challenges, pair matching, and instant star rewards.',
@@ -433,6 +389,72 @@ export const PROJECTS: Project[] = [
       'Child-friendly UX principles: large touch targets, high-contrast visual cues, and instant feedback.',
     ],
   },
+  {
+    id: 'typekaro',
+    title: 'TypeKaro',
+    category: 'Web Utility',
+    featured: true,
+    badge: 'Speed Practice',
+    image: typeKaroImg,
+    description:
+      'A free typing speed test and touch typing practice site. It shows live WPM and accuracy, and tracks your progress, streaks and weak keys.',
+    technologies: ['JavaScript', 'HTML', 'CSS', 'Netlify'],
+    github: 'https://github.com/pradipsinh0906-prog/typekaro',
+    liveDemo: 'https://typekaro-online.netlify.app/',
+    liveLabel: 'View Live Project',
+    features: [
+      'Typing speed test with live WPM and accuracy',
+      'Touch typing lessons',
+      'Weak key drills',
+      'Progress and streak tracking',
+    ],
+    problem:
+      'Learners practicing touch typing need a free web tool that measures live WPM and accuracy while helping them practice touch typing lessons, work on weak keys, and keep track of streaks and progress.',
+    solution:
+      'Created TypeKaro and deployed it on Netlify, bringing together a typing speed test with live WPM and accuracy, touch typing lessons, targeted weak key drills, and progress and streak tracking.',
+    challenges: [
+      'Updating live WPM and accuracy in real time during typing speed tests.',
+      'Identifying weak keys so users can focus practice through targeted weak key drills.',
+      'Organizing typing speed tests, touch typing lessons, and progress and streak tracking in a single web site.',
+    ],
+    learned: [
+      'Implementing real-time WPM and accuracy calculation during typing tests.',
+      'Structuring touch typing lessons alongside targeted weak key drills.',
+      'Tracking user progress and streaks and deploying the web application on Netlify.',
+    ],
+  },
+  {
+    id: 'aashapura-traders',
+    title: 'Aashapura Traders',
+    category: 'Business Website',
+    featured: true,
+    badge: 'Commercial Build',
+    image: aashapuraTradersImg,
+    description:
+      'A business website for a construction materials supplier (cement, sand, aggregates and building materials), made for easy customer enquiries.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
+    liveDemo: 'https://aashapura-traders.pages.dev/',
+    liveLabel: 'View Live Project',
+    features: [
+      'Clear catalogue of cement, sand, aggregates, and building materials',
+      'Streamlined enquiry experience for contractors and builders',
+      'Mobile-friendly responsive layout for quick on-site browsing',
+    ],
+    problem:
+      'Local contractors and homeowners sourcing bulk cement, sand, aggregates, and building supplies need a straightforward way to review available materials and submit project enquiries quickly from mobile devices.',
+    solution:
+      'Designed and built a clean, reliable business website for Aashapura Traders showcasing core construction materials and making customer enquiries effortless across desktop and mobile screens.',
+    challenges: [
+      'Presenting bulk construction material categories clearly without overwhelming first-time visitors.',
+      'Optimizing page load speed and readability for builders browsing on mobile connections at work sites.',
+      'Structuring straightforward customer enquiry pathways with zero friction.',
+    ],
+    learned: [
+      'Crafting focused local-business websites centered on clarity, trust, and fast enquiry conversion.',
+      'Optimizing responsive layouts and asset delivery for fast loading on Cloudflare Pages.',
+      'Structuring product and material listings for quick scanning on small screens.',
+    ],
+  },
 ];
 
 export const GITHUB_REPOS: GitHubRepoItem[] = [
@@ -452,7 +474,7 @@ export const GITHUB_REPOS: GitHubRepoItem[] = [
     language: 'Web',
     url: 'https://github.com/pradipsinh0906-prog/typekaro',
     liveUrl: 'https://typekaro-online.netlify.app/',
-    topics: [],
+    topics: ['JavaScript', 'HTML', 'CSS', 'Netlify'],
   },
   {
     name: 'pitchslap',
@@ -474,54 +496,55 @@ export const GITHUB_REPOS: GitHubRepoItem[] = [
   },
 ];
 
-export const SERVICES: ServiceItem[] = [
+export interface ClientServiceOffering {
+  number: string;
+  title: string;
+  description: string;
+  scope: string;
+}
+
+export const CLIENT_SERVICES: ClientServiceOffering[] = [
   {
     number: '01',
-    title: 'Python Development',
+    title: 'Business Website Development',
     description:
-      'Clean, maintainable Python services, automation scripts, PDF/data processing utilities, and modular backend architecture.',
-    iconName: 'Terminal',
-    tags: ['Python', 'OOP', 'Scripting', 'Data Processing'],
+      'Responsive business websites structured clearly around customer enquiries, product clarity, and fast mobile loading.',
+    scope: 'Company Websites · Product Catalogues · Enquiry Flows',
   },
   {
     number: '02',
-    title: 'Django Web Development',
+    title: 'Website Redesign',
     description:
-      'Full-stack web platforms using Django MVT, secure authentication, role-based access control, and customized admin consoles.',
-    iconName: 'Layout',
-    tags: ['Django', 'MVT', 'Auth & RBAC', 'Admin'],
+      'Upgrading outdated websites with modern typography, refined layouts, responsive mobile parity, and improved speed.',
+    scope: 'UI Redesign · Layout Structure · Mobile Polish',
   },
   {
     number: '03',
-    title: 'Backend API Development',
+    title: 'Custom Web Applications',
     description:
-      'Designing and integrating structured RESTful endpoints, JSON serialization, and third-party API consumption workflows.',
-    iconName: 'Network',
-    tags: ['REST APIs', 'DRF', 'JWT / Session', 'Integrations'],
+      'Full-stack web software built from product requirements through frontend interfaces, APIs, and relational databases.',
+    scope: 'React · TypeScript · Full-Stack Delivery',
   },
   {
     number: '04',
-    title: 'Magento 2 Customization',
+    title: 'Python & Django Development',
     description:
-      'Custom Magento 2 modules, cart and checkout enhancements, customer/admin customizations, and third-party commerce syncs.',
-    iconName: 'ShoppingBag',
-    tags: ['Magento 2', 'PHP', 'Checkout', 'Custom Modules'],
+      'Maintainable Python and Django backends featuring clean MVT patterns, authentication, role permissions, and REST APIs.',
+    scope: 'Python · Django · MySQL & PostgreSQL',
   },
   {
     number: '05',
-    title: 'Database Integration',
+    title: 'AI-Powered Applications',
     description:
-      'Relational schema design, SQL query optimization, indexing, and ORM relationship modeling with MySQL, PostgreSQL, and SQLite.',
-    iconName: 'Database',
-    tags: ['MySQL', 'PostgreSQL', 'SQLite', 'Query Tuning'],
+      'Practical LLM integrations with Gemini and Groq, document extraction, RAG concepts, and structured outputs.',
+    scope: 'Gemini · Groq · Structured Extraction',
   },
   {
     number: '06',
-    title: 'AI-Powered Web Applications',
+    title: 'Android Applications',
     description:
-      'Integrating Gemini and Groq LLMs, prompt engineering, RAG retrieval patterns, and structured JSON output pipelines into web apps.',
-    iconName: 'Cpu',
-    tags: ['Gemini API', 'LangChain', 'RAG', 'n8n'],
+      'Touch-responsive native Android apps crafted with Kotlin and Jetpack Compose for dependable phone and tablet performance.',
+    scope: 'Kotlin · Jetpack Compose · Release APKs',
   },
 ];
 

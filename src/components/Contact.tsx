@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
   Mail,
-  Phone,
+  MessageCircle,
   Linkedin,
   Github,
   Send,
@@ -18,6 +17,8 @@ import {
   Download,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { TextScramble } from './motion/TextScramble';
+import { MagneticWrap } from './motion/MagneticButton';
 
 interface SavedInquiry {
   id: string;
@@ -115,6 +116,16 @@ export const Contact: React.FC = () => {
     return { subjectLine, bodyContent, gmailUrl, mailtoUrl, fullText };
   };
 
+  const safeCopy = (text: string) => {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    } catch {
+      // Ignore clipboard errors in restricted contexts
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
@@ -152,14 +163,14 @@ export const Contact: React.FC = () => {
       link.click();
       document.body.removeChild(link);
     } else if (sendMethod === 'copy') {
-      navigator.clipboard.writeText(fullText);
+      safeCopy(fullText);
       setCopiedField('submitted-copy');
       setTimeout(() => setCopiedField(null), 3000);
     }
   };
 
   const handleCopy = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
+    safeCopy(text);
     setCopiedField(label);
     setTimeout(() => setCopiedField(null), 2500);
   };
@@ -170,140 +181,82 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="surface-dark py-20 sm:py-28 scroll-mt-24 sm:scroll-mt-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="pb-10 border-b border-[#F2F0E9]/14 space-y-3"
-        >
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5FF45] font-semibold">
-            09 · Contact &amp; Inquiries
-          </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#F2F0E9]">
-            Have an Idea? Let&apos;s Build Something Great.
-          </h2>
-          <p className="text-sm sm:text-base text-[#F2F0E9]/68 max-w-2xl">
-            Open to opportunities in Python, Django, backend systems, Magento 2, and intelligent AI/LLM application development.
-          </p>
-        </motion.div>
+    <section
+      id="contact"
+      className="relative py-20 sm:py-28 bg-[#05070D] text-[#F8FAFC] border-b border-white/10 scroll-mt-24 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_15%_30%,rgba(139,92,246,0.14),transparent_55%),radial-gradient(ellipse_at_85%_75%,rgba(6,182,212,0.12),transparent_55%)]"
+      />
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Direct Channels */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4 }}
-            className="lg:col-span-5 space-y-6"
-          >
-            <div className="editorial-card-dark rounded-3xl p-6 sm:p-8 space-y-6">
-              <div>
-                <h3 className="font-display font-bold text-xl text-[#F2F0E9]">
-                  Direct Channels
-                </h3>
-                <p className="text-xs sm:text-sm text-[#F2F0E9]/65 mt-1">
-                  Reach out directly via email, phone, LinkedIn, or GitHub.
-                </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column: Contact Overview & Direct Channels */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-4">
+              <div className="font-mono text-xs tracking-[0.18em] uppercase text-[#22D3EE]">
+                <TextScramble text="CONTACT / START A CONVERSATION" />
+              </div>
+              <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-tight text-[#F8FAFC]">
+                Have something{' '}
+                <span className="bg-gradient-to-r from-[#8B5CF6] via-[#22D3EE] to-[#F59E0B] bg-clip-text text-transparent">
+                  worth building?
+                </span>
+              </h2>
+              <p className="text-base text-[#94A3B8] leading-[1.7] max-w-md pt-1">
+                I&apos;m open to discussing new projects, business websites, digital products and development opportunities.
+              </p>
+            </div>
+
+            {/* Direct Contact Channels */}
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              {/* Email */}
+              <div className="rounded-xl bg-[#0B101D] border border-white/10 p-4 flex items-center justify-between gap-3 transition-colors duration-200 hover:border-[#22D3EE]/45">
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}`}
+                  className="inline-flex items-center gap-3 min-w-0 min-h-[44px] text-sm font-mono text-[#F8FAFC] hover:text-[#22D3EE] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#22D3EE] shrink-0" />
+                  <span className="truncate">{PERSONAL_INFO.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                  aria-label="Copy Email Address"
+                  className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-white/10 bg-[#11182B] text-[#94A3B8] hover:text-[#22D3EE] hover:border-[#22D3EE]/50 cursor-pointer shrink-0 transition-colors"
+                >
+                  {copiedField === 'email' ? (
+                    <Check className="w-4 h-4 text-[#22D3EE]" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
               </div>
 
-              <div className="space-y-3.5">
-                {/* Email */}
-                <div className="p-4 rounded-2xl bg-[#101114] border border-[#F2F0E9]/12 flex items-center justify-between gap-3 hover:border-[#C5FF45]/50 transition-colors">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#1A1C23] border border-[#F2F0E9]/10 flex items-center justify-center text-[#C5FF45] shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-mono text-[#F2F0E9]/55 uppercase">
-                        Email
-                      </div>
-                      <a
-                        href={`mailto:${PERSONAL_INFO.email}`}
-                        className="text-xs sm:text-sm font-semibold text-[#F2F0E9] hover:text-[#C5FF45] transition-colors truncate block"
-                      >
-                        {PERSONAL_INFO.email}
-                      </a>
-                    </div>
-                  </div>
+              {/* WhatsApp */}
+              <a
+                href={PERSONAL_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl bg-[#0B101D] border border-white/10 p-4 min-h-[56px] flex items-center justify-between gap-3 text-sm font-mono text-[#F8FAFC] hover:border-[#22D3EE]/45 hover:text-[#22D3EE] transition-colors"
+              >
+                <span className="inline-flex items-center gap-3 min-w-0">
+                  <MessageCircle className="w-4 h-4 text-[#22D3EE] shrink-0" />
+                  <span className="truncate">WhatsApp · {PERSONAL_INFO.phone}</span>
+                </span>
+                <ExternalLink className="w-4 h-4 text-[#94A3B8] shrink-0" />
+              </a>
 
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                    className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-[#181A20] hover:bg-[#22252D] border border-[#F2F0E9]/12 text-[#F2F0E9]/70 hover:text-[#C5FF45] transition-colors shrink-0 cursor-pointer"
-                    title="Copy Email Address"
-                    aria-label="Copy Email Address"
-                  >
-                    {copiedField === 'email' ? (
-                      <Check className="w-4 h-4 text-[#C5FF45]" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Phone */}
-                <div className="p-4 rounded-2xl bg-[#101114] border border-[#F2F0E9]/12 flex items-center justify-between gap-3 hover:border-[#526BFF]/60 transition-colors">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#1A1C23] border border-[#F2F0E9]/10 flex items-center justify-center text-[#526BFF] shrink-0">
-                      <Phone className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-mono text-[#F2F0E9]/55 uppercase">
-                        Direct Phone
-                      </div>
-                      <a
-                        href={PERSONAL_INFO.phoneHref}
-                        className="text-xs sm:text-sm font-semibold text-[#F2F0E9] hover:text-[#526BFF] transition-colors truncate block"
-                      >
-                        {PERSONAL_INFO.phone}
-                      </a>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                    className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-[#181A20] hover:bg-[#22252D] border border-[#F2F0E9]/12 text-[#F2F0E9]/70 hover:text-[#C5FF45] transition-colors shrink-0 cursor-pointer"
-                    title="Copy Phone Number"
-                    aria-label="Copy Phone Number"
-                  >
-                    {copiedField === 'phone' ? (
-                      <Check className="w-4 h-4 text-[#C5FF45]" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Location */}
-                <div className="p-4 rounded-2xl bg-[#101114] border border-[#F2F0E9]/12 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#1A1C23] border border-[#F2F0E9]/10 flex items-center justify-center text-[#F2F0E9] shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-[#F2F0E9]/55 uppercase">
-                      Location
-                    </div>
-                    <div className="text-xs sm:text-sm font-semibold text-[#F2F0E9]">
-                      {PERSONAL_INFO.location}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Profiles & Resume Row */}
-              <div className="pt-4 border-t border-[#F2F0E9]/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {/* LinkedIn + GitHub + Resume Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <a
                   href={PERSONAL_INFO.linkedIn}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-full bg-[#101114] hover:border-[#526BFF] border border-[#F2F0E9]/14 text-xs font-semibold text-[#F2F0E9] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B101D] border border-white/10 text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] font-display font-semibold text-xs transition-colors whitespace-nowrap touch-manipulation"
                 >
-                  <Linkedin className="w-4 h-4 text-[#526BFF] shrink-0" />
+                  <Linkedin className="w-4 h-4 shrink-0" />
                   <span>LinkedIn</span>
                 </a>
 
@@ -311,43 +264,41 @@ export const Contact: React.FC = () => {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-full bg-[#101114] hover:border-[#C5FF45] border border-[#F2F0E9]/14 text-xs font-semibold text-[#F2F0E9] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B101D] border border-white/10 text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] font-display font-semibold text-xs transition-colors whitespace-nowrap touch-manipulation"
                 >
-                  <Github className="w-4 h-4 text-[#F2F0E9] shrink-0" />
+                  <Github className="w-4 h-4 shrink-0" />
                   <span>GitHub</span>
                 </a>
 
                 <a
                   href={PERSONAL_INFO.resumeUrl}
+                  download="Pradipsinh_Jadeja_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Pradipsinh_Jadeja_Resume.pdf"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-full bg-[#101114] hover:border-[#C5FF45] border border-[#F2F0E9]/14 text-xs font-semibold text-[#F2F0E9] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B101D] border border-white/10 text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] font-display font-semibold text-xs transition-colors whitespace-nowrap touch-manipulation"
                 >
-                  <Download className="w-4 h-4 text-[#C5FF45] shrink-0" />
+                  <Download className="w-4 h-4 shrink-0" />
                   <span>Resume</span>
                 </a>
               </div>
-            </div>
-          </motion.div>
 
-          {/* Right Column: Interactive Form & Client Dispatch */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, delay: 0.05 }}
-            className="lg:col-span-7"
-          >
-            <div className="editorial-card-dark rounded-3xl p-6 sm:p-8 relative">
-              {/* Header */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div className="flex items-center gap-2 pt-2 font-mono text-xs text-[#94A3B8]">
+                <MapPin className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
+                <span>{PERSONAL_INFO.location}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl bg-[#0B101D] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-[0_24px_64px_rgba(5,7,13,0.6)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-7 pb-5 border-b border-white/10">
                 <div>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F2F0E9] tracking-tight">
+                  <h3 className="font-display font-bold text-2xl text-[#F8FAFC]">
                     Send a Message
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#F2F0E9]/65 mt-1">
-                    Have an opportunity or project in mind? Reach out directly.
+                  <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
+                    Compose directly via Gmail, your default mail client, or clipboard.
                   </p>
                 </div>
 
@@ -355,73 +306,65 @@ export const Contact: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowHistoryModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-[#C5FF45] bg-[#101114] hover:bg-[#1E2028] border border-[#C5FF45]/35 transition-colors shrink-0 cursor-pointer"
-                    title="View inquiries stored on this device"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-mono font-semibold text-white bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] hover:brightness-110 transition-all shrink-0 cursor-pointer whitespace-nowrap"
                   >
-                    <Clock className="w-3.5 h-3.5" />
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
                     <span>Inquiries ({savedInquiries.length})</span>
                   </button>
                 )}
               </div>
 
               {lastSubmitted ? (
-                /* Success & Delivery Actions Card */
-                <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-[#101114] border border-[#C5FF45]/45 space-y-3">
+                <div className="space-y-5">
+                  <div className="p-5 rounded-xl bg-[#05070D] border border-[#22D3EE]/40 space-y-3">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#C5FF45] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#22D3EE] shrink-0 mt-0.5" />
                       <div className="space-y-1">
-                        <h4 className="text-sm font-semibold text-[#F2F0E9]">
-                          Inquiry Prepared &amp; Saved Successfully!
+                        <h4 className="text-sm font-bold text-[#F8FAFC]">
+                          Inquiry Prepared &amp; Saved
                         </h4>
-                        <p className="text-xs text-[#F2F0E9]/70 leading-relaxed">
-                          Your message has been archived on this device. You can open it in Gmail, launch your mail client, or copy the formatted message below.
+                        <p className="text-xs text-[#94A3B8] leading-relaxed">
+                          Saved on this device. Open in Gmail, launch your mail client, or copy the formatted message below.
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-3 p-3.5 rounded-xl bg-[#16181D] border border-[#F2F0E9]/10 space-y-2 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#F2F0E9]/65 font-mono text-[11px] pb-2 border-b border-[#F2F0E9]/10">
+                    <div className="p-3.5 rounded-xl bg-[#11182B] border border-white/10 space-y-2 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#94A3B8] font-mono text-[11px] pb-2 border-b border-white/10">
                         <span>
-                          To: <strong className="text-[#F2F0E9]">{PERSONAL_INFO.email}</strong>
+                          To: <strong className="text-[#F8FAFC]">{PERSONAL_INFO.email}</strong>
                         </span>
                         <span>
-                          From: <strong className="text-[#F2F0E9]">{lastSubmitted.name}</strong> (
-                          {lastSubmitted.email})
+                          From: <strong className="text-[#F8FAFC]">{lastSubmitted.name}</strong>
                         </span>
                       </div>
-                      <div className="font-semibold text-[#C5FF45] text-xs">
+                      <div className="font-semibold text-[#22D3EE]">
                         Subject: {lastSubmitted.subject}
                       </div>
-                      <div className="text-[#F2F0E9]/82 whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto bg-[#101114] p-2.5 rounded-lg">
+                      <div className="text-[#F8FAFC]/90 whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto bg-[#05070D] p-3 rounded-lg border border-white/10">
                         {lastSubmitted.message}
                       </div>
                     </div>
                   </div>
 
-                  {/* Dispatch Channels */}
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-mono text-[#F2F0E9]/55 uppercase tracking-wider">
-                      Delivery Channels
-                    </div>
-
+                  <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <a
                         href={constructLinks(lastSubmitted).gmailUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs font-bold text-[#101114] bg-[#C5FF45] hover:bg-[#d5ff78] transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl text-xs font-display font-bold text-white bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] hover:brightness-110 transition-all whitespace-nowrap"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-4 h-4 shrink-0" />
                         <span>Open in Gmail (Web)</span>
                       </a>
 
                       <a
                         href={constructLinks(lastSubmitted).mailtoUrl}
                         target="_top"
-                        className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-xs font-semibold text-[#F2F0E9] bg-[#526BFF] hover:bg-[#667cff] transition-colors"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl text-xs font-display font-bold text-[#F8FAFC] bg-[#11182B] border border-white/15 hover:border-[#22D3EE] hover:text-[#22D3EE] transition-colors whitespace-nowrap"
                       >
-                        <Mail className="w-4 h-4" />
+                        <Mail className="w-4 h-4 shrink-0" />
                         <span>Open in Mail Client</span>
                       </a>
                     </div>
@@ -431,88 +374,99 @@ export const Contact: React.FC = () => {
                       onClick={() =>
                         handleCopy(constructLinks(lastSubmitted).fullText, 'last-full')
                       }
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-[#F2F0E9]/80 hover:text-[#F2F0E9] bg-[#101114] border border-[#F2F0E9]/14 hover:border-[#C5FF45] transition-colors cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-xl text-xs font-display font-semibold text-[#F8FAFC] bg-[#05070D] border border-white/15 hover:border-[#22D3EE] transition-colors cursor-pointer"
                     >
                       {copiedField === 'last-full' ? (
                         <>
-                          <Check className="w-4 h-4 text-[#C5FF45]" />
-                          <span className="text-[#C5FF45]">
-                            Formatted Message Copied to Clipboard!
+                          <Check className="w-4 h-4 text-[#22D3EE]" />
+                          <span className="text-[#22D3EE]">
+                            Formatted Message Copied
                           </span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-4 h-4" />
-                          <span>Copy Formatted Message to Clipboard</span>
+                          <span>Copy Formatted Message</span>
                         </>
                       )}
                     </button>
                   </div>
 
-                  <div className="pt-3 flex items-center justify-between border-t border-[#F2F0E9]/10">
+                  <div className="pt-3 flex items-center justify-between border-t border-white/10">
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="inline-flex items-center gap-1.5 text-xs text-[#C5FF45] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-[#22D3EE] hover:underline cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Send another message</span>
                     </button>
 
-                    <span className="text-[11px] font-mono text-[#F2F0E9]/50">
-                      Logged at {lastSubmitted.timestamp}
+                    <span className="text-[11px] font-mono text-[#94A3B8]">
+                      {lastSubmitted.timestamp}
                     </span>
                   </div>
                 </div>
               ) : (
-                /* Interactive Input Form */
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs font-mono text-[#F2F0E9]/68 uppercase tracking-wider mb-1.5"
+                        className="block text-xs font-mono text-[#F8FAFC]/90 uppercase tracking-wider mb-2"
                       >
-                        Your Name <span className="text-[#C5FF45]">*</span>
+                        Your Name <span className="text-[#22D3EE]">*</span>
                       </label>
                       <input
                         id="contact-name"
                         type="text"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Alex Henderson"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#101114] border text-sm text-[#F2F0E9] placeholder-[#F2F0E9]/35 focus:outline-none focus:ring-1 transition-all ${
+                        onChange={(e) => {
+                          setFormData({ ...formData, name: e.target.value });
+                          if (errors.name) setErrors({ ...errors, name: undefined });
+                        }}
+                        placeholder="Your name"
+                        aria-invalid={Boolean(errors.name)}
+                        className={`w-full px-4 py-3 min-h-[48px] rounded-xl bg-[#05070D] border text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE] transition-colors ${
                           errors.name
-                            ? 'border-rose-500/80 focus:ring-rose-500'
-                            : 'border-[#F2F0E9]/14 focus:border-[#C5FF45] focus:ring-[#C5FF45]'
+                            ? 'border-[#F87171]'
+                            : 'border-white/10 focus:border-[#22D3EE]'
                         }`}
                       />
                       {errors.name && (
-                        <p className="text-xs text-rose-400 mt-1">{errors.name}</p>
+                        <p role="alert" className="text-xs text-[#F87171] mt-1.5">
+                          {errors.name}
+                        </p>
                       )}
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs font-mono text-[#F2F0E9]/68 uppercase tracking-wider mb-1.5"
+                        className="block text-xs font-mono text-[#F8FAFC]/90 uppercase tracking-wider mb-2"
                       >
-                        Your Email <span className="text-[#C5FF45]">*</span>
+                        Your Email <span className="text-[#22D3EE]">*</span>
                       </label>
                       <input
                         id="contact-email"
                         type="email"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="alex@company.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#101114] border text-sm text-[#F2F0E9] placeholder-[#F2F0E9]/35 focus:outline-none focus:ring-1 transition-all ${
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: undefined });
+                        }}
+                        placeholder="you@example.com"
+                        aria-invalid={Boolean(errors.email)}
+                        className={`w-full px-4 py-3 min-h-[48px] rounded-xl bg-[#05070D] border text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE] transition-colors ${
                           errors.email
-                            ? 'border-rose-500/80 focus:ring-rose-500'
-                            : 'border-[#F2F0E9]/14 focus:border-[#C5FF45] focus:ring-[#C5FF45]'
+                            ? 'border-[#F87171]'
+                            : 'border-white/10 focus:border-[#22D3EE]'
                         }`}
                       />
                       {errors.email && (
-                        <p className="text-xs text-rose-400 mt-1">{errors.email}</p>
+                        <p role="alert" className="text-xs text-[#F87171] mt-1.5">
+                          {errors.email}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -520,10 +474,10 @@ export const Contact: React.FC = () => {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-xs font-mono text-[#F2F0E9]/68 uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-mono text-[#F8FAFC]/90 uppercase tracking-wider mb-2"
                     >
                       Subject{' '}
-                      <span className="text-[#F2F0E9]/40 font-sans text-[11px] normal-case">
+                      <span className="font-sans text-[11px] normal-case text-[#94A3B8]">
                         (Optional)
                       </span>
                     </label>
@@ -532,137 +486,138 @@ export const Contact: React.FC = () => {
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="e.g. Django Backend Project / Full-time Opportunity"
-                      className="w-full px-4 py-3 rounded-xl bg-[#101114] border border-[#F2F0E9]/14 text-sm text-[#F2F0E9] placeholder-[#F2F0E9]/35 focus:outline-none focus:border-[#C5FF45] focus:ring-1 focus:ring-[#C5FF45] transition-all"
+                      placeholder="e.g. Custom Business Website / Django Backend / AI App"
+                      className="w-full px-4 py-3 min-h-[48px] rounded-xl bg-[#05070D] border border-white/10 text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE] focus:border-[#22D3EE] transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs font-mono text-[#F2F0E9]/68 uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-mono text-[#F8FAFC]/90 uppercase tracking-wider mb-2"
                     >
-                      Message <span className="text-[#C5FF45]">*</span>
+                      Project Details or Message <span className="text-[#22D3EE]">*</span>
                     </label>
                     <textarea
                       id="contact-message"
                       rows={4}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Describe your project, role, or inquiry..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#101114] border text-sm text-[#F2F0E9] placeholder-[#F2F0E9]/35 focus:outline-none focus:ring-1 transition-all resize-none ${
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value });
+                        if (errors.message) setErrors({ ...errors, message: undefined });
+                      }}
+                      placeholder="Tell me about what you're looking to build..."
+                      aria-invalid={Boolean(errors.message)}
+                      className={`w-full px-4 py-3 rounded-xl bg-[#05070D] border text-sm text-[#F8FAFC] placeholder-[#94A3B8]/60 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE] transition-colors resize-none ${
                         errors.message
-                          ? 'border-rose-500/80 focus:ring-rose-500'
-                          : 'border-[#F2F0E9]/14 focus:border-[#C5FF45] focus:ring-[#C5FF45]'
+                          ? 'border-[#F87171]'
+                          : 'border-white/10 focus:border-[#22D3EE]'
                       }`}
                     />
                     {errors.message && (
-                      <p className="text-xs text-rose-400 mt-1">{errors.message}</p>
+                      <p role="alert" className="text-xs text-[#F87171] mt-1.5">
+                        {errors.message}
+                      </p>
                     )}
                   </div>
 
-                  {/* Preferred Send Method */}
-                  <div className="pt-1">
-                    <label className="block text-xs font-mono text-[#F2F0E9]/68 uppercase tracking-wider mb-2">
-                      Preferred Send Method
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <div className="block text-xs font-mono text-[#F8FAFC]/90 uppercase tracking-wider mb-2">
+                      Send Method
+                    </div>
+                    <div className="grid grid-cols-3 gap-2.5">
                       <button
                         type="button"
                         onClick={() => setSendMethod('gmail')}
-                        className={`p-2.5 min-h-[54px] rounded-xl border text-xs font-semibold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                        className={`p-3 min-h-[48px] rounded-xl border text-xs font-display font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer touch-manipulation whitespace-nowrap ${
                           sendMethod === 'gmail'
-                            ? 'bg-[#C5FF45] border-[#C5FF45] text-[#101114]'
-                            : 'bg-[#101114] border-[#F2F0E9]/14 text-[#F2F0E9]/72 hover:text-[#F2F0E9]'
+                            ? 'bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] border-transparent text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]'
+                            : 'bg-[#05070D] border-white/10 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/25'
                         }`}
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span className="whitespace-nowrap">Gmail (Web)</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span>Gmail</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setSendMethod('mailto')}
-                        className={`p-2.5 min-h-[54px] rounded-xl border text-xs font-semibold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                        className={`p-3 min-h-[48px] rounded-xl border text-xs font-display font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer touch-manipulation whitespace-nowrap ${
                           sendMethod === 'mailto'
-                            ? 'bg-[#526BFF] border-[#526BFF] text-[#F2F0E9]'
-                            : 'bg-[#101114] border-[#F2F0E9]/14 text-[#F2F0E9]/72 hover:text-[#F2F0E9]'
+                            ? 'bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] border-transparent text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]'
+                            : 'bg-[#05070D] border-white/10 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/25'
                         }`}
                       >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span className="whitespace-nowrap">Mail App</span>
+                        <Mail className="w-3.5 h-3.5 shrink-0" />
+                        <span>Mail App</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setSendMethod('copy')}
-                        className={`p-2.5 min-h-[54px] rounded-xl border text-xs font-semibold flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                        className={`p-3 min-h-[48px] rounded-xl border text-xs font-display font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all cursor-pointer touch-manipulation whitespace-nowrap ${
                           sendMethod === 'copy'
-                            ? 'bg-[#F2F0E9] border-[#F2F0E9] text-[#101114]'
-                            : 'bg-[#101114] border-[#F2F0E9]/14 text-[#F2F0E9]/72 hover:text-[#F2F0E9]'
+                            ? 'bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] border-transparent text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]'
+                            : 'bg-[#05070D] border-white/10 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/25'
                         }`}
                       >
-                        <Copy className="w-3.5 h-3.5" />
-                        <span className="whitespace-nowrap">Copy Only</span>
+                        <Copy className="w-3.5 h-3.5 shrink-0" />
+                        <span>Copy Only</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-sm font-display font-bold text-[#101114] bg-[#C5FF45] hover:bg-[#d5ff78] transition-colors disabled:opacity-50 cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <span>Preparing Message...</span>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        <span>
-                          {sendMethod === 'gmail' && 'Open in Gmail & Send'}
-                          {sendMethod === 'mailto' && 'Open in Mail Client'}
-                          {sendMethod === 'copy' && 'Copy Message to Clipboard'}
-                        </span>
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-[11px] text-[#F2F0E9]/55 text-center font-mono pt-1">
-                    Direct recipient:{' '}
-                    <span className="text-[#C5FF45]">{PERSONAL_INFO.email}</span>
-                  </p>
+                  <MagneticWrap className="w-full block">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl text-sm font-display font-bold text-white bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] hover:brightness-110 shadow-[0_10px_30px_rgba(139,92,246,0.28)] transition-all duration-200 disabled:opacity-50 cursor-pointer touch-manipulation active:scale-[0.99]"
+                    >
+                      {isSubmitting ? (
+                        <span>Preparing Message...</span>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4 shrink-0" />
+                          <span>
+                            {sendMethod === 'gmail' && 'Open in Gmail & Send'}
+                            {sendMethod === 'mailto' && 'Open in Mail Client'}
+                            {sendMethod === 'copy' && 'Copy Message to Clipboard'}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  </MagneticWrap>
                 </form>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Inquiries History Modal */}
       {showHistoryModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 md:bg-black/80 md:backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05070D]/90"
           onClick={() => setShowHistoryModal(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Saved Inquiries Archive"
         >
           <div
-            className="w-full max-w-xl max-h-[80dvh] overflow-y-auto rounded-2xl bg-[#16181D] border border-[#F2F0E9]/16 p-6 space-y-4 text-[#F2F0E9] shadow-2xl"
+            className="w-full max-w-xl max-h-[80dvh] overflow-y-auto rounded-2xl bg-[#0B101D] border border-white/15 p-5 sm:p-6 space-y-4 text-[#F8FAFC] shadow-[0_24px_64px_rgba(5,7,13,0.85)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#F2F0E9]/12">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2 text-sm font-bold font-display">
-                <Inbox className="w-4 h-4 text-[#C5FF45]" />
-                <span>Saved Inquiries Archive</span>
+                <Inbox className="w-4 h-4 text-[#22D3EE]" />
+                <span>Saved Inquiries</span>
               </div>
               <div className="flex items-center gap-2">
                 {savedInquiries.length > 0 && (
                   <button
                     type="button"
                     onClick={clearInquiries}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[40px] rounded-lg text-xs text-[#F87171] hover:bg-[#11182B] transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Clear All</span>
@@ -671,7 +626,7 @@ export const Contact: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowHistoryModal(false)}
-                  className="px-2.5 py-1 rounded-lg text-xs text-[#F2F0E9]/65 hover:text-[#F2F0E9] cursor-pointer"
+                  className="px-3.5 py-1.5 min-h-[40px] rounded-lg bg-[#11182B] border border-white/15 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] cursor-pointer transition-colors"
                 >
                   Close
                 </button>
@@ -679,7 +634,7 @@ export const Contact: React.FC = () => {
             </div>
 
             {savedInquiries.length === 0 ? (
-              <p className="text-xs text-[#F2F0E9]/60 py-8 text-center">
+              <p className="text-xs text-[#94A3B8] py-8 text-center">
                 No saved inquiries found on this device.
               </p>
             ) : (
@@ -687,24 +642,23 @@ export const Contact: React.FC = () => {
                 {savedInquiries.map((item) => (
                   <div
                     key={item.id}
-                    className="p-4 rounded-xl bg-[#101114] border border-[#F2F0E9]/12 space-y-2 text-xs"
+                    className="p-4 rounded-xl bg-[#11182B] border border-white/10 space-y-2 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-[#F2F0E9]">{item.subject}</div>
-                        <div className="text-[11px] font-mono text-[#526BFF]">
+                        <div className="font-semibold text-[#F8FAFC]">{item.subject}</div>
+                        <div className="text-[11px] font-mono text-[#22D3EE]">
                           From: {item.name} ({item.email})
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-[#F2F0E9]/50">
+                        <span className="text-[10px] font-mono text-[#94A3B8]">
                           {item.timestamp}
                         </span>
                         <button
                           type="button"
                           onClick={() => deleteInquiry(item.id)}
-                          className="p-1 rounded text-[#F2F0E9]/55 hover:text-rose-400 hover:bg-white/5 transition-colors cursor-pointer"
-                          title="Delete entry"
+                          className="p-1.5 rounded text-[#94A3B8] hover:text-[#F87171] transition-colors cursor-pointer"
                           aria-label="Delete inquiry"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -712,29 +666,28 @@ export const Contact: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#F2F0E9]/80 whitespace-pre-wrap bg-[#16181D] p-2.5 rounded border border-[#F2F0E9]/8">
+                    <p className="text-xs text-[#94A3B8] whitespace-pre-wrap bg-[#05070D] p-2.5 rounded-lg border border-white/10">
                       {item.message}
                     </p>
 
-                    <div className="flex items-center gap-2 pt-1">
+                    <div className="flex items-center gap-3 pt-1">
                       <a
                         href={constructLinks(item).gmailUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-[#C5FF45] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#22D3EE] hover:underline"
                       >
                         <ExternalLink className="w-3 h-3" />
                         <span>Open in Gmail</span>
                       </a>
-                      <span className="text-[#F2F0E9]/30">•</span>
                       <button
                         type="button"
                         onClick={() => handleCopy(constructLinks(item).fullText, item.id)}
-                        className="inline-flex items-center gap-1 text-[11px] text-[#526BFF] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F8FAFC] hover:underline cursor-pointer"
                       >
                         {copiedField === item.id ? (
                           <>
-                            <Check className="w-3 h-3 text-[#C5FF45]" />
+                            <Check className="w-3 h-3 text-[#22D3EE]" />
                             <span>Copied</span>
                           </>
                         ) : (

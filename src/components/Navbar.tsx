@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { MagneticWrap } from './motion/MagneticButton';
 
 interface NavbarProps {
   activeSection: string;
@@ -9,135 +9,158 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Home' },
+  { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'expertise', label: 'Expertise' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'ai-journey', label: 'AI Journey' },
   { id: 'contact', label: 'Contact' },
-];
+] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onSelectSection }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  onSelectSection,
+}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const scrollTo = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
-    onSelectSection?.(targetId);
-    const el = document.getElementById(targetId);
+    setMenuOpen(false);
+    onSelectSection?.(id);
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-      <div
-        className={`pointer-events-auto max-w-6xl mx-auto rounded-full transition-colors duration-200 border ${
-          isScrolled
-            ? 'bg-[#101114]/96 md:bg-[#101114]/90 md:backdrop-blur-md border-[#F2F0E9]/16 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
-            : 'bg-[#101114]/92 md:bg-[#101114]/80 md:backdrop-blur-sm border-[#F2F0E9]/12'
-        }`}
-      >
-        <div className="flex items-center justify-between h-14 sm:h-16 px-3 sm:px-5 gap-3">
-          {/* Brand Monogram */}
+    <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
+      <div className="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-[#0B101D]/92 border border-white/10 shadow-[0_8px_32px_rgba(5,7,13,0.65)]">
+        <div className="h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-6">
+          {/* Brand Wordmark */}
           <a
             href="#hero"
-            onClick={(e) => handleLinkClick(e, 'hero')}
-            className="flex items-center gap-2.5 group shrink-0 touch-manipulation"
+            onClick={(e) => scrollTo(e, 'hero')}
+            className="inline-flex items-center gap-2.5 min-h-[44px] font-display font-bold text-xs sm:text-sm tracking-[0.06em] text-[#F8FAFC] hover:text-[#22D3EE] transition-colors whitespace-nowrap shrink-0"
           >
-            <span className="w-9 h-9 rounded-full bg-[#181A20] border border-[#526BFF]/70 flex items-center justify-center font-display font-bold text-xs tracking-tight text-[#F2F0E9] group-hover:border-[#C5FF45] group-hover:text-[#C5FF45] transition-colors">
+            <span className="font-mono font-semibold bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] bg-clip-text text-transparent">
               PJ
             </span>
-            <span className="font-display font-bold text-sm sm:text-base tracking-tight text-[#F2F0E9] whitespace-nowrap">
-              {PERSONAL_INFO.name}
-            </span>
+            <span className="text-white/20" aria-hidden="true">/</span>
+            <span>PRADIPSINH JADEJA</span>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-6"
           >
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
               return (
                 <a
-                  key={link.id}
-                  href={`#${link.id}`}
+                  key={item.id}
+                  href={`#${item.id}`}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, link.id)}
-                  className={`px-3 py-2 rounded-full text-xs font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 touch-manipulation ${
+                  onClick={(e) => scrollTo(e, item.id)}
+                  className={`relative min-h-[44px] inline-flex items-center text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-[#F2F0E9]/12 text-[#C5FF45] font-semibold'
-                      : 'text-[#F2F0E9]/72 hover:text-[#F2F0E9]'
+                      ? 'text-[#F8FAFC]'
+                      : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
-                  {link.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 bottom-2 h-[2px] rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4]"
+                    />
+                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Actions */}
+          {/* Primary Action + Mobile Drawer Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              download="Pradipsinh_Jadeja_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs font-bold tracking-tight bg-[#C5FF45] text-[#101114] hover:bg-[#d4ff73] transition-colors whitespace-nowrap shrink-0 touch-manipulation"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>Resume</span>
-            </a>
+            <MagneticWrap className="hidden sm:inline-block">
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, 'contact')}
+                className="group/nav inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white hover:brightness-110 font-display font-bold text-xs tracking-wide transition-all whitespace-nowrap shrink-0 touch-manipulation"
+              >
+                <span>Hire Me</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/nav:translate-x-0.5 group-hover/nav:-translate-y-0.5 motion-reduce:transform-none" />
+              </a>
+            </MagneticWrap>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[#F2F0E9]/15 bg-[#181A20] text-[#F2F0E9] hover:border-[#C5FF45] transition-colors cursor-pointer touch-manipulation"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              className="lg:hidden inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[44px] min-w-[44px] rounded-xl border border-white/15 bg-[#11182B] text-[#F8FAFC] hover:border-[#22D3EE] hover:text-[#22D3EE] font-mono text-xs font-medium transition-colors cursor-pointer touch-manipulation"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <span className="hidden xs:inline">{menuOpen ? 'Close' : 'Menu'}</span>
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer (Solid dark on mobile to prevent heavy backdrop-blur scroll stutter) */}
-      {mobileMenuOpen && (
-        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#101114]/98 md:backdrop-blur-md border border-[#F2F0E9]/15 p-3 shadow-2xl">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, link.id)}
-                  className={`px-4 py-3 min-h-[44px] rounded-xl text-sm font-medium flex items-center justify-between transition-colors touch-manipulation ${
-                    isActive
-                      ? 'bg-[#C5FF45]/14 text-[#C5FF45] font-semibold'
-                      : 'text-[#F2F0E9]/85 hover:bg-[#F2F0E9]/5'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {isActive && <span className="font-mono text-[11px] uppercase">Active</span>}
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-      )}
+        {/* Mobile Menu Drawer */}
+        {menuOpen && (
+          <div className="lg:hidden border-t border-white/10 px-4 py-4 space-y-2 bg-[#0B101D] rounded-b-2xl">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {NAV_LINKS.map((item, idx) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => scrollTo(e, item.id)}
+                    className={`px-3.5 py-2.5 min-h-[44px] rounded-xl flex items-center justify-between text-sm font-display font-semibold transition-colors touch-manipulation ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white'
+                        : 'text-[#F8FAFC] hover:bg-white/5'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className={`font-mono text-[11px] ${
+                        isActive ? 'text-white/80' : 'text-[#94A3B8]'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="pt-2 border-t border-white/10">
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, 'contact')}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white font-display font-bold text-xs tracking-wide touch-manipulation"
+              >
+                <span>Hire Me</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
     </header>
   );
 };

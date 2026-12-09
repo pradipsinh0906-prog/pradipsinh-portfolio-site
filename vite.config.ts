@@ -64,9 +64,36 @@ function aistudioMediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
+function publicAssetsPlugin(): Plugin {
+  const virtualId = 'virtual:public-assets';
+  const resolvedId = '\0' + virtualId;
+  return {
+    name: 'vite-plugin-public-assets',
+    resolveId(id) {
+      if (id === virtualId) return resolvedId;
+    },
+    load(id) {
+      if (id !== resolvedId) return;
+      const projectsDir = path.resolve(__dirname, 'public', 'projects');
+      let projectPngs: string[] = [];
+      if (fs.existsSync(projectsDir)) {
+        projectPngs = fs
+          .readdirSync(projectsDir)
+          .filter((f) => f.toLowerCase().endsWith('.png'));
+      }
+      const publicDir = path.resolve(__dirname, 'public');
+      const photoCandidates = ['photo.jpg', 'photo.jpeg', 'photo.png', 'photo.webp'];
+      const foundPhoto = photoCandidates.find((f) =>
+        fs.existsSync(path.join(publicDir, f))
+      );
+      return `export const PROJECT_SCREENSHOTS = ${JSON.stringify(projectPngs)};\nexport const PROFILE_PHOTO = ${JSON.stringify(foundPhoto ? '/' + foundPhoto : null)};`;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
+    plugins: [react(), tailwindcss(), aistudioMediaPlugin(), publicAssetsPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
